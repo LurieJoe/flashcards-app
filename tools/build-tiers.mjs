@@ -60,7 +60,7 @@ const CURATED = {
       'Egypt', 'Germany', 'Spain', 'Greece', 'Mexico', 'India', 'Cuba',
     ],
     hard: [
-      'Canada', 'Australia', 'Brazil', 'Turkey', 'Switzerland', 'Nigeria',
+      'Canada', 'Australia', 'Brazil', 'Türkiye', 'Switzerland', 'Nigeria',
       'South Africa', 'Kazakhstan', 'Morocco', 'Pakistan', 'New Zealand',
       'Malaysia', 'Ethiopia', 'Bangladesh', 'Ghana', 'Cambodia',
     ],

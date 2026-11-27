@@ -11,7 +11,7 @@
     },
     worldCapitals: {
       common: ["France","Japan","Russia","China","United Kingdom","Italy","Egypt","Germany","Spain","Greece","Mexico","India","Cuba"],
-      hard: ["Canada","Australia","Brazil","Turkey","Switzerland","Nigeria","South Africa","Kazakhstan","Morocco","Pakistan","New Zealand","Malaysia","Ethiopia","Bangladesh","Ghana","Cambodia"],
+      hard: ["Canada","Australia","Brazil","Türkiye","Switzerland","Nigeria","South Africa","Kazakhstan","Morocco","Pakistan","New Zealand","Malaysia","Ethiopia","Bangladesh","Ghana","Cambodia"],
     },
     usCapitals: {
       common: ["Arizona","Colorado","Georgia","Hawaii","Indiana","Massachusetts","Oklahoma","Tennessee","Utah","Rhode Island","Ohio","Texas"],
