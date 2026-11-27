@@ -132,14 +132,20 @@
     renderSide(b, item.text);
     if (state.locked.has(item.i)) b.classList.add('md-locked');
 
-    /* After a loss the unsolved pairs are numbered where they sit, so the
-     * player leaves knowing the answers. Numbering rather than re-ordering
-     * keeps the board they were just looking at intact. */
-    if (state.revealed && !state.locked.has(item.i)) {
-      b.classList.add('md-revealed');
+    /* Once the game is over the whole board is annotated, not just the
+     * misses. Two independent channels: the green fill says you got it, the
+     * border color and number say which two tiles go together. Numbering
+     * where the tiles already sit keeps the board the player was looking at
+     * intact, rather than re-ordering it under them. */
+    if (state.over) {
+      const n = pairNumber(item.i);
+      const color = REVEAL_COLORS[(n - 1) % REVEAL_COLORS.length];
+      b.classList.add('md-reviewed');
+      b.style.borderColor = color;
       const badge = document.createElement('span');
       badge.className = 'md-badge';
-      badge.textContent = String(revealNumber(item.i));
+      badge.style.color = color;
+      badge.textContent = String(n);
       b.appendChild(badge);
       return b;
     }
@@ -157,11 +163,18 @@
     return b;
   }
 
-  /* Stable 1..n labels for the pairs left unsolved, in board order so the
-   * numbers run down the left column. */
-  function revealNumber(pairIndex) {
-    const unsolved = state.left.map(x => x.i).filter(i => !state.locked.has(i));
-    return unsolved.indexOf(pairIndex) + 1;
+  /* The Okabe-Ito palette: eight hues chosen to stay distinguishable under
+   * the common forms of colorblindness. Using it here means the reveal reads
+   * at a glance without needing a separate accessible mode -- and the numbers
+   * stay, so color is a second cue rather than the only one. */
+  const REVEAL_COLORS = ['#E69F00', '#56B4E9', '#CC79A7', '#F0E442', '#009E73'];
+
+  /* Every pair gets a stable 1..5 label in board order, so the numbers run
+   * down the left column. Solved pairs are numbered too: a lucky guess is
+   * still worth reviewing, and without it you can't tell which locked tile
+   * went with which. */
+  function pairNumber(pairIndex) {
+    return state.left.findIndex(x => x.i === pairIndex) + 1;
   }
 
   function linkNumber(index, side) {
@@ -223,8 +236,10 @@
        * screen, so the card would otherwise land off-screen with no sign it
        * had appeared. Only on a live finish -- restoring a finished game on
        * load should not yank the page around. */
-      const motion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      resultEl.scrollIntoView({ behavior: motion ? 'auto' : 'smooth', block: 'start' });
+      try {
+        const motion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        resultEl.scrollIntoView({ behavior: motion ? 'auto' : 'smooth', block: 'start' });
+      } catch { /* scrolling is a nicety; never let it break finishing a game */ }
     } else {
       draw();
       board.querySelectorAll('.match-tile:not(.md-locked)').forEach(el => {
@@ -253,9 +268,29 @@
     colorblind: { got: '\u{1F7E6}', missed: '\u{1F7E7}' },
   };
 
-  function palette() {
-    try { return localStorage.getItem('matchdle:palette') === 'colorblind' ? PALETTES.colorblind : PALETTES.normal; }
-    catch { return PALETTES.normal; }
+  /* Preference storage is shared with the study app via prefs.js, so the
+   * colorblind setting is the same setting in both places rather than two
+   * that drift. */
+  function colorblindOn() {
+    return window.MDPrefs ? window.MDPrefs.bool('pref.colorblind', false) : false;
+  }
+  function palette() { return colorblindOn() ? PALETTES.colorblind : PALETTES.normal; }
+
+  /* The preference lives in How to play, where a player looks for settings.
+   * It is mirrored on the results card because that is where you are when you
+   * notice the squares are hard to read. One setter keeps the two in step. */
+  function setColorblind(on) {
+    if (window.MDPrefs) window.MDPrefs.set('pref.colorblind', on ? '1' : '0');
+    for (const box of document.querySelectorAll('.md-cb-toggle')) box.checked = on;
+    const grid = document.querySelector('.md-grid');
+    if (grid) grid.textContent = shareGrid();
+  }
+
+  const helpBox = $('cb-help');
+  if (helpBox) {
+    helpBox.classList.add('md-cb-toggle');
+    helpBox.checked = colorblindOn();
+    helpBox.addEventListener('change', () => setColorblind(helpBox.checked));
   }
 
   function shareGrid() {
@@ -290,15 +325,14 @@
     resultEl.hidden = false;
     resultEl.replaceChildren();
 
+    const HEADINGS = { 1: 'You got all greens!', 2: 'Nice recovery!', 3: 'Phew!' };
     const h = document.createElement('h2');
-    h.textContent = won
-      ? (state.rounds.length === 1 ? `First try. ${score}` : `Got it — ${score}`)
-      : `Out of tries — ${score}`;
+    h.textContent = won ? HEADINGS[state.rounds.length] : 'Oops — maybe tomorrow.';
     resultEl.appendChild(h);
 
     const sub = document.createElement('p');
     sub.className = 'md-note';
-    sub.textContent = `${state.puzzle.deckLabel} · Matchdle #${state.dayNumber}`;
+    sub.textContent = `${state.puzzle.deckLabel} · Matchdle #${state.dayNumber} · ${score}`;
     resultEl.appendChild(sub);
 
     const grid = document.createElement('div');
@@ -337,11 +371,9 @@
     cb.style.marginTop = '10px';
     const box = document.createElement('input');
     box.type = 'checkbox';
-    try { box.checked = localStorage.getItem('matchdle:palette') === 'colorblind'; } catch { /* ignore */ }
-    box.addEventListener('change', () => {
-      try { localStorage.setItem('matchdle:palette', box.checked ? 'colorblind' : 'normal'); } catch { /* ignore */ }
-      grid.textContent = shareGrid();
-    });
+    box.className = 'md-cb-toggle';
+    box.checked = colorblindOn();
+    box.addEventListener('change', () => setColorblind(box.checked));
     cb.appendChild(box);
     cb.appendChild(document.createTextNode(' Colorblind-friendly squares'));
     resultEl.appendChild(cb);

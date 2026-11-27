@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Matchdle — Flashcard Flurry</title>
 <meta name="description" content="Matchdle — a daily matching-pairs puzzle from Flashcard Flurry. Five pairs, three tries." />
+<meta name="theme-color" content="#0f172a" />
+<script src="prefs.js"></script>
 <link rel="stylesheet" href="../site.css" />
 <link rel="stylesheet" href="../app/styles.css" />
 <link rel="icon" href="../app/icons/icon-192.png" />
@@ -19,10 +21,15 @@
   .md-pip.spent { background: transparent; }
   .match-tile.md-picked { outline: 3px solid var(--accent, #4f46e5); outline-offset: -3px; }
   .match-tile.md-linked { border-color: var(--accent, #4f46e5); }
-  .match-tile.md-locked { opacity: .5; filter: grayscale(1); pointer-events: none; }
+  /* Solved reads as green, not as greyed-out-and-gone. */
+  .match-tile.md-locked { pointer-events: none;
+    background: color-mix(in srgb, #22c55e 16%, var(--surface));
+    border-color: #4ade80; }
   .match-tile.md-wrong { animation: md-shake .3s; }
-  .match-tile.md-revealed { border-color: #f59e0b; opacity: .85; pointer-events: none; }
-  .match-tile.md-revealed .md-badge { color: #f59e0b; }
+  /* End of game: border color per pair, set in JS from a colorblind-safe
+     palette. The green fill from .md-locked still shows through. */
+  .match-tile.md-reviewed { pointer-events: none; }
+  .match-tile.md-reviewed .md-badge { font-size: 13px; }
   @keyframes md-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   .md-badge { position: absolute; top: 3px; right: 5px; font-size: 11px; font-weight: 800; color: var(--accent, #4f46e5); }
   .match-tile { position: relative; }
@@ -38,6 +45,10 @@
   .md-fact { margin-top: 14px; padding: 12px 14px; border-radius: 11px;
     background: var(--surface-2); font-size: calc(13px * var(--fscale)); line-height: 1.45; }
   .md-fact strong { color: var(--accent, #6366f1); }
+  .md-help { margin: -6px 0 14px; color: var(--muted); font-size: calc(13px * var(--fscale)); }
+  .md-help summary { cursor: pointer; font-weight: 700; color: var(--text); }
+  .md-help p { margin: 8px 0; line-height: 1.5; }
+  .md-help label { display: block; margin-top: 6px; }
   .md-preview { background: #7c2d12; color: #fff; padding: 7px 12px; border-radius: 9px;
     font-size: 13px; margin-bottom: 12px; }
   .md-tile-flag { max-width: 58px; max-height: 58px; display: block; margin: 0 auto; }
@@ -79,6 +90,16 @@
       <div class="md-tries" id="tries" aria-label="Tries remaining"></div>
     </div>
     <p class="md-sub" id="subtitle">Loading today's puzzle…</p>
+
+    <details class="md-help">
+      <summary>How to play</summary>
+      <p>Five pairs, three tries. Tap one tile on each side to pair them, then
+        hit Submit. Pairs you get right turn green and lock in; the rest come
+        back for another go. Your score is how many tries you needed.</p>
+      <p>If you run out, we'll show you the answers — matching numbers and
+        colors mark which tile goes with which.</p>
+      <label><input type="checkbox" id="cb-help" /> Colorblind-friendly squares</label>
+    </details>
 
     <div class="match-board" id="board"></div>
 
