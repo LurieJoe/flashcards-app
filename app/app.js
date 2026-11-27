@@ -811,6 +811,8 @@ function openDeckPicker() {
   if (ss) ss.textContent = '';
   renderDeckList();
   renderResumeStudy();
+  wireBuiltinBrowser();
+  if (builtinPacksReady) renderBuiltinList();
 }
 
 if (resumeStudyBtn) resumeStudyBtn.addEventListener('click', resumeStudySession);
@@ -880,6 +882,136 @@ function moveDeck(id, direction) {
   save();
   renderDeckOptions();
   renderDeckList();
+}
+
+
+/* ---------- Built-in deck browser (Study tab) ----------
+   The home page promises 50+ ready-made decks, but until now every one of them
+   sat behind the Import tab, which reads as "bring your own files". This puts
+   them where people actually look for something to study. Import is left for
+   custom decks.
+
+   Picking one materialises it into a normal deck, exactly as the Import
+   generator does, so flags, edits, resume position, sharing, and backups all
+   keep working with no special cases downstream.
+
+   generators.js (133KB) is still loaded lazily -- only when someone opens this
+   panel -- so a player who just studies their own cards never pays for it. */
+
+let builtinBrowserWired = false;
+let builtinPacksReady = false;
+
+function builtinDeckExists(pack) {
+  return state.decks.some(d => d.name === pack.name || d.name.startsWith(pack.name + ' ('));
+}
+
+function addBuiltInDeck(pack) {
+  const cards = pack.cardsFor(0);
+  if (!cards.length) return null;
+  const deck = { id: uid(), name: uniqueName(pack.name), cards };
+  state.decks.push(deck);
+  state.activeId = deck.id;
+  save();
+  return deck;
+}
+
+function renderBuiltinList() {
+  const listEl = document.getElementById('builtin-list');
+  const filterEl = document.getElementById('builtin-filter');
+  if (!listEl) return;
+  const packs = Array.isArray(window.TOPIC_PACKS) ? window.TOPIC_PACKS : [];
+  const categories = Array.isArray(window.TOPIC_CATEGORIES) ? window.TOPIC_CATEGORIES : [];
+  const needle = (filterEl && filterEl.value ? filterEl.value : '').trim().toLowerCase();
+
+  const matches = packs.filter(pack => {
+    if (!needle) return true;
+    const hay = `${pack.name} ${pack.keywords || ''}`.toLowerCase();
+    return hay.includes(needle);
+  });
+
+  listEl.textContent = '';
+  if (!matches.length) {
+    const none = document.createElement('p');
+    none.className = 'builtin-status';
+    none.textContent = 'No built-in deck matches that.';
+    listEl.appendChild(none);
+    return;
+  }
+
+  const groups = categories.length
+    ? categories.map(c => [c.name, matches.filter(p => p.category === c.id)])
+    : [['All decks', matches]];
+  const ungrouped = matches.filter(p => !categories.some(c => c.id === p.category));
+  if (ungrouped.length) groups.push(['Other', ungrouped]);
+
+  for (const [groupName, groupPacks] of groups) {
+    if (!groupPacks.length) continue;
+    const head = document.createElement('p');
+    head.className = 'builtin-group-head';
+    head.textContent = groupName;
+    listEl.appendChild(head);
+
+    for (const pack of groupPacks) {
+      const added = builtinDeckExists(pack);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'builtin-item';
+      btn.disabled = added;
+
+      const label = document.createElement('span');
+      label.textContent = pack.name;
+      btn.appendChild(label);
+
+      const note = document.createElement('span');
+      note.className = added ? 'builtin-added' : 'builtin-add';
+      note.textContent = added ? 'Added' : 'Add';
+      btn.appendChild(note);
+
+      if (!added) {
+        btn.addEventListener('click', () => {
+          const deck = addBuiltInDeck(pack);
+          if (!deck) { setBuiltinStatus('That deck is empty right now. Try another.'); return; }
+          setBuiltinStatus(`Added “${deck.name}” — ${deck.cards.length} cards. Tick it above to study.`);
+          renderDeckList();
+          renderDeckOptions();
+          renderBuiltinList();
+        });
+      }
+      listEl.appendChild(btn);
+    }
+  }
+}
+
+function setBuiltinStatus(message) {
+  const el = document.getElementById('builtin-status');
+  if (!el) return;
+  el.textContent = message;
+  if (message) {
+    setTimeout(() => { if (el.textContent === message) el.textContent = ''; }, 6000);
+  }
+}
+
+function wireBuiltinBrowser() {
+  if (builtinBrowserWired) return;
+  const browser = document.getElementById('builtin-browser');
+  if (!browser) return;
+  builtinBrowserWired = true;
+
+  const filterEl = document.getElementById('builtin-filter');
+  if (filterEl) filterEl.addEventListener('input', () => { if (builtinPacksReady) renderBuiltinList(); });
+
+  browser.addEventListener('toggle', () => {
+    if (!browser.open || builtinPacksReady) return;
+    setBuiltinStatus('Loading built-in decks…');
+    ensureGeneratorsLoaded().then(() => {
+      builtinPacksReady = true;
+      setBuiltinStatus('');
+      renderBuiltinList();
+    }).catch(() => {
+      setBuiltinStatus('Could not load the built-in decks. Check your connection and try again.');
+      builtinBrowserWired = true;
+    });
+  });
 }
 
 function renderDeckList() {

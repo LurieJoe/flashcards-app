@@ -1993,3 +1993,37 @@ textarea {
     color: CanvasText;
   }
 }
+
+
+/* ---- Built-in deck browser (Study tab) ---- */
+.builtin-browser {
+  margin: 14px 0 0; padding: 12px 14px; border: 2px solid var(--surface-2);
+  border-radius: 12px; background: var(--surface);
+}
+.builtin-browser > summary {
+  cursor: pointer; font-weight: 700; list-style: none;
+}
+.builtin-browser > summary::-webkit-details-marker { display: none; }
+.builtin-browser > summary::before { content: '\25B8'; display: inline-block; margin-right: 8px; transition: transform .15s; }
+.builtin-browser[open] > summary::before { transform: rotate(90deg); }
+.builtin-intro { margin: 8px 0; color: var(--muted); font-size: 0.86rem; }
+.builtin-filter {
+  width: 100%; box-sizing: border-box; padding: 9px 11px; margin: 4px 0 8px;
+  border: 2px solid var(--surface-2); border-radius: 9px;
+  background: var(--bg); color: var(--text); font: inherit;
+}
+.builtin-status { margin: 4px 0; color: var(--muted); font-size: 0.84rem; min-height: 1.1em; }
+.builtin-list { display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; }
+.builtin-group-head {
+  margin: 10px 0 2px; color: var(--muted); font-size: 0.72rem;
+  font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+}
+.builtin-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 10px 12px; border: 2px solid var(--surface-2);
+  border-radius: 10px; background: var(--bg); color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.builtin-item:hover:not(:disabled) { border-color: var(--accent); }
+.builtin-item:disabled { opacity: .55; cursor: default; }
+.builtin-item .builtin-added { color: #4ade80; font-size: 0.8rem; font-weight: 700; }

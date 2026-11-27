@@ -191,6 +191,15 @@
           <button id="select-all-btn" class="btn small">Select all</button>
         </div>
         <ul id="deck-list" class="deck-list"></ul>
+
+        <details id="builtin-browser" class="builtin-browser">
+          <summary><span class="builtin-summary-text">Browse built-in decks</span></summary>
+          <p class="builtin-intro">Ready-made decks you can study straight away. Picking one adds it to your decks.</p>
+          <input type="search" id="builtin-filter" class="builtin-filter"
+                 placeholder="Filter decks" aria-label="Filter built-in decks" autocomplete="off" />
+          <p id="builtin-status" class="builtin-status" role="status"></p>
+          <div id="builtin-list" class="builtin-list"></div>
+        </details>
         <div id="picker-empty" class="empty hidden">
           <p>You don't have any cards yet.</p>
           <button class="btn primary" data-goto="edit">Import or create a deck</button>
