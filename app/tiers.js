@@ -8,18 +8,22 @@
     flags: {
       common: ["United States","Canada","Mexico","Brazil","Argentina","United Kingdom","Ireland","France","Germany","Italy","Spain","Portugal","Netherlands","Switzerland","Sweden","Norway","Denmark","Finland","Greece","Poland","Russia","Ukraine","Türkiye","Israel","Egypt","South Africa","Nigeria","Kenya","India","China","Japan","South Korea","Australia","New Zealand","Jamaica","Cuba"],
       hard: ["Andorra","San Marino","Liechtenstein","Monaco","Malta","Moldova","North Macedonia","Montenegro","Slovenia","Slovakia","Estonia","Latvia","Kyrgyzstan","Tajikistan","Turkmenistan","Bhutan","Brunei","Timor-Leste","Vanuatu","Tuvalu","Nauru","Kiribati","Palau","Marshall Islands","Micronesia","Solomon Islands","Samoa","Tonga","Comoros","Seychelles","Djibouti","Eritrea","Burundi","Benin","Togo","Burkina Faso","Guinea-Bissau","Gabon","Chad","Niger","Mauritania","Lesotho","Eswatini","Suriname","Guyana","Belize","Dominica","Grenada","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Antigua and Barbuda"],
+      ineligible: [],
     },
     worldCapitals: {
       common: ["France","Japan","Russia","China","United Kingdom","Italy","Egypt","Germany","Spain","Greece","Mexico","India","Cuba"],
       hard: ["Canada","Australia","Brazil","Türkiye","Switzerland","Nigeria","South Africa","Kazakhstan","Morocco","Pakistan","New Zealand","Malaysia","Ethiopia","Bangladesh","Ghana","Cambodia"],
+      ineligible: [],
     },
     usCapitals: {
       common: ["Arizona","Colorado","Georgia","Hawaii","Indiana","Massachusetts","Oklahoma","Tennessee","Utah","Rhode Island","Ohio","Texas"],
       hard: ["South Dakota","North Dakota","Vermont","Maine","New Hampshire","Delaware","Maryland","West Virginia","Kentucky","Missouri","Montana","Nevada","Oregon","Washington","Alaska","New Jersey","Pennsylvania","Michigan","South Carolina","Mississippi","Nebraska","Wyoming","Connecticut","Florida"],
+      ineligible: [],
     },
     usStates: {
-      common: ["California","Texas","New York","Florida","Ohio","Pennsylvania","Georgia","Hawaii","Illinois","Massachusetts","Virginia","North Carolina","Washington"],
+      common: ["California","Texas","New York","Florida","Ohio","Georgia","Hawaii","Illinois","Virginia","North Carolina","Washington"],
       hard: ["Mississippi","Missouri","Minnesota","Montana","Maine","Maryland","Alabama","Alaska","Arkansas","Arizona","Nebraska","Nevada","New Hampshire","New Mexico","Iowa","Idaho","Indiana","Kansas","Kentucky"],
+      ineligible: ["Massachusetts","Pennsylvania"],
     },
   };
 
@@ -371,6 +375,13 @@
     return fa.some(f => fb.includes(f));
   }
 
+  /* Cards that cannot render in a Matching Pairs tile at the worst
+   * supported screen (320px screen, xl font (140px tile)). Never put one in a puzzle. */
+  function matchdleEligible(deck, key) {
+    const t = TIERS[deck];
+    return !t || !t.ineligible.includes(key);
+  }
+
   function matchdleTier(deck, key) {
     const t = TIERS[deck];
     if (!t) return 'medium';
@@ -382,6 +393,7 @@
   window.MATCHDLE_TIERS = TIERS;
   window.MATCHDLE_FLAG_FAMILIES = FLAG_FAMILIES;
   window.matchdleTier = matchdleTier;
+  window.matchdleEligible = matchdleEligible;
   window.matchdleFamilies = matchdleFamilies;
   window.matchdleCompetes = matchdleCompetes;
 })();

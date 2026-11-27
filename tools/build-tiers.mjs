@@ -86,8 +86,8 @@ const CURATED = {
   // confusable clusters (MS/MO/MN/MT, AL/AK/AR/AZ, NE/NV/NH/NM, IA/ID/IN).
   usStates: {
     common: [
-      'California', 'Texas', 'New York', 'Florida', 'Ohio', 'Pennsylvania',
-      'Georgia', 'Hawaii', 'Illinois', 'Massachusetts', 'Virginia',
+      'California', 'Texas', 'New York', 'Florida', 'Ohio',
+      'Georgia', 'Hawaii', 'Illinois', 'Virginia',
       'North Carolina', 'Washington',
     ],
     hard: [
@@ -145,6 +145,35 @@ const FLAG_FAMILIES = {
     'Equatorial Guinea', 'Eritrea', 'Vanuatu', 'Czechia', 'Comoros'],
 };
 
+/* ------------------------------------------------------------------ *
+ * Matching Pairs eligibility.
+ *
+ * A card only appears in Matching Pairs if BOTH sides physically fit a
+ * tile -- Flashcard Flurry measures this live in the DOM, so it depends on
+ * viewport width and the player's font-size setting. Study mode re-derives
+ * rounds when the screen changes; Matchdle cannot, because the day's five
+ * pairs are fixed and shared by everyone. So a puzzle has to be valid at
+ * the WORST case or someone gets an unplayable board.
+ *
+ * Bar: 320px-wide screen at the "xl" font setting -> a 140px tile.
+ * Landscape is strictly more permissive on real phones, so portrait binds.
+ *
+ * These lists were measured by running tools/measure-eligibility.js in the
+ * browser console on the live app. Re-run it whenever deck data or tile CSS
+ * changes; this file cannot measure anything itself (no DOM in Node).
+ * ------------------------------------------------------------------ */
+
+const ELIGIBILITY_BAR = '320px screen, xl font (140px tile)';
+
+const MEASURED_INELIGIBLE = {
+  flags: [],
+  worldCapitals: [],
+  usCapitals: [],
+  // Question side ("What is the postal abbreviation for Massachusetts?")
+  // wraps past the tile at this bar. The answers are fine; the prompts aren't.
+  usStates: ['Massachusetts', 'Pennsylvania'],
+};
+
 /* Which source array each deck is tiered against, and which tuple slot
  * holds the key the curated lists use. */
 const SOURCES = {
@@ -181,6 +210,10 @@ for (const [deck, { array, keyIndex }] of Object.entries(SOURCES)) {
   const rows = extractArray(src, array);
   const realKeys = new Set(rows.map(r => r[keyIndex]));
   const { common, hard } = CURATED[deck];
+  const ineligible = new Set(MEASURED_INELIGIBLE[deck] || []);
+  for (const name of ineligible) {
+    if (!realKeys.has(name)) problems.push(`MEASURED_INELIGIBLE.${deck}: "${name}" is not in ${array} -- re-measure`);
+  }
 
   // Typo guard: every curated name must exist in the real data.
   for (const [tier, names] of [['common', common], ['hard', hard]]) {
@@ -193,17 +226,26 @@ for (const [deck, { array, keyIndex }] of Object.entries(SOURCES)) {
   const overlap = common.filter(n => hard.includes(n));
   for (const n of overlap) problems.push(`${deck}: "${n}" is in both common and hard`);
 
-  const commonOk = common.filter(n => realKeys.has(n));
-  const hardOk = hard.filter(n => realKeys.has(n));
-  const medium = rows.length - commonOk.length - hardOk.length;
+  // A card that can't render in Matching Pairs must never be tiered.
+  for (const [tier, names] of [['common', common], ['hard', hard]]) {
+    for (const name of names) {
+      if (ineligible.has(name)) {
+        problems.push(`${deck}.${tier}: "${name}" does not fit a Matching Pairs tile at ${ELIGIBILITY_BAR}`);
+      }
+    }
+  }
+  const eligibleCount = rows.length - [...ineligible].filter(n => realKeys.has(n)).length;
+  const commonOk = common.filter(n => realKeys.has(n) && !ineligible.has(n));
+  const hardOk = hard.filter(n => realKeys.has(n) && !ineligible.has(n));
+  const medium = eligibleCount - commonOk.length - hardOk.length;
 
   // Matchdle needs 2 common + 2 medium + 1 hard from a single deck.
   if (commonOk.length < 2) problems.push(`${deck}: needs >=2 common, has ${commonOk.length}`);
   if (hardOk.length < 1) problems.push(`${deck}: needs >=1 hard, has ${hardOk.length}`);
   if (medium < 2) problems.push(`${deck}: needs >=2 medium, has ${medium}`);
 
-  emitted[deck] = { common: commonOk, hard: hardOk };
-  report.push({ deck, array, total: rows.length, common: commonOk.length, medium, hard: hardOk.length });
+  emitted[deck] = { common: commonOk, hard: hardOk, ineligible: [...ineligible].filter(n => realKeys.has(n)) };
+  report.push({ deck, array, total: rows.length, elig: eligibleCount, common: commonOk.length, medium, hard: hardOk.length });
 }
 
 /* Validate flag families against the real country list. */
@@ -227,15 +269,17 @@ for (const [deck, { array, keyIndex }] of Object.entries(SOURCES)) {
   famReport = { families: Object.keys(FLAG_FAMILIES).length, grouped, distinctive: flagRows.length - grouped };
 }
 
-console.log('deck            source           total  common  medium  hard   2/2/1');
-console.log('-'.repeat(72));
+console.log(`eligibility bar: ${ELIGIBILITY_BAR}`);
+console.log();
+console.log('deck            source           total  elig  common  medium  hard   2/2/1');
+console.log('-'.repeat(78));
 for (const r of report) {
   const ok = r.common >= 2 && r.medium >= 2 && r.hard >= 1 ? 'yes' : 'NO';
   console.log(
     r.deck.padEnd(15) + r.array.padEnd(17) +
-    String(r.total).padStart(5) + String(r.common).padStart(8) +
-    String(r.medium).padStart(8) + String(r.hard).padStart(6) +
-    ok.padStart(8)
+    String(r.total).padStart(5) + String(r.elig).padStart(6) +
+    String(r.common).padStart(8) + String(r.medium).padStart(8) +
+    String(r.hard).padStart(6) + ok.padStart(8)
   );
 }
 
@@ -254,6 +298,7 @@ const body = Object.entries(emitted).map(([deck, t]) =>
   `    ${deck}: {\n` +
   `      common: ${JSON.stringify(t.common)},\n` +
   `      hard: ${JSON.stringify(t.hard)},\n` +
+  `      ineligible: ${JSON.stringify(t.ineligible)},\n` +
   `    },`
 ).join('\n');
 
@@ -284,6 +329,13 @@ ${body}
     return fa.some(f => fb.includes(f));
   }
 
+  /* Cards that cannot render in a Matching Pairs tile at the worst
+   * supported screen (${ELIGIBILITY_BAR}). Never put one in a puzzle. */
+  function matchdleEligible(deck, key) {
+    const t = TIERS[deck];
+    return !t || !t.ineligible.includes(key);
+  }
+
   function matchdleTier(deck, key) {
     const t = TIERS[deck];
     if (!t) return 'medium';
@@ -295,6 +347,7 @@ ${body}
   window.MATCHDLE_TIERS = TIERS;
   window.MATCHDLE_FLAG_FAMILIES = FLAG_FAMILIES;
   window.matchdleTier = matchdleTier;
+  window.matchdleEligible = matchdleEligible;
   window.matchdleFamilies = matchdleFamilies;
   window.matchdleCompetes = matchdleCompetes;
 })();
