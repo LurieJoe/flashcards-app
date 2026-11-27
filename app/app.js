@@ -2,7 +2,7 @@
 
 /* App version — keep in sync with the service-worker CACHE name.
    Shown at the bottom of Settings so you can confirm which build is running. */
-const APP_VERSION = 'v67';
+const APP_VERSION = 'v68';
 
 /* ============================================================
    Storage model (multi-deck)
@@ -589,13 +589,6 @@ function showView(name) {
     document.getElementById('bulk-input').value = cardsToText(activeDeck().cards);
     updateCount();
     setManualEditorOpen(false);
-    ensureGeneratorsLoaded().then(initGenerator).catch(() => {
-      const genStatusEl = document.getElementById('gen-status');
-      if (genStatusEl) {
-        genStatusEl.style.color = 'var(--danger)';
-        genStatusEl.textContent = 'Could not load built-in decks. Check your connection and try again.';
-      }
-    });
   }
   maybeNavTip(name);
 }
@@ -905,8 +898,14 @@ function builtinDeckExists(pack) {
   return state.decks.some(d => d.name === pack.name || d.name.startsWith(pack.name + ' ('));
 }
 
+function builtinCardCount() {
+  const el = document.getElementById('builtin-count');
+  const n = el ? parseInt(el.value, 10) : 0;
+  return Number.isFinite(n) && n > 0 ? n : 0;   // 0 means the whole deck
+}
+
 function addBuiltInDeck(pack) {
-  const cards = pack.cardsFor(0);
+  const cards = pack.cardsFor(builtinCardCount());
   if (!cards.length) return null;
   const deck = { id: uid(), name: uniqueName(pack.name), cards };
   state.decks.push(deck);
@@ -971,7 +970,9 @@ function renderBuiltinList() {
         btn.addEventListener('click', () => {
           const deck = addBuiltInDeck(pack);
           if (!deck) { setBuiltinStatus('That deck is empty right now. Try another.'); return; }
-          setBuiltinStatus(`Added “${deck.name}” — ${deck.cards.length} cards. Tick it above to study.`);
+          const asked = builtinCardCount();
+          const capped = asked && asked > deck.cards.length ? ` (that deck only has ${deck.cards.length})` : '';
+          setBuiltinStatus(`Added “${deck.name}” — ${deck.cards.length} cards${capped}. Tick it above to study.`);
           renderDeckList();
           renderDeckOptions();
           renderBuiltinList();
@@ -4528,7 +4529,7 @@ if ('serviceWorker' in navigator) {
     document.getElementById('update-ready-restart').addEventListener('click', () => {
       if (!waitingWorker) return;
       updateRequested = true;
-      waitingWorker.postMessage('activate-v67');
+      waitingWorker.postMessage('activate-v68');
     });
     document.getElementById('update-ready-later').addEventListener('click', hideUpdateReady);
   }

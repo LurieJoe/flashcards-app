@@ -308,15 +308,26 @@
    * that is the card they're curious about. Falls back to the puzzle's hard
    * card, which they most likely solved by elimination rather than by knowing
    * it, so they'd leave having learned nothing about it. */
+  /* Label the fact with the card as the player saw it -- the left tile's own
+   * wording -- rather than the internal key. For the flags deck the question
+   * is an image token with nothing to read, so the answer stands in. */
+  function factSubject(pairIndex) {
+    const p = state.puzzle.pairs[pairIndex];
+    return FLAG_RE.test(String(p.q).trim()) ? p.a : p.q;
+  }
+
   function pickFact() {
     const keyFor = i => `${state.puzzle.deck}:${state.puzzle.pairs[i].key}`;
     const missed = (state.firstMisses || []).filter(i => state.facts[keyFor(i)]);
     if (missed.length) {
       const idx = missed[Math.floor(seeded('fact:' + state.puzzle.date)() * missed.length)];
-      return { key: state.puzzle.pairs[idx].key, text: state.facts[keyFor(idx)] };
+      return { subject: factSubject(idx), text: state.facts[keyFor(idx)] };
     }
+    const hardIndex = state.puzzle.pairs.findIndex(p => p.key === state.puzzle.hard);
     const hardKey = `${state.puzzle.deck}:${state.puzzle.hard}`;
-    if (state.facts[hardKey]) return { key: state.puzzle.hard, text: state.facts[hardKey] };
+    if (hardIndex >= 0 && state.facts[hardKey]) {
+      return { subject: factSubject(hardIndex), text: state.facts[hardKey] };
+    }
     return null;
   }
 
@@ -382,13 +393,20 @@
     if (fact) {
       const box = document.createElement('div');
       box.className = 'md-fact';
-      const h3 = document.createElement('strong');
-      h3.textContent = fact.key;
+
+      const label = document.createElement('span');
+      label.className = 'md-fact-label';
+      label.textContent = 'Fun fact';
+
+      const subject = document.createElement('strong');
+      subject.className = 'md-fact-subject';
+      subject.textContent = fact.subject;
+
       const body = document.createElement('p');
-      body.style.margin = '4px 0 0';
+      body.className = 'md-fact-body';
       body.textContent = fact.text;
-      box.appendChild(h3);
-      box.appendChild(body);
+
+      box.append(label, subject, body);
       resultEl.appendChild(box);
     }
 

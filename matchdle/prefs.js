@@ -35,6 +35,30 @@
     } catch { return fallback; }
   }
 
+  /* Two kinds of preference, deliberately handled differently — the same split
+   * Mapdle uses with Geography Gym:
+   *
+   *   LOOKS (theme, accent) inherit from the study app, but a local choice
+   *   made here wins. Someone can reasonably want a dark daily puzzle and a
+   *   light study app.
+   *
+   *   ACCESSIBILITY (colorblind, contrast, font size) is ONE setting shared
+   *   both ways, with no local override. A person's eyes don't change between
+   *   pages, and a per-page override would just be a trap. */
+  const OWN_PREFIX = 'matchdle:';
+
+  function getLook(suffix, fallback) {
+    try {
+      const own = localStorage.getItem(OWN_PREFIX + suffix);
+      if (own !== null) return own;
+    } catch { /* fall through to the inherited value */ }
+    return get(suffix, fallback);
+  }
+
+  function setLook(suffix, value) {
+    try { localStorage.setItem(OWN_PREFIX + suffix, value); } catch { /* ignore */ }
+  }
+
   function set(suffix, value) {
     try { localStorage.setItem(key(suffix), value); } catch { /* private mode */ }
   }
@@ -50,9 +74,9 @@
    * grow another attribute. */
   function apply() {
     const root = document.documentElement;
-    const mode = get('theme', 'system');
+    const mode = getLook('theme', 'system');
     root.setAttribute('data-theme', mode);
-    root.setAttribute('data-accent', get('accent', 'indigo'));
+    root.setAttribute('data-accent', getLook('accent', 'indigo'));
     root.setAttribute('data-contrast', bool('pref.highContrast', false) ? 'high' : 'normal');
     root.setAttribute('data-font', get('pref.font', 'default'));
 
@@ -71,13 +95,13 @@
 
   /* Published first: the rest of the page reads preferences through this, and
    * a failure while applying the theme must not take the API down with it. */
-  window.MDPrefs = { key, get, set, bool, apply };
+  window.MDPrefs = { key, get, set, bool, getLook, setLook, apply };
 
   try { apply(); } catch { /* page still renders, just unthemed */ }
 
   /* Follow the OS while the player is on "System", same as the app does. */
   try {
     window.matchMedia('(prefers-color-scheme: dark)')
-      .addEventListener('change', () => { if (get('theme', 'system') === 'system') apply(); });
+      .addEventListener('change', () => { if (getLook('theme', 'system') === 'system') apply(); });
   } catch { /* older browsers, or no matchMedia */ }
 })();

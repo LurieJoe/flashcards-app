@@ -44,7 +44,11 @@
   .md-note { color: var(--muted); font-size: calc(13px * var(--fscale)); }
   .md-fact { margin-top: 14px; padding: 12px 14px; border-radius: 11px;
     background: var(--surface-2); font-size: calc(13px * var(--fscale)); line-height: 1.45; }
-  .md-fact strong { color: var(--accent, #6366f1); }
+  .md-fact-label { display: block; font-size: calc(11px * var(--fscale));
+    font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); }
+  .md-fact-subject { display: block; margin-top: 5px; color: var(--accent, #6366f1); }
+  .md-fact-body { margin: 3px 0 0; }
   .md-help { margin: -6px 0 14px; color: var(--muted); font-size: calc(13px * var(--fscale)); }
   .md-help summary { cursor: pointer; font-weight: 700; color: var(--text); }
   .md-help p { margin: 8px 0; line-height: 1.5; }

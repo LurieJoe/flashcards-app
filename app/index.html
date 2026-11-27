@@ -195,8 +195,19 @@
         <details id="builtin-browser" class="builtin-browser">
           <summary><span class="builtin-summary-text">Browse built-in decks</span></summary>
           <p class="builtin-intro">Ready-made decks you can study straight away. Picking one adds it to your decks.</p>
-          <input type="search" id="builtin-filter" class="builtin-filter"
-                 placeholder="Filter decks" aria-label="Filter built-in decks" autocomplete="off" />
+          <div class="builtin-controls">
+            <input type="search" id="builtin-filter" class="builtin-filter"
+                   placeholder="Filter decks" aria-label="Filter built-in decks" autocomplete="off" />
+            <label class="builtin-size">
+              <span>Cards</span>
+              <select id="builtin-count">
+                <option value="0" selected>All</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+          </div>
           <p id="builtin-status" class="builtin-status" role="status"></p>
           <div id="builtin-list" class="builtin-list"></div>
         </details>
@@ -353,35 +364,10 @@
         <button id="delete-deck-btn" class="icon-btn" title="Delete deck" aria-label="Delete deck">&#128465;</button>
       </div>
 
-      <section class="generator">
-        <h3>✨ Auto-create a deck</h3>
-        <p class="help">Choose from 50+ built-in decks, organized into eight categories. Nothing is created until you select Generate.</p>
-        <form id="gen-form" class="gen-row">
-          <label class="gen-field">
-            <span>Category</span>
-            <select id="gen-category">
-              <option value="">All categories</option>
-            </select>
-          </label>
-          <label class="gen-field gen-deck-field">
-            <span>Built-in deck</span>
-            <select id="gen-topic">
-              <option value="">Choose a deck</option>
-            </select>
-          </label>
-          <label class="gen-field gen-count-field">
-            <span>Cards</span>
-            <select id="gen-count">
-              <option value="10">10</option>
-              <option value="25" selected>25</option>
-              <option value="50">50</option>
-              <option value="0">All</option>
-            </select>
-          </label>
-          <button type="submit" id="gen-btn" class="btn primary">Generate</button>
-        </form>
-        <p id="gen-status" class="status" aria-live="polite"></p>
-      </section>
+      <p class="help import-builtin-note">
+        Looking for the built-in decks? They're on the <strong>Study</strong> tab now —
+        browse all 50+ and add one in a tap. This tab is for cards you bring or write yourself.
+      </p>
 
       <div class="import-row">
         <label class="btn" for="file-input">Import file</label>

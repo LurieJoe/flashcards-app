@@ -2007,10 +2007,18 @@ textarea {
 .builtin-browser > summary::before { content: '\25B8'; display: inline-block; margin-right: 8px; transition: transform .15s; }
 .builtin-browser[open] > summary::before { transform: rotate(90deg); }
 .builtin-intro { margin: 8px 0; color: var(--muted); font-size: 0.86rem; }
+.builtin-controls { display: flex; gap: 8px; align-items: flex-end; margin: 4px 0 8px; }
+.builtin-size { display: flex; flex-direction: column; gap: 3px; }
+.builtin-size span { color: var(--muted); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; }
+.builtin-size select { padding: 9px 10px; border: 2px solid var(--surface-2);
+  border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; }
+.import-builtin-note { margin: 16px 0; }
 .builtin-filter {
-  width: 100%; box-sizing: border-box; padding: 9px 11px; margin: 4px 0 8px;
+  flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 9px 11px; margin: 4px 0 8px;
   border: 2px solid var(--surface-2); border-radius: 9px;
   background: var(--bg); color: var(--text); font: inherit;
+  padding: 9px 11px; margin: 0;
 }
 .builtin-status { margin: 4px 0; color: var(--muted); font-size: 0.84rem; min-height: 1.1em; }
 .builtin-list { display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; }
