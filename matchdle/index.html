@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Matchdle — Flashcard Flurry</title>
+<meta name="description" content="Matchdle — a daily matching-pairs puzzle from Flashcard Flurry. Five pairs, three tries." />
+<link rel="stylesheet" href="../site.css" />
+<link rel="stylesheet" href="../app/styles.css" />
+<link rel="icon" href="../app/icons/icon-192.png" />
+<style>
+  .md-wrap { max-width: 640px; margin: 0 auto; padding: 16px 20px 40px; }
+  .md-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .md-title { font-size: calc(22px * var(--fscale)); font-weight: 800; margin: 0; }
+  .md-sub { color: var(--muted); font-size: calc(13px * var(--fscale)); margin: 0 0 14px; }
+  .md-tries { display: flex; gap: 6px; align-items: center; }
+  .md-pip { width: 11px; height: 11px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--surface-2); }
+  .md-pip.live { background: var(--accent, #4f46e5); border-color: var(--accent, #4f46e5); }
+  .md-pip.spent { background: transparent; }
+  .match-tile.md-picked { outline: 3px solid var(--accent, #4f46e5); outline-offset: -3px; }
+  .match-tile.md-linked { border-color: var(--accent, #4f46e5); }
+  .match-tile.md-locked { opacity: .5; filter: grayscale(1); pointer-events: none; }
+  .match-tile.md-wrong { animation: md-shake .3s; }
+  .match-tile.md-revealed { border-color: #f59e0b; opacity: .85; pointer-events: none; }
+  .match-tile.md-revealed .md-badge { color: #f59e0b; }
+  @keyframes md-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .md-badge { position: absolute; top: 3px; right: 5px; font-size: 11px; font-weight: 800; color: var(--accent, #4f46e5); }
+  .match-tile { position: relative; }
+  .md-actions { margin-top: 16px; display: flex; gap: 10px; }
+  .md-btn { flex: 1; padding: 13px; border-radius: 12px; border: 0; font: inherit; font-weight: 700;
+    background: var(--accent, #4f46e5); color: #fff; cursor: pointer; }
+  .md-btn[disabled] { opacity: .4; cursor: default; }
+  .md-btn.secondary { background: var(--surface-2); color: var(--text); }
+  .md-result { margin-top: 20px; padding: 16px; border-radius: 14px; background: var(--surface); border: 2px solid var(--surface-2); }
+  .md-result h2 { margin: 0 0 6px; font-size: calc(18px * var(--fscale)); }
+  .md-grid { font-size: 20px; letter-spacing: 2px; line-height: 1.5; margin: 10px 0; }
+  .md-note { color: var(--muted); font-size: calc(13px * var(--fscale)); }
+  .md-fact { margin-top: 14px; padding: 12px 14px; border-radius: 11px;
+    background: var(--surface-2); font-size: calc(13px * var(--fscale)); line-height: 1.45; }
+  .md-fact strong { color: var(--accent, #6366f1); }
+  .md-preview { background: #7c2d12; color: #fff; padding: 7px 12px; border-radius: 9px;
+    font-size: 13px; margin-bottom: 12px; }
+  .md-tile-flag { max-width: 58px; max-height: 58px; display: block; margin: 0 auto; }
+
+  /* Landscape on a phone: the 2x5 board needs ~570px of height and there is
+   * barely 390px, so it turns into 5 columns by 2 rows instead. The existing
+   * DOM order is L0,R0,L1,R1,... so filling by COLUMN puts every question on
+   * the top row and every answer on the bottom, with no markup change.
+   * The 640px wrap limit is also lifted -- in landscape that clamp makes the
+   * tiles narrower than portrait rather than wider. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .md-wrap { max-width: none; padding: 8px 14px 16px; }
+    .md-title { font-size: calc(17px * var(--fscale)); }
+    .md-sub { margin-bottom: 8px; }
+    .match-board {
+      grid-auto-flow: column;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    /* The playing surface sizes itself to the screen and the board takes
+     * whatever is left, so the tiles shrink to fit rather than being guessed
+     * at with a vh figure. No scrolling while you play; the results card
+     * still sits below and is scrolled to on purpose.
+     * svh rather than vh so a phone's collapsing browser bar doesn't lie. */
+    .md-play { min-height: 100svh; display: flex; flex-direction: column; }
+    .match-board { flex: 1 1 auto; min-height: 0; }
+    .match-tile { height: auto; min-height: 0; }
+    .md-actions { flex: 0 0 auto; margin-top: 10px; }
+    .md-btn { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+  <main class="md-wrap">
+    <div class="md-play">
+    <div id="preview-note" hidden class="md-preview"></div>
+    <div class="md-head">
+      <h1 class="md-title">Matchdle</h1>
+      <div class="md-tries" id="tries" aria-label="Tries remaining"></div>
+    </div>
+    <p class="md-sub" id="subtitle">Loading today's puzzle…</p>
+
+    <div class="match-board" id="board"></div>
+
+    <div class="md-actions">
+      <button class="md-btn secondary" id="clear" type="button">Clear</button>
+      <button class="md-btn" id="submit" type="button" disabled>Submit</button>
+    </div>
+    </div>
+
+    <section class="md-result" id="result" hidden></section>
+  </main>
+  <script src="matchdle.js"></script>
+</body>
+</html>
