@@ -34,7 +34,8 @@ const DAYS = Number(arg('days', 180));
 const START = arg('start', '2027-01-01');
 const COOLDOWN = Number(arg('cooldown', 18));        // days before a card may reappear
 const PAIR_COOLDOWN = Number(arg('paircooldown', 180)); // days before a contender pair may reappear
-const DECK_GAP = Number(arg('deckgap', 5));          // min days between appearances of the same deck
+const DECK_GAP = Number(arg('deckgap', 2));          // min days between appearances of the same deck
+const FLAVOR_GAP = Number(arg('flavorgap', 7));     // min days between the same *kind* of puzzle
 const PRINT = Number(arg('print', 10));
 const dryRun = process.argv.includes('--dry-run');
 
@@ -60,7 +61,7 @@ function extractArray(src, name) {
 const genSrc = readFileSync(GEN, 'utf8');
 const tierWindow = {};
 new Function('window', readFileSync(TIERS, 'utf8'))(tierWindow);
-const { MATCHDLE_TIERS, MATCHDLE_FLAG_FAMILIES, matchdleTier, matchdleEligible } = tierWindow;
+const { MATCHDLE_TIERS, MATCHDLE_FAMILIES, matchdleTier, matchdleEligible } = tierWindow;
 
 /* ---------- decks ---------- */
 
@@ -68,25 +69,21 @@ const DECKS = {
   flags: {
     label: 'Flags',
     array: 'WORLD_FLAGS',
-    families: MATCHDLE_FLAG_FAMILIES,
     card: ([code, country]) => ({ key: country, q: `{{flag:${code}}}`, a: country }),
   },
   worldCapitals: {
     label: 'World capitals',
     array: 'WORLD_CAPITALS',
-    families: null,
     card: ([country, capital]) => ({ key: country, q: `Capital of ${country}?`, a: capital }),
   },
   usCapitals: {
     label: 'US capitals',
     array: 'US_CAPITALS',
-    families: null,
     card: ([state, capital]) => ({ key: state, q: `Capital of ${state}?`, a: capital }),
   },
   usStates: {
     label: 'State abbreviations',
     array: 'US_STATES',
-    families: null,
     card: ([state, abbr]) => ({ key: state, q: `What is the postal abbreviation for ${state}?`, a: abbr }),
   },
 };
@@ -110,7 +107,6 @@ for (const [id, label, array, shape, overrides] of LANGUAGES) {
   DECKS[id] = {
     label: label + ' vocabulary',
     array,
-    families: null,
     rows: () => {
       const raw = extractArray(genSrc, array);
       return ENGLISH.map((en, i) => {
@@ -124,6 +120,7 @@ for (const [id, label, array, shape, overrides] of LANGUAGES) {
 const warnings = [];
 const pool = {};
 for (const [id, def] of Object.entries(DECKS)) {
+  def.families = MATCHDLE_FAMILIES[id] || null;
   const rows = def.rows ? def.rows() : extractArray(genSrc, def.array);
   const cards = (def.rows ? rows : rows.map(def.card))
     .filter(c => matchdleEligible(id, c.key))
@@ -169,7 +166,17 @@ const shuffled = (arr, rnd) => { const a = arr.slice(); for (let i = a.length - 
 
 /* ---------- build one puzzle ---------- */
 
-function buildPuzzle(deckId, rnd, lastUsed, dayIndex, pairLastUsed) {
+/* A puzzle's "flavor" is what actually makes it feel repetitive. For a deck
+ * with families that is the contender family -- a Nordic-cross day and a
+ * pan-African day are different experiences even though both are flags. For a
+ * deck without families the deck itself is the flavor. Spacing flavors rather
+ * than decks is what lets a deep deck carry more days without going stale. */
+function flavorOf(deckId, contenders) {
+  const shared = contenders[0].fams.filter(f => contenders[1].fams.includes(f));
+  return shared.length ? `${deckId}:${shared[0]}` : deckId;
+}
+
+function buildPuzzle(deckId, rnd, lastUsed, dayIndex, pairLastUsed, flavorLastUsed) {
   const deck = pool[deckId];
   const fresh = c => !(c.key in lastUsed) || dayIndex - lastUsed[c.key] >= COOLDOWN;
 
@@ -184,20 +191,33 @@ function buildPuzzle(deckId, rnd, lastUsed, dayIndex, pairLastUsed) {
       const pairId = [hard.key, partner.key].sort().join('|');
       if (pairId in pairLastUsed && dayIndex - pairLastUsed[pairId] < PAIR_COOLDOWN) continue;
       const contenders = [hard, partner];
+      const flavor = flavorOf(deckId, contenders);
+      if (flavor in flavorLastUsed && dayIndex - flavorLastUsed[flavor] < FLAVOR_GAP) continue;
 
-      const clash = (c, have) => have.some(h => c.key === h.key || competes(c, h));
+      /* Only cards a player CANNOT place compete. Commons are placed by
+       * definition, so two commons sharing a family is harmless -- requiring
+       * them to be disjoint was an over-constraint, and it made decks whose
+       * commons are all one kind (Mandarin: hello, thank you, yes, no, all
+       * courtesy words) unable to build any puzzle at all.
+       * The medium anchor is the one that must stay clear of the contenders,
+       * since a missed medium that competes with them becomes a third
+       * contender and changes the puzzle's shape. */
+      const taken = new Set(contenders.map(c => c.key));
       const anchors = [];
       for (const tier of ['common', 'common', 'medium']) {
-        const found = shuffled(deck.byTier[tier].filter(fresh), rnd)
-          .find(c => !clash(c, [...contenders, ...anchors]));
+        const found = shuffled(deck.byTier[tier].filter(fresh), rnd).find(c => {
+          if (taken.has(c.key)) return false;
+          return tier === 'common' ? true : !contenders.some(h => competes(c, h));
+        });
         if (!found) break;
+        taken.add(found.key);
         anchors.push(found);
       }
       if (anchors.length !== 3) continue;
 
       const cards = [...anchors, ...contenders];
       if (!conflictFree(cards)) continue;
-      return { deck: deckId, contenders, anchors, cards, pairId, mode: deck.families ? 'family' : 'tier-only' };
+      return { deck: deckId, contenders, anchors, cards, pairId, flavor, mode: deck.families ? 'family' : 'tier-only' };
     }
   }
   return null;
@@ -211,6 +231,7 @@ function buildPuzzle(deckId, rnd, lastUsed, dayIndex, pairLastUsed) {
 const lastUsed = {};
 const deckLastUsed = {};
 const pairLastUsed = {};
+const flavorLastUsed = {};
 const schedule = [];
 const skipped = [];
 const start = new Date(START + 'T00:00:00Z');
@@ -222,13 +243,14 @@ for (let i = 0; i < DAYS; i++) {
   const available = Object.keys(pool).filter(d => !(d in deckLastUsed) || i - deckLastUsed[d] >= DECK_GAP);
   if (!available.length) { skipped.push({ date, why: `every deck used within ${DECK_GAP} days` }); continue; }
   for (const deckId of shuffled(available, rnd)) {
-    puzzle = buildPuzzle(deckId, rnd, lastUsed, i, pairLastUsed);
+    puzzle = buildPuzzle(deckId, rnd, lastUsed, i, pairLastUsed, flavorLastUsed);
     if (puzzle) break;
   }
   if (!puzzle) { skipped.push({ date, why: 'no deck could build a valid puzzle' }); continue; }
   deckLastUsed[puzzle.deck] = i;
 
   pairLastUsed[puzzle.pairId] = i;
+  flavorLastUsed[puzzle.flavor] = i;
   for (const c of puzzle.cards) lastUsed[c.key] = i;
   schedule.push({
     date,
@@ -247,7 +269,7 @@ const byDeck = {};
 for (const p of schedule) byDeck[p.deck] = (byDeck[p.deck] || 0) + 1;
 const tierOnly = schedule.filter(p => p.mode === 'tier-only').length;
 
-console.log(`${schedule.length} of ${DAYS} days scheduled from ${START}  (deck gap ${DECK_GAP} days)`);
+console.log(`${schedule.length} of ${DAYS} days scheduled from ${START}  (deck gap ${DECK_GAP}, flavor gap ${FLAVOR_GAP})`);
 if (skipped.length) {
   const why = {};
   for (const s of skipped) why[s.why] = (why[s.why] || 0) + 1;

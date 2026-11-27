@@ -92,9 +92,10 @@ const CURATED = {
     ],
     hard: [
       'Mississippi', 'Missouri', 'Minnesota', 'Montana', 'Maine', 'Maryland',
-      'Alabama', 'Alaska', 'Arkansas', 'Arizona', 'Nebraska', 'Nevada',
-      'New Hampshire', 'New Mexico', 'Iowa', 'Idaho', 'Indiana', 'Kansas',
-      'Kentucky',
+      'Alaska', 'Arkansas', 'Arizona', 'Nebraska', 'Nevada',
+      'New Hampshire', 'New Mexico', 'Iowa', 'Idaho', 'Kansas', 'Kentucky',
+      // added so the w/c/o/s/v clusters have a hard card to pair with
+      'Wyoming', 'Connecticut', 'Oregon', 'South Dakota', 'Vermont',
     ],
   },
 
@@ -118,8 +119,8 @@ const CURATED = {
     common: ['one', 'two', 'three', 'hello', 'goodbye', 'thank you', 'yes',
       'no', 'please', 'cat', 'dog', 'house', 'water', 'friend', 'love', 'sun',
       'red', 'big', 'small'],
-    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy', 'sad',
-      'cold', 'hot', 'yellow', 'green', 'boy', 'girl', 'city', 'car', 'moon'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy',
+      'cold', 'yellow', 'green', 'boy', 'girl', 'moon'],
   },
   portuguese: {
     // 'thank you' is ineligible here -- the card carries both gendered forms
@@ -175,7 +176,8 @@ const CURATED = {
  * least one family; anchors must be pairwise family-disjoint.
  * ------------------------------------------------------------------ */
 
-const FLAG_FAMILIES = {
+const FAMILIES = {
+  flags: {
   'nordic-cross': ['Denmark', 'Sweden', 'Norway', 'Finland', 'Iceland'],
   'pan-arab': ['Egypt', 'Iraq', 'Syria', 'Yemen', 'Sudan', 'Jordan', 'Kuwait',
     'United Arab Emirates', 'Palestine'],
@@ -205,7 +207,77 @@ const FLAG_FAMILIES = {
   'hoist-triangle': ['Philippines', 'Sudan', 'Jordan', 'Kuwait', 'South Sudan',
     'Djibouti', 'Mozambique', 'Zimbabwe', 'Bahamas', 'Guyana',
     'Equatorial Guinea', 'Eritrea', 'Vanuatu', 'Czechia', 'Comoros'],
+  },
+
+  /* World capitals compete by region: Accra, Abuja, and Addis Ababa are
+   * substitutable for each other; Accra and Oslo are not. */
+  worldCapitals: {
+    'western-europe': ['France', 'Germany', 'Italy', 'Spain', 'Portugal',
+      'Netherlands', 'Belgium', 'Switzerland', 'Austria', 'Ireland', 'United Kingdom'],
+    'nordic': ['Sweden', 'Norway', 'Denmark', 'Finland', 'Iceland'],
+    'eastern-europe': ['Russia', 'Poland', 'Ukraine', 'Czechia', 'Hungary', 'Greece', 'Türkiye'],
+    'east-asia': ['Japan', 'China', 'South Korea', 'North Korea'],
+    'southeast-asia': ['Thailand', 'Vietnam', 'Indonesia', 'Philippines', 'Malaysia', 'Cambodia'],
+    'south-asia': ['India', 'Pakistan', 'Bangladesh'],
+    'middle-east-central-asia': ['Saudi Arabia', 'Iran', 'Iraq', 'Kazakhstan'],
+    'north-africa': ['Egypt', 'Morocco'],
+    'sub-saharan-africa': ['South Africa', 'Kenya', 'Nigeria', 'Ghana', 'Ethiopia'],
+    'north-america': ['Canada', 'Mexico', 'United States', 'Cuba'],
+    'south-america': ['Brazil', 'Argentina', 'Chile', 'Peru', 'Colombia'],
+    'oceania': ['Australia', 'New Zealand'],
+  },
+
+  usCapitals: {
+    'new-england': ['Maine', 'New Hampshire', 'Vermont', 'Massachusetts', 'Rhode Island', 'Connecticut'],
+    'mid-atlantic': ['New York', 'New Jersey', 'Pennsylvania', 'Delaware', 'Maryland'],
+    'southeast': ['Virginia', 'West Virginia', 'North Carolina', 'South Carolina',
+      'Georgia', 'Florida', 'Kentucky', 'Tennessee', 'Alabama', 'Mississippi'],
+    'midwest': ['Ohio', 'Indiana', 'Illinois', 'Michigan', 'Wisconsin', 'Minnesota', 'Iowa', 'Missouri'],
+    'plains': ['North Dakota', 'South Dakota', 'Nebraska', 'Kansas'],
+    'south-central': ['Arkansas', 'Louisiana', 'Oklahoma', 'Texas'],
+    'mountain': ['Montana', 'Idaho', 'Wyoming', 'Colorado', 'Utah', 'Nevada', 'Arizona', 'New Mexico'],
+    'pacific': ['Washington', 'Oregon', 'California', 'Alaska', 'Hawaii'],
+  },
+
+  /* Abbreviations compete by first letter, not geography: MS/MO/MN/MT is the
+   * trap, and Maine sits in it while its neighbours do not. */
+  usStates: {
+    'm-cluster': ['Maine', 'Maryland', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana'],
+    'a-cluster': ['Alabama', 'Alaska', 'Arizona', 'Arkansas'],
+    'n-cluster': ['Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico',
+      'New York', 'North Carolina', 'North Dakota'],
+    'i-cluster': ['Idaho', 'Illinois', 'Indiana', 'Iowa'],
+    'w-cluster': ['Washington', 'West Virginia', 'Wisconsin', 'Wyoming'],
+    'c-cluster': ['California', 'Colorado', 'Connecticut'],
+    'o-cluster': ['Ohio', 'Oklahoma', 'Oregon'],
+    's-cluster': ['South Carolina', 'South Dakota'],
+    'v-cluster': ['Vermont', 'Virginia'],
+  },
+
+  /* One semantic grouping of the shared English key list serves all seven
+   * language decks. Within a deck, two unknown words of the same kind are
+   * what make a day feel like the last one. */
+  _languages: {
+    'numbers': ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
+    'colors': ['red', 'blue', 'green', 'yellow', 'black', 'white'],
+    'courtesy': ['hello', 'goodbye', 'please', 'thank you', 'yes', 'no'],
+    'people': ['friend', 'man', 'woman', 'boy', 'girl'],
+    'time': ['day', 'night', 'today', 'tomorrow'],
+    'places': ['house', 'school', 'city', 'country'],
+    'qualities': ['big', 'small', 'hot', 'cold'],
+    'feelings': ['love', 'happy', 'sad'],
+    'animals': ['dog', 'cat'],
+    'sky': ['sun', 'moon'],
+    'objects': ['book', 'car'],
+    'sustenance': ['water', 'food'],
+  },
 };
+
+/* Every language deck shares the _languages grouping. */
+for (const lang of ['spanish', 'french', 'portuguese', 'german', 'italian', 'japanese', 'mandarin']) {
+  FAMILIES[lang] = FAMILIES._languages;
+}
+delete FAMILIES._languages;
 
 /* ------------------------------------------------------------------ *
  * Matching Pairs eligibility.
@@ -321,25 +393,25 @@ for (const [deck, { array, keyIndex }] of Object.entries(SOURCES)) {
   report.push({ deck, array, total: rows.length, elig: eligibleCount, common: commonOk.length, medium, hard: hardOk.length });
 }
 
-/* Validate flag families against the real country list. */
+/* Validate every deck's families against its real keys. */
 {
-  const flagRows = extractArray(src, 'WORLD_FLAGS');
-  const realFlags = new Set(flagRows.map(r => r[1]));
-  const membership = new Map();
-  for (const [fam, members] of Object.entries(FLAG_FAMILIES)) {
-    for (const name of members) {
-      if (!realFlags.has(name)) {
-        problems.push(`FLAG_FAMILIES["${fam}"]: "${name}" is not in WORLD_FLAGS`);
-        continue;
+  famReport = {};
+  for (const [deck, groups] of Object.entries(FAMILIES)) {
+    const srcDef = SOURCES[deck];
+    if (!srcDef) { problems.push(`FAMILIES has "${deck}" but SOURCES does not`); continue; }
+    const realKeys = new Set(extractArray(src, srcDef.array).map(r => r[srcDef.keyIndex]));
+    const membership = new Map();
+    for (const [fam, members] of Object.entries(groups)) {
+      if (members.length < 2) problems.push(`FAMILIES.${deck}["${fam}"] has fewer than 2 members`);
+      for (const name of members) {
+        if (!realKeys.has(name)) { problems.push(`FAMILIES.${deck}["${fam}"]: "${name}" is not in ${srcDef.array}`); continue; }
+        if (!membership.has(name)) membership.set(name, []);
+        membership.get(name).push(fam);
       }
-      if (!membership.has(name)) membership.set(name, []);
-      membership.get(name).push(fam);
     }
-    if (members.length < 2) problems.push(`FLAG_FAMILIES["${fam}"] has fewer than 2 members`);
+    emittedFamilies[deck] = Object.fromEntries([...membership].map(([k, v]) => [k, v]));
+    famReport[deck] = { families: Object.keys(groups).length, grouped: membership.size, total: realKeys.size };
   }
-  emittedFamilies = Object.fromEntries([...membership].map(([k, v]) => [k, v]));
-  const grouped = membership.size;
-  famReport = { families: Object.keys(FLAG_FAMILIES).length, grouped, distinctive: flagRows.length - grouped };
 }
 
 console.log(`eligibility bar: ${ELIGIBILITY_BAR}`);
@@ -357,7 +429,32 @@ for (const r of report) {
 }
 
 if (famReport) {
-  console.log(`\nflag families: ${famReport.families}  |  flags in >=1 family: ${famReport.grouped}  |  distinctive: ${famReport.distinctive}`);
+  /* A family only yields a contender pair if it holds at least one hard AND
+   * one medium. An all-common or all-hard family is stranded: it can never
+   * produce a puzzle, and the deck quietly loses schedule capacity. */
+  for (const [deck, groups] of Object.entries(FAMILIES)) {
+    const srcDef = SOURCES[deck];
+    if (!srcDef) continue;
+    const { common, hard } = CURATED[deck];
+    const stranded = [];
+    let usable = 0;
+    for (const [fam, members] of Object.entries(groups)) {
+      const h = members.filter(m => hard.includes(m)).length;
+      const med = members.filter(m => !hard.includes(m) && !common.includes(m)).length;
+      if (h && med) usable++;
+      else stranded.push(`${fam} (no ${h ? 'medium' : 'hard'})`);
+    }
+    famReport[deck].usable = usable;
+    famReport[deck].stranded = stranded;
+  }
+  console.log();
+  console.log('families        groups  usable  stranded');
+  console.log('-'.repeat(70));
+  for (const [deck, r] of Object.entries(famReport)) {
+    console.log(deck.padEnd(15) + String(r.families).padStart(6) + String(r.usable).padStart(8) + '  ' + (r.stranded.length ? r.stranded.slice(0, 3).join(', ') : '-'));
+  }
+  console.log('\nA stranded family can never produce a contender pair. Move one of its');
+  console.log('members to the other tier, or accept the lost capacity.');
 }
 
 if (problems.length) {
@@ -387,18 +484,18 @@ const out = `'use strict';
 ${body}
   };
 
-  /* Flag visual-confusability families. A flag absent here is distinctive:
-   * it competes with nothing. Contenders must share a family; anchors must
-   * be pairwise family-disjoint. */
-  const FLAG_FAMILIES = ${famJson};
+  /* Confusability families, per deck. A card absent from its deck's map is
+   * distinctive: it competes with nothing, which makes it a safe anchor.
+   * Contenders must share a family; anchors must be pairwise disjoint. */
+  const FAMILIES = ${famJson};
 
-  function matchdleFamilies(country) {
-    return FLAG_FAMILIES[country] || [];
+  function matchdleFamilies(deck, key) {
+    return (FAMILIES[deck] || {})[key] || [];
   }
 
-  /* True when two flags could plausibly be mistaken for each other. */
-  function matchdleCompetes(a, b) {
-    const fa = matchdleFamilies(a), fb = matchdleFamilies(b);
+  /* True when two cards in a deck could plausibly be mistaken for each other. */
+  function matchdleCompetes(deck, a, b) {
+    const fa = matchdleFamilies(deck, a), fb = matchdleFamilies(deck, b);
     return fa.some(f => fb.includes(f));
   }
 
@@ -418,7 +515,7 @@ ${body}
   }
 
   window.MATCHDLE_TIERS = TIERS;
-  window.MATCHDLE_FLAG_FAMILIES = FLAG_FAMILIES;
+  window.MATCHDLE_FAMILIES = FAMILIES;
   window.matchdleTier = matchdleTier;
   window.matchdleEligible = matchdleEligible;
   window.matchdleFamilies = matchdleFamilies;

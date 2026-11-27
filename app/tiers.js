@@ -22,7 +22,7 @@
     },
     usStates: {
       common: ["California","Texas","New York","Florida","Ohio","Georgia","Hawaii","Illinois","Virginia","North Carolina","Washington"],
-      hard: ["Mississippi","Missouri","Minnesota","Montana","Maine","Maryland","Alabama","Alaska","Arkansas","Arizona","Nebraska","Nevada","New Hampshire","New Mexico","Iowa","Idaho","Indiana","Kansas","Kentucky"],
+      hard: ["Mississippi","Missouri","Minnesota","Montana","Maine","Maryland","Alaska","Arkansas","Arizona","Nebraska","Nevada","New Hampshire","New Mexico","Iowa","Idaho","Kansas","Kentucky","Wyoming","Connecticut","Oregon","South Dakota","Vermont"],
       ineligible: ["Massachusetts","Pennsylvania"],
     },
     spanish: {
@@ -32,7 +32,7 @@
     },
     french: {
       common: ["one","two","three","hello","goodbye","thank you","yes","no","please","cat","dog","house","water","friend","love","sun","red","big","small"],
-      hard: ["book","school","country","today","tomorrow","happy","sad","cold","hot","yellow","green","boy","girl","city","car","moon"],
+      hard: ["book","school","country","today","tomorrow","happy","cold","yellow","green","boy","girl","moon"],
       ineligible: [],
     },
     portuguese: {
@@ -62,351 +62,1858 @@
     },
   };
 
-  /* Flag visual-confusability families. A flag absent here is distinctive:
-   * it competes with nothing. Contenders must share a family; anchors must
-   * be pairwise family-disjoint. */
-  const FLAG_FAMILIES = {
-    "Denmark": [
-      "nordic-cross"
-    ],
-    "Sweden": [
-      "nordic-cross"
-    ],
-    "Norway": [
-      "nordic-cross"
-    ],
-    "Finland": [
-      "nordic-cross"
-    ],
-    "Iceland": [
-      "nordic-cross"
-    ],
-    "Egypt": [
-      "pan-arab"
-    ],
-    "Iraq": [
-      "pan-arab"
-    ],
-    "Syria": [
-      "pan-arab"
-    ],
-    "Yemen": [
-      "pan-arab"
-    ],
-    "Sudan": [
-      "pan-arab",
-      "hoist-triangle"
-    ],
-    "Jordan": [
-      "pan-arab",
-      "hoist-triangle"
-    ],
-    "Kuwait": [
-      "pan-arab",
-      "hoist-triangle"
-    ],
-    "United Arab Emirates": [
-      "pan-arab"
-    ],
-    "Palestine": [
-      "pan-arab"
-    ],
-    "Ghana": [
-      "pan-african"
-    ],
-    "Ethiopia": [
-      "pan-african"
-    ],
-    "Benin": [
-      "pan-african"
-    ],
-    "Burkina Faso": [
-      "pan-african"
-    ],
-    "Guinea-Bissau": [
-      "pan-african"
-    ],
-    "Zimbabwe": [
-      "pan-african",
-      "hoist-triangle"
-    ],
-    "Cameroon": [
-      "pan-african",
-      "red-yellow-green-vertical"
-    ],
-    "Senegal": [
-      "pan-african",
-      "red-yellow-green-vertical"
-    ],
-    "Mali": [
-      "pan-african",
-      "red-yellow-green-vertical"
-    ],
-    "Guinea": [
-      "pan-african",
-      "red-yellow-green-vertical"
-    ],
-    "Togo": [
-      "pan-african"
-    ],
-    "São Tomé and Príncipe": [
-      "pan-african"
-    ],
-    "Republic of the Congo": [
-      "pan-african",
-      "diagonal-band"
-    ],
-    "Chad": [
-      "blue-yellow-red-vertical"
-    ],
-    "Romania": [
-      "blue-yellow-red-vertical"
-    ],
-    "Moldova": [
-      "blue-yellow-red-vertical"
-    ],
-    "Andorra": [
-      "blue-yellow-red-vertical"
-    ],
-    "Ireland": [
-      "green-white-orange"
-    ],
-    "Côte d’Ivoire": [
-      "green-white-orange"
-    ],
-    "Niger": [
-      "green-white-orange"
-    ],
-    "India": [
-      "green-white-orange"
-    ],
-    "Russia": [
-      "pan-slavic"
-    ],
-    "Slovakia": [
-      "pan-slavic"
-    ],
-    "Slovenia": [
-      "pan-slavic"
-    ],
-    "Serbia": [
-      "pan-slavic"
-    ],
-    "Croatia": [
-      "pan-slavic"
-    ],
-    "Czechia": [
-      "pan-slavic",
-      "hoist-triangle"
-    ],
-    "Netherlands": [
-      "low-countries"
-    ],
-    "Luxembourg": [
-      "low-countries"
-    ],
-    "Türkiye": [
-      "star-and-crescent"
-    ],
-    "Tunisia": [
-      "star-and-crescent"
-    ],
-    "Pakistan": [
-      "star-and-crescent"
-    ],
-    "Azerbaijan": [
-      "star-and-crescent"
-    ],
-    "Algeria": [
-      "star-and-crescent"
-    ],
-    "Mauritania": [
-      "star-and-crescent"
-    ],
-    "Comoros": [
-      "star-and-crescent",
-      "hoist-triangle"
-    ],
-    "Maldives": [
-      "star-and-crescent"
-    ],
-    "Turkmenistan": [
-      "star-and-crescent"
-    ],
-    "Uzbekistan": [
-      "star-and-crescent"
-    ],
-    "Japan": [
-      "red-disc"
-    ],
-    "Bangladesh": [
-      "red-disc"
-    ],
-    "Laos": [
-      "red-disc"
-    ],
-    "Palau": [
-      "red-disc"
-    ],
-    "Australia": [
-      "union-jack-canton",
-      "southern-cross"
-    ],
-    "New Zealand": [
-      "union-jack-canton",
-      "southern-cross"
-    ],
-    "Fiji": [
-      "union-jack-canton"
-    ],
-    "Tuvalu": [
-      "union-jack-canton"
-    ],
-    "Papua New Guinea": [
-      "southern-cross"
-    ],
-    "Samoa": [
-      "southern-cross"
-    ],
-    "Brazil": [
-      "southern-cross"
-    ],
-    "El Salvador": [
-      "central-american"
-    ],
-    "Nicaragua": [
-      "central-american"
-    ],
-    "Honduras": [
-      "central-american"
-    ],
-    "Guatemala": [
-      "central-american"
-    ],
-    "Costa Rica": [
-      "central-american"
-    ],
-    "Argentina": [
-      "central-american"
-    ],
-    "Uruguay": [
-      "central-american"
-    ],
-    "Colombia": [
-      "gran-colombia"
-    ],
-    "Ecuador": [
-      "gran-colombia"
-    ],
-    "Venezuela": [
-      "gran-colombia"
-    ],
-    "Austria": [
-      "red-white-red"
-    ],
-    "Latvia": [
-      "red-white-red"
-    ],
-    "Lebanon": [
-      "red-white-red"
-    ],
-    "Peru": [
-      "red-white-red"
-    ],
-    "Canada": [
-      "red-white-red"
-    ],
-    "Italy": [
-      "green-white-red"
-    ],
-    "Mexico": [
-      "green-white-red"
-    ],
-    "Iran": [
-      "green-white-red"
-    ],
-    "Hungary": [
-      "green-white-red"
-    ],
-    "Bulgaria": [
-      "green-white-red"
-    ],
-    "Tajikistan": [
-      "green-white-red"
-    ],
-    "Micronesia": [
-      "pacific-blue"
-    ],
-    "Marshall Islands": [
-      "pacific-blue"
-    ],
-    "Nauru": [
-      "pacific-blue"
-    ],
-    "Kiribati": [
-      "pacific-blue"
-    ],
-    "Solomon Islands": [
-      "pacific-blue"
-    ],
-    "Tanzania": [
-      "diagonal-band"
-    ],
-    "Democratic Republic of the Congo": [
-      "diagonal-band"
-    ],
-    "Namibia": [
-      "diagonal-band"
-    ],
-    "Trinidad and Tobago": [
-      "diagonal-band"
-    ],
-    "Brunei": [
-      "diagonal-band"
-    ],
-    "Guyana": [
-      "diagonal-band",
-      "hoist-triangle"
-    ],
-    "Saint Kitts and Nevis": [
-      "diagonal-band"
-    ],
-    "Bhutan": [
-      "diagonal-band"
-    ],
-    "Philippines": [
-      "hoist-triangle"
-    ],
-    "South Sudan": [
-      "hoist-triangle"
-    ],
-    "Djibouti": [
-      "hoist-triangle"
-    ],
-    "Mozambique": [
-      "hoist-triangle"
-    ],
-    "Bahamas": [
-      "hoist-triangle"
-    ],
-    "Equatorial Guinea": [
-      "hoist-triangle"
-    ],
-    "Eritrea": [
-      "hoist-triangle"
-    ],
-    "Vanuatu": [
-      "hoist-triangle"
-    ]
+  /* Confusability families, per deck. A card absent from its deck's map is
+   * distinctive: it competes with nothing, which makes it a safe anchor.
+   * Contenders must share a family; anchors must be pairwise disjoint. */
+  const FAMILIES = {
+    "flags": {
+      "Denmark": [
+        "nordic-cross"
+      ],
+      "Sweden": [
+        "nordic-cross"
+      ],
+      "Norway": [
+        "nordic-cross"
+      ],
+      "Finland": [
+        "nordic-cross"
+      ],
+      "Iceland": [
+        "nordic-cross"
+      ],
+      "Egypt": [
+        "pan-arab"
+      ],
+      "Iraq": [
+        "pan-arab"
+      ],
+      "Syria": [
+        "pan-arab"
+      ],
+      "Yemen": [
+        "pan-arab"
+      ],
+      "Sudan": [
+        "pan-arab",
+        "hoist-triangle"
+      ],
+      "Jordan": [
+        "pan-arab",
+        "hoist-triangle"
+      ],
+      "Kuwait": [
+        "pan-arab",
+        "hoist-triangle"
+      ],
+      "United Arab Emirates": [
+        "pan-arab"
+      ],
+      "Palestine": [
+        "pan-arab"
+      ],
+      "Ghana": [
+        "pan-african"
+      ],
+      "Ethiopia": [
+        "pan-african"
+      ],
+      "Benin": [
+        "pan-african"
+      ],
+      "Burkina Faso": [
+        "pan-african"
+      ],
+      "Guinea-Bissau": [
+        "pan-african"
+      ],
+      "Zimbabwe": [
+        "pan-african",
+        "hoist-triangle"
+      ],
+      "Cameroon": [
+        "pan-african",
+        "red-yellow-green-vertical"
+      ],
+      "Senegal": [
+        "pan-african",
+        "red-yellow-green-vertical"
+      ],
+      "Mali": [
+        "pan-african",
+        "red-yellow-green-vertical"
+      ],
+      "Guinea": [
+        "pan-african",
+        "red-yellow-green-vertical"
+      ],
+      "Togo": [
+        "pan-african"
+      ],
+      "São Tomé and Príncipe": [
+        "pan-african"
+      ],
+      "Republic of the Congo": [
+        "pan-african",
+        "diagonal-band"
+      ],
+      "Chad": [
+        "blue-yellow-red-vertical"
+      ],
+      "Romania": [
+        "blue-yellow-red-vertical"
+      ],
+      "Moldova": [
+        "blue-yellow-red-vertical"
+      ],
+      "Andorra": [
+        "blue-yellow-red-vertical"
+      ],
+      "Ireland": [
+        "green-white-orange"
+      ],
+      "Côte d’Ivoire": [
+        "green-white-orange"
+      ],
+      "Niger": [
+        "green-white-orange"
+      ],
+      "India": [
+        "green-white-orange"
+      ],
+      "Russia": [
+        "pan-slavic"
+      ],
+      "Slovakia": [
+        "pan-slavic"
+      ],
+      "Slovenia": [
+        "pan-slavic"
+      ],
+      "Serbia": [
+        "pan-slavic"
+      ],
+      "Croatia": [
+        "pan-slavic"
+      ],
+      "Czechia": [
+        "pan-slavic",
+        "hoist-triangle"
+      ],
+      "Netherlands": [
+        "low-countries"
+      ],
+      "Luxembourg": [
+        "low-countries"
+      ],
+      "Türkiye": [
+        "star-and-crescent"
+      ],
+      "Tunisia": [
+        "star-and-crescent"
+      ],
+      "Pakistan": [
+        "star-and-crescent"
+      ],
+      "Azerbaijan": [
+        "star-and-crescent"
+      ],
+      "Algeria": [
+        "star-and-crescent"
+      ],
+      "Mauritania": [
+        "star-and-crescent"
+      ],
+      "Comoros": [
+        "star-and-crescent",
+        "hoist-triangle"
+      ],
+      "Maldives": [
+        "star-and-crescent"
+      ],
+      "Turkmenistan": [
+        "star-and-crescent"
+      ],
+      "Uzbekistan": [
+        "star-and-crescent"
+      ],
+      "Japan": [
+        "red-disc"
+      ],
+      "Bangladesh": [
+        "red-disc"
+      ],
+      "Laos": [
+        "red-disc"
+      ],
+      "Palau": [
+        "red-disc"
+      ],
+      "Australia": [
+        "union-jack-canton",
+        "southern-cross"
+      ],
+      "New Zealand": [
+        "union-jack-canton",
+        "southern-cross"
+      ],
+      "Fiji": [
+        "union-jack-canton"
+      ],
+      "Tuvalu": [
+        "union-jack-canton"
+      ],
+      "Papua New Guinea": [
+        "southern-cross"
+      ],
+      "Samoa": [
+        "southern-cross"
+      ],
+      "Brazil": [
+        "southern-cross"
+      ],
+      "El Salvador": [
+        "central-american"
+      ],
+      "Nicaragua": [
+        "central-american"
+      ],
+      "Honduras": [
+        "central-american"
+      ],
+      "Guatemala": [
+        "central-american"
+      ],
+      "Costa Rica": [
+        "central-american"
+      ],
+      "Argentina": [
+        "central-american"
+      ],
+      "Uruguay": [
+        "central-american"
+      ],
+      "Colombia": [
+        "gran-colombia"
+      ],
+      "Ecuador": [
+        "gran-colombia"
+      ],
+      "Venezuela": [
+        "gran-colombia"
+      ],
+      "Austria": [
+        "red-white-red"
+      ],
+      "Latvia": [
+        "red-white-red"
+      ],
+      "Lebanon": [
+        "red-white-red"
+      ],
+      "Peru": [
+        "red-white-red"
+      ],
+      "Canada": [
+        "red-white-red"
+      ],
+      "Italy": [
+        "green-white-red"
+      ],
+      "Mexico": [
+        "green-white-red"
+      ],
+      "Iran": [
+        "green-white-red"
+      ],
+      "Hungary": [
+        "green-white-red"
+      ],
+      "Bulgaria": [
+        "green-white-red"
+      ],
+      "Tajikistan": [
+        "green-white-red"
+      ],
+      "Micronesia": [
+        "pacific-blue"
+      ],
+      "Marshall Islands": [
+        "pacific-blue"
+      ],
+      "Nauru": [
+        "pacific-blue"
+      ],
+      "Kiribati": [
+        "pacific-blue"
+      ],
+      "Solomon Islands": [
+        "pacific-blue"
+      ],
+      "Tanzania": [
+        "diagonal-band"
+      ],
+      "Democratic Republic of the Congo": [
+        "diagonal-band"
+      ],
+      "Namibia": [
+        "diagonal-band"
+      ],
+      "Trinidad and Tobago": [
+        "diagonal-band"
+      ],
+      "Brunei": [
+        "diagonal-band"
+      ],
+      "Guyana": [
+        "diagonal-band",
+        "hoist-triangle"
+      ],
+      "Saint Kitts and Nevis": [
+        "diagonal-band"
+      ],
+      "Bhutan": [
+        "diagonal-band"
+      ],
+      "Philippines": [
+        "hoist-triangle"
+      ],
+      "South Sudan": [
+        "hoist-triangle"
+      ],
+      "Djibouti": [
+        "hoist-triangle"
+      ],
+      "Mozambique": [
+        "hoist-triangle"
+      ],
+      "Bahamas": [
+        "hoist-triangle"
+      ],
+      "Equatorial Guinea": [
+        "hoist-triangle"
+      ],
+      "Eritrea": [
+        "hoist-triangle"
+      ],
+      "Vanuatu": [
+        "hoist-triangle"
+      ]
+    },
+    "worldCapitals": {
+      "France": [
+        "western-europe"
+      ],
+      "Germany": [
+        "western-europe"
+      ],
+      "Italy": [
+        "western-europe"
+      ],
+      "Spain": [
+        "western-europe"
+      ],
+      "Portugal": [
+        "western-europe"
+      ],
+      "Netherlands": [
+        "western-europe"
+      ],
+      "Belgium": [
+        "western-europe"
+      ],
+      "Switzerland": [
+        "western-europe"
+      ],
+      "Austria": [
+        "western-europe"
+      ],
+      "Ireland": [
+        "western-europe"
+      ],
+      "United Kingdom": [
+        "western-europe"
+      ],
+      "Sweden": [
+        "nordic"
+      ],
+      "Norway": [
+        "nordic"
+      ],
+      "Denmark": [
+        "nordic"
+      ],
+      "Finland": [
+        "nordic"
+      ],
+      "Iceland": [
+        "nordic"
+      ],
+      "Russia": [
+        "eastern-europe"
+      ],
+      "Poland": [
+        "eastern-europe"
+      ],
+      "Ukraine": [
+        "eastern-europe"
+      ],
+      "Czechia": [
+        "eastern-europe"
+      ],
+      "Hungary": [
+        "eastern-europe"
+      ],
+      "Greece": [
+        "eastern-europe"
+      ],
+      "Türkiye": [
+        "eastern-europe"
+      ],
+      "Japan": [
+        "east-asia"
+      ],
+      "China": [
+        "east-asia"
+      ],
+      "South Korea": [
+        "east-asia"
+      ],
+      "North Korea": [
+        "east-asia"
+      ],
+      "Thailand": [
+        "southeast-asia"
+      ],
+      "Vietnam": [
+        "southeast-asia"
+      ],
+      "Indonesia": [
+        "southeast-asia"
+      ],
+      "Philippines": [
+        "southeast-asia"
+      ],
+      "Malaysia": [
+        "southeast-asia"
+      ],
+      "Cambodia": [
+        "southeast-asia"
+      ],
+      "India": [
+        "south-asia"
+      ],
+      "Pakistan": [
+        "south-asia"
+      ],
+      "Bangladesh": [
+        "south-asia"
+      ],
+      "Saudi Arabia": [
+        "middle-east-central-asia"
+      ],
+      "Iran": [
+        "middle-east-central-asia"
+      ],
+      "Iraq": [
+        "middle-east-central-asia"
+      ],
+      "Kazakhstan": [
+        "middle-east-central-asia"
+      ],
+      "Egypt": [
+        "north-africa"
+      ],
+      "Morocco": [
+        "north-africa"
+      ],
+      "South Africa": [
+        "sub-saharan-africa"
+      ],
+      "Kenya": [
+        "sub-saharan-africa"
+      ],
+      "Nigeria": [
+        "sub-saharan-africa"
+      ],
+      "Ghana": [
+        "sub-saharan-africa"
+      ],
+      "Ethiopia": [
+        "sub-saharan-africa"
+      ],
+      "Canada": [
+        "north-america"
+      ],
+      "Mexico": [
+        "north-america"
+      ],
+      "United States": [
+        "north-america"
+      ],
+      "Cuba": [
+        "north-america"
+      ],
+      "Brazil": [
+        "south-america"
+      ],
+      "Argentina": [
+        "south-america"
+      ],
+      "Chile": [
+        "south-america"
+      ],
+      "Peru": [
+        "south-america"
+      ],
+      "Colombia": [
+        "south-america"
+      ],
+      "Australia": [
+        "oceania"
+      ],
+      "New Zealand": [
+        "oceania"
+      ]
+    },
+    "usCapitals": {
+      "Maine": [
+        "new-england"
+      ],
+      "New Hampshire": [
+        "new-england"
+      ],
+      "Vermont": [
+        "new-england"
+      ],
+      "Massachusetts": [
+        "new-england"
+      ],
+      "Rhode Island": [
+        "new-england"
+      ],
+      "Connecticut": [
+        "new-england"
+      ],
+      "New York": [
+        "mid-atlantic"
+      ],
+      "New Jersey": [
+        "mid-atlantic"
+      ],
+      "Pennsylvania": [
+        "mid-atlantic"
+      ],
+      "Delaware": [
+        "mid-atlantic"
+      ],
+      "Maryland": [
+        "mid-atlantic"
+      ],
+      "Virginia": [
+        "southeast"
+      ],
+      "West Virginia": [
+        "southeast"
+      ],
+      "North Carolina": [
+        "southeast"
+      ],
+      "South Carolina": [
+        "southeast"
+      ],
+      "Georgia": [
+        "southeast"
+      ],
+      "Florida": [
+        "southeast"
+      ],
+      "Kentucky": [
+        "southeast"
+      ],
+      "Tennessee": [
+        "southeast"
+      ],
+      "Alabama": [
+        "southeast"
+      ],
+      "Mississippi": [
+        "southeast"
+      ],
+      "Ohio": [
+        "midwest"
+      ],
+      "Indiana": [
+        "midwest"
+      ],
+      "Illinois": [
+        "midwest"
+      ],
+      "Michigan": [
+        "midwest"
+      ],
+      "Wisconsin": [
+        "midwest"
+      ],
+      "Minnesota": [
+        "midwest"
+      ],
+      "Iowa": [
+        "midwest"
+      ],
+      "Missouri": [
+        "midwest"
+      ],
+      "North Dakota": [
+        "plains"
+      ],
+      "South Dakota": [
+        "plains"
+      ],
+      "Nebraska": [
+        "plains"
+      ],
+      "Kansas": [
+        "plains"
+      ],
+      "Arkansas": [
+        "south-central"
+      ],
+      "Louisiana": [
+        "south-central"
+      ],
+      "Oklahoma": [
+        "south-central"
+      ],
+      "Texas": [
+        "south-central"
+      ],
+      "Montana": [
+        "mountain"
+      ],
+      "Idaho": [
+        "mountain"
+      ],
+      "Wyoming": [
+        "mountain"
+      ],
+      "Colorado": [
+        "mountain"
+      ],
+      "Utah": [
+        "mountain"
+      ],
+      "Nevada": [
+        "mountain"
+      ],
+      "Arizona": [
+        "mountain"
+      ],
+      "New Mexico": [
+        "mountain"
+      ],
+      "Washington": [
+        "pacific"
+      ],
+      "Oregon": [
+        "pacific"
+      ],
+      "California": [
+        "pacific"
+      ],
+      "Alaska": [
+        "pacific"
+      ],
+      "Hawaii": [
+        "pacific"
+      ]
+    },
+    "usStates": {
+      "Maine": [
+        "m-cluster"
+      ],
+      "Maryland": [
+        "m-cluster"
+      ],
+      "Michigan": [
+        "m-cluster"
+      ],
+      "Minnesota": [
+        "m-cluster"
+      ],
+      "Mississippi": [
+        "m-cluster"
+      ],
+      "Missouri": [
+        "m-cluster"
+      ],
+      "Montana": [
+        "m-cluster"
+      ],
+      "Alabama": [
+        "a-cluster"
+      ],
+      "Alaska": [
+        "a-cluster"
+      ],
+      "Arizona": [
+        "a-cluster"
+      ],
+      "Arkansas": [
+        "a-cluster"
+      ],
+      "Nebraska": [
+        "n-cluster"
+      ],
+      "Nevada": [
+        "n-cluster"
+      ],
+      "New Hampshire": [
+        "n-cluster"
+      ],
+      "New Jersey": [
+        "n-cluster"
+      ],
+      "New Mexico": [
+        "n-cluster"
+      ],
+      "New York": [
+        "n-cluster"
+      ],
+      "North Carolina": [
+        "n-cluster"
+      ],
+      "North Dakota": [
+        "n-cluster"
+      ],
+      "Idaho": [
+        "i-cluster"
+      ],
+      "Illinois": [
+        "i-cluster"
+      ],
+      "Indiana": [
+        "i-cluster"
+      ],
+      "Iowa": [
+        "i-cluster"
+      ],
+      "Washington": [
+        "w-cluster"
+      ],
+      "West Virginia": [
+        "w-cluster"
+      ],
+      "Wisconsin": [
+        "w-cluster"
+      ],
+      "Wyoming": [
+        "w-cluster"
+      ],
+      "California": [
+        "c-cluster"
+      ],
+      "Colorado": [
+        "c-cluster"
+      ],
+      "Connecticut": [
+        "c-cluster"
+      ],
+      "Ohio": [
+        "o-cluster"
+      ],
+      "Oklahoma": [
+        "o-cluster"
+      ],
+      "Oregon": [
+        "o-cluster"
+      ],
+      "South Carolina": [
+        "s-cluster"
+      ],
+      "South Dakota": [
+        "s-cluster"
+      ],
+      "Vermont": [
+        "v-cluster"
+      ],
+      "Virginia": [
+        "v-cluster"
+      ]
+    },
+    "spanish": {
+      "one": [
+        "numbers"
+      ],
+      "two": [
+        "numbers"
+      ],
+      "three": [
+        "numbers"
+      ],
+      "four": [
+        "numbers"
+      ],
+      "five": [
+        "numbers"
+      ],
+      "six": [
+        "numbers"
+      ],
+      "seven": [
+        "numbers"
+      ],
+      "eight": [
+        "numbers"
+      ],
+      "nine": [
+        "numbers"
+      ],
+      "ten": [
+        "numbers"
+      ],
+      "red": [
+        "colors"
+      ],
+      "blue": [
+        "colors"
+      ],
+      "green": [
+        "colors"
+      ],
+      "yellow": [
+        "colors"
+      ],
+      "black": [
+        "colors"
+      ],
+      "white": [
+        "colors"
+      ],
+      "hello": [
+        "courtesy"
+      ],
+      "goodbye": [
+        "courtesy"
+      ],
+      "please": [
+        "courtesy"
+      ],
+      "thank you": [
+        "courtesy"
+      ],
+      "yes": [
+        "courtesy"
+      ],
+      "no": [
+        "courtesy"
+      ],
+      "friend": [
+        "people"
+      ],
+      "man": [
+        "people"
+      ],
+      "woman": [
+        "people"
+      ],
+      "boy": [
+        "people"
+      ],
+      "girl": [
+        "people"
+      ],
+      "day": [
+        "time"
+      ],
+      "night": [
+        "time"
+      ],
+      "today": [
+        "time"
+      ],
+      "tomorrow": [
+        "time"
+      ],
+      "house": [
+        "places"
+      ],
+      "school": [
+        "places"
+      ],
+      "city": [
+        "places"
+      ],
+      "country": [
+        "places"
+      ],
+      "big": [
+        "qualities"
+      ],
+      "small": [
+        "qualities"
+      ],
+      "hot": [
+        "qualities"
+      ],
+      "cold": [
+        "qualities"
+      ],
+      "love": [
+        "feelings"
+      ],
+      "happy": [
+        "feelings"
+      ],
+      "sad": [
+        "feelings"
+      ],
+      "dog": [
+        "animals"
+      ],
+      "cat": [
+        "animals"
+      ],
+      "sun": [
+        "sky"
+      ],
+      "moon": [
+        "sky"
+      ],
+      "book": [
+        "objects"
+      ],
+      "car": [
+        "objects"
+      ],
+      "water": [
+        "sustenance"
+      ],
+      "food": [
+        "sustenance"
+      ]
+    },
+    "french": {
+      "one": [
+        "numbers"
+      ],
+      "two": [
+        "numbers"
+      ],
+      "three": [
+        "numbers"
+      ],
+      "four": [
+        "numbers"
+      ],
+      "five": [
+        "numbers"
+      ],
+      "six": [
+        "numbers"
+      ],
+      "seven": [
+        "numbers"
+      ],
+      "eight": [
+        "numbers"
+      ],
+      "nine": [
+        "numbers"
+      ],
+      "ten": [
+        "numbers"
+      ],
+      "red": [
+        "colors"
+      ],
+      "blue": [
+        "colors"
+      ],
+      "green": [
+        "colors"
+      ],
+      "yellow": [
+        "colors"
+      ],
+      "black": [
+        "colors"
+      ],
+      "white": [
+        "colors"
+      ],
+      "hello": [
+        "courtesy"
+      ],
+      "goodbye": [
+        "courtesy"
+      ],
+      "please": [
+        "courtesy"
+      ],
+      "thank you": [
+        "courtesy"
+      ],
+      "yes": [
+        "courtesy"
+      ],
+      "no": [
+        "courtesy"
+      ],
+      "friend": [
+        "people"
+      ],
+      "man": [
+        "people"
+      ],
+      "woman": [
+        "people"
+      ],
+      "boy": [
+        "people"
+      ],
+      "girl": [
+        "people"
+      ],
+      "day": [
+        "time"
+      ],
+      "night": [
+        "time"
+      ],
+      "today": [
+        "time"
+      ],
+      "tomorrow": [
+        "time"
+      ],
+      "house": [
+        "places"
+      ],
+      "school": [
+        "places"
+      ],
+      "city": [
+        "places"
+      ],
+      "country": [
+        "places"
+      ],
+      "big": [
+        "qualities"
+      ],
+      "small": [
+        "qualities"
+      ],
+      "hot": [
+        "qualities"
+      ],
+      "cold": [
+        "qualities"
+      ],
+      "love": [
+        "feelings"
+      ],
+      "happy": [
+        "feelings"
+      ],
+      "sad": [
+        "feelings"
+      ],
+      "dog": [
+        "animals"
+      ],
+      "cat": [
+        "animals"
+      ],
+      "sun": [
+        "sky"
+      ],
+      "moon": [
+        "sky"
+      ],
+      "book": [
+        "objects"
+      ],
+      "car": [
+        "objects"
+      ],
+      "water": [
+        "sustenance"
+      ],
+      "food": [
+        "sustenance"
+      ]
+    },
+    "portuguese": {
+      "one": [
+        "numbers"
+      ],
+      "two": [
+        "numbers"
+      ],
+      "three": [
+        "numbers"
+      ],
+      "four": [
+        "numbers"
+      ],
+      "five": [
+        "numbers"
+      ],
+      "six": [
+        "numbers"
+      ],
+      "seven": [
+        "numbers"
+      ],
+      "eight": [
+        "numbers"
+      ],
+      "nine": [
+        "numbers"
+      ],
+      "ten": [
+        "numbers"
+      ],
+      "red": [
+        "colors"
+      ],
+      "blue": [
+        "colors"
+      ],
+      "green": [
+        "colors"
+      ],
+      "yellow": [
+        "colors"
+      ],
+      "black": [
+        "colors"
+      ],
+      "white": [
+        "colors"
+      ],
+      "hello": [
+        "courtesy"
+      ],
+      "goodbye": [
+        "courtesy"
+      ],
+      "please": [
+        "courtesy"
+      ],
+      "thank you": [
+        "courtesy"
+      ],
+      "yes": [
+        "courtesy"
+      ],
+      "no": [
+        "courtesy"
+      ],
+      "friend": [
+        "people"
+      ],
+      "man": [
+        "people"
+      ],
+      "woman": [
+        "people"
+      ],
+      "boy": [
+        "people"
+      ],
+      "girl": [
+        "people"
+      ],
+      "day": [
+        "time"
+      ],
+      "night": [
+        "time"
+      ],
+      "today": [
+        "time"
+      ],
+      "tomorrow": [
+        "time"
+      ],
+      "house": [
+        "places"
+      ],
+      "school": [
+        "places"
+      ],
+      "city": [
+        "places"
+      ],
+      "country": [
+        "places"
+      ],
+      "big": [
+        "qualities"
+      ],
+      "small": [
+        "qualities"
+      ],
+      "hot": [
+        "qualities"
+      ],
+      "cold": [
+        "qualities"
+      ],
+      "love": [
+        "feelings"
+      ],
+      "happy": [
+        "feelings"
+      ],
+      "sad": [
+        "feelings"
+      ],
+      "dog": [
+        "animals"
+      ],
+      "cat": [
+        "animals"
+      ],
+      "sun": [
+        "sky"
+      ],
+      "moon": [
+        "sky"
+      ],
+      "book": [
+        "objects"
+      ],
+      "car": [
+        "objects"
+      ],
+      "water": [
+        "sustenance"
+      ],
+      "food": [
+        "sustenance"
+      ]
+    },
+    "german": {
+      "one": [
+        "numbers"
+      ],
+      "two": [
+        "numbers"
+      ],
+      "three": [
+        "numbers"
+      ],
+      "four": [
+        "numbers"
+      ],
+      "five": [
+        "numbers"
+      ],
+      "six": [
+        "numbers"
+      ],
+      "seven": [
+        "numbers"
+      ],
+      "eight": [
+        "numbers"
+      ],
+      "nine": [
+        "numbers"
+      ],
+      "ten": [
+        "numbers"
+      ],
+      "red": [
+        "colors"
+      ],
+      "blue": [
+        "colors"
+      ],
+      "green": [
+        "colors"
+      ],
+      "yellow": [
+        "colors"
+      ],
+      "black": [
+        "colors"
+      ],
+      "white": [
+        "colors"
+      ],
+      "hello": [
+        "courtesy"
+      ],
+      "goodbye": [
+        "courtesy"
+      ],
+      "please": [
+        "courtesy"
+      ],
+      "thank you": [
+        "courtesy"
+      ],
+      "yes": [
+        "courtesy"
+      ],
+      "no": [
+        "courtesy"
+      ],
+      "friend": [
+        "people"
+      ],
+      "man": [
+        "people"
+      ],
+      "woman": [
+        "people"
+      ],
+      "boy": [
+        "people"
+      ],
+      "girl": [
+        "people"
+      ],
+      "day": [
+        "time"
+      ],
+      "night": [
+        "time"
+      ],
+      "today": [
+        "time"
+      ],
+      "tomorrow": [
+        "time"
+      ],
+      "house": [
+        "places"
+      ],
+      "school": [
+        "places"
+      ],
+      "city": [
+        "places"
+      ],
+      "country": [
+        "places"
+      ],
+      "big": [
+        "qualities"
+      ],
+      "small": [
+        "qualities"
+      ],
+      "hot": [
+        "qualities"
+      ],
+      "cold": [
+        "qualities"
+      ],
+      "love": [
+        "feelings"
+      ],
+      "happy": [
+        "feelings"
+      ],
+      "sad": [
+        "feelings"
+      ],
+      "dog": [
+        "animals"
+      ],
+      "cat": [
+        "animals"
+      ],
+      "sun": [
+        "sky"
+      ],
+      "moon": [
+        "sky"
+      ],
+      "book": [
+        "objects"
+      ],
+      "car": [
+        "objects"
+      ],
+      "water": [
+        "sustenance"
+      ],
+      "food": [
+        "sustenance"
+      ]
+    },
+    "italian": {
+      "one": [
+        "numbers"
+      ],
+      "two": [
+        "numbers"
+      ],
+      "three": [
+        "numbers"
+      ],
+      "four": [
+        "numbers"
+      ],
+      "five": [
+        "numbers"
+      ],
+      "six": [
+        "numbers"
+      ],
+      "seven": [
+        "numbers"
+      ],
+      "eight": [
+        "numbers"
+      ],
+      "nine": [
+        "numbers"
+      ],
+      "ten": [
+        "numbers"
+      ],
+      "red": [
+        "colors"
+      ],
+      "blue": [
+        "colors"
+      ],
+      "green": [
+        "colors"
+      ],
+      "yellow": [
+        "colors"
+      ],
+      "black": [
+        "colors"
+      ],
+      "white": [
+        "colors"
+      ],
+      "hello": [
+        "courtesy"
+      ],
+      "goodbye": [
+        "courtesy"
+      ],
+      "please": [
+        "courtesy"
+      ],
+      "thank you": [
+        "courtesy"
+      ],
+      "yes": [
+        "courtesy"
+      ],
+      "no": [
+        "courtesy"
+      ],
+      "friend": [
+        "people"
+      ],
+      "man": [
+        "people"
+      ],
+      "woman": [
+        "people"
+      ],
+      "boy": [
+        "people"
+      ],
+      "girl": [
+        "people"
+      ],
+      "day": [
+        "time"
+      ],
+      "night": [
+        "time"
+      ],
+      "today": [
+        "time"
+      ],
+      "tomorrow": [
+        "time"
+      ],
+      "house": [
+        "places"
+      ],
+      "school": [
+        "places"
+      ],
+      "city": [
+        "places"
+      ],
+      "country": [
+        "places"
+      ],
+      "big": [
+        "qualities"
+      ],
+      "small": [
+        "qualities"
+      ],
+      "hot": [
+        "qualities"
+      ],
+      "cold": [
+        "qualities"
+      ],
+      "love": [
+        "feelings"
+      ],
+      "happy": [
+        "feelings"
+      ],
+      "sad": [
+        "feelings"
+      ],
+      "dog": [
+        "animals"
+      ],
+      "cat": [
+        "animals"
+      ],
+      "sun": [
+        "sky"
+      ],
+      "moon": [
+        "sky"
+      ],
+      "book": [
+        "objects"
+      ],
+      "car": [
+        "objects"
+      ],
+      "water": [
+        "sustenance"
+      ],
+      "food": [
+        "sustenance"
+      ]
+    },
+    "japanese": {
+      "one": [
+        "numbers"
+      ],
+      "two": [
+        "numbers"
+      ],
+      "three": [
+        "numbers"
+      ],
+      "four": [
+        "numbers"
+      ],
+      "five": [
+        "numbers"
+      ],
+      "six": [
+        "numbers"
+      ],
+      "seven": [
+        "numbers"
+      ],
+      "eight": [
+        "numbers"
+      ],
+      "nine": [
+        "numbers"
+      ],
+      "ten": [
+        "numbers"
+      ],
+      "red": [
+        "colors"
+      ],
+      "blue": [
+        "colors"
+      ],
+      "green": [
+        "colors"
+      ],
+      "yellow": [
+        "colors"
+      ],
+      "black": [
+        "colors"
+      ],
+      "white": [
+        "colors"
+      ],
+      "hello": [
+        "courtesy"
+      ],
+      "goodbye": [
+        "courtesy"
+      ],
+      "please": [
+        "courtesy"
+      ],
+      "thank you": [
+        "courtesy"
+      ],
+      "yes": [
+        "courtesy"
+      ],
+      "no": [
+        "courtesy"
+      ],
+      "friend": [
+        "people"
+      ],
+      "man": [
+        "people"
+      ],
+      "woman": [
+        "people"
+      ],
+      "boy": [
+        "people"
+      ],
+      "girl": [
+        "people"
+      ],
+      "day": [
+        "time"
+      ],
+      "night": [
+        "time"
+      ],
+      "today": [
+        "time"
+      ],
+      "tomorrow": [
+        "time"
+      ],
+      "house": [
+        "places"
+      ],
+      "school": [
+        "places"
+      ],
+      "city": [
+        "places"
+      ],
+      "country": [
+        "places"
+      ],
+      "big": [
+        "qualities"
+      ],
+      "small": [
+        "qualities"
+      ],
+      "hot": [
+        "qualities"
+      ],
+      "cold": [
+        "qualities"
+      ],
+      "love": [
+        "feelings"
+      ],
+      "happy": [
+        "feelings"
+      ],
+      "sad": [
+        "feelings"
+      ],
+      "dog": [
+        "animals"
+      ],
+      "cat": [
+        "animals"
+      ],
+      "sun": [
+        "sky"
+      ],
+      "moon": [
+        "sky"
+      ],
+      "book": [
+        "objects"
+      ],
+      "car": [
+        "objects"
+      ],
+      "water": [
+        "sustenance"
+      ],
+      "food": [
+        "sustenance"
+      ]
+    },
+    "mandarin": {
+      "one": [
+        "numbers"
+      ],
+      "two": [
+        "numbers"
+      ],
+      "three": [
+        "numbers"
+      ],
+      "four": [
+        "numbers"
+      ],
+      "five": [
+        "numbers"
+      ],
+      "six": [
+        "numbers"
+      ],
+      "seven": [
+        "numbers"
+      ],
+      "eight": [
+        "numbers"
+      ],
+      "nine": [
+        "numbers"
+      ],
+      "ten": [
+        "numbers"
+      ],
+      "red": [
+        "colors"
+      ],
+      "blue": [
+        "colors"
+      ],
+      "green": [
+        "colors"
+      ],
+      "yellow": [
+        "colors"
+      ],
+      "black": [
+        "colors"
+      ],
+      "white": [
+        "colors"
+      ],
+      "hello": [
+        "courtesy"
+      ],
+      "goodbye": [
+        "courtesy"
+      ],
+      "please": [
+        "courtesy"
+      ],
+      "thank you": [
+        "courtesy"
+      ],
+      "yes": [
+        "courtesy"
+      ],
+      "no": [
+        "courtesy"
+      ],
+      "friend": [
+        "people"
+      ],
+      "man": [
+        "people"
+      ],
+      "woman": [
+        "people"
+      ],
+      "boy": [
+        "people"
+      ],
+      "girl": [
+        "people"
+      ],
+      "day": [
+        "time"
+      ],
+      "night": [
+        "time"
+      ],
+      "today": [
+        "time"
+      ],
+      "tomorrow": [
+        "time"
+      ],
+      "house": [
+        "places"
+      ],
+      "school": [
+        "places"
+      ],
+      "city": [
+        "places"
+      ],
+      "country": [
+        "places"
+      ],
+      "big": [
+        "qualities"
+      ],
+      "small": [
+        "qualities"
+      ],
+      "hot": [
+        "qualities"
+      ],
+      "cold": [
+        "qualities"
+      ],
+      "love": [
+        "feelings"
+      ],
+      "happy": [
+        "feelings"
+      ],
+      "sad": [
+        "feelings"
+      ],
+      "dog": [
+        "animals"
+      ],
+      "cat": [
+        "animals"
+      ],
+      "sun": [
+        "sky"
+      ],
+      "moon": [
+        "sky"
+      ],
+      "book": [
+        "objects"
+      ],
+      "car": [
+        "objects"
+      ],
+      "water": [
+        "sustenance"
+      ],
+      "food": [
+        "sustenance"
+      ]
+    }
   };
 
-  function matchdleFamilies(country) {
-    return FLAG_FAMILIES[country] || [];
+  function matchdleFamilies(deck, key) {
+    return (FAMILIES[deck] || {})[key] || [];
   }
 
-  /* True when two flags could plausibly be mistaken for each other. */
-  function matchdleCompetes(a, b) {
-    const fa = matchdleFamilies(a), fb = matchdleFamilies(b);
+  /* True when two cards in a deck could plausibly be mistaken for each other. */
+  function matchdleCompetes(deck, a, b) {
+    const fa = matchdleFamilies(deck, a), fb = matchdleFamilies(deck, b);
     return fa.some(f => fb.includes(f));
   }
 
@@ -426,7 +1933,7 @@
   }
 
   window.MATCHDLE_TIERS = TIERS;
-  window.MATCHDLE_FLAG_FAMILIES = FLAG_FAMILIES;
+  window.MATCHDLE_FAMILIES = FAMILIES;
   window.matchdleTier = matchdleTier;
   window.matchdleEligible = matchdleEligible;
   window.matchdleFamilies = matchdleFamilies;
