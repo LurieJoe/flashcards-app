@@ -99,6 +99,52 @@ const CURATED = {
   },
 };
 
+/* ------------------------------------------------------------------ *
+ * Confusability families (flags). Difficulty in a matching puzzle is a
+ * property of the SET: an unknown card surrounded by certainties is free
+ * by elimination. Two cards only compete if a player could mistake one
+ * for the other, which for flags is a VISUAL question, not a geographic
+ * one -- Chad and Romania compete, Chad and Niger do not.
+ *
+ * A flag may belong to several families. A flag in none is "distinctive":
+ * it competes with nothing and always makes a safe anchor.
+ *
+ * Puzzle construction: 3 anchors + 2 contenders. Contenders must share at
+ * least one family; anchors must be pairwise family-disjoint.
+ * ------------------------------------------------------------------ */
+
+const FLAG_FAMILIES = {
+  'nordic-cross': ['Denmark', 'Sweden', 'Norway', 'Finland', 'Iceland'],
+  'pan-arab': ['Egypt', 'Iraq', 'Syria', 'Yemen', 'Sudan', 'Jordan', 'Kuwait',
+    'United Arab Emirates', 'Palestine'],
+  'pan-african': ['Ghana', 'Ethiopia', 'Benin', 'Burkina Faso', 'Guinea-Bissau',
+    'Zimbabwe', 'Cameroon', 'Senegal', 'Mali', 'Guinea', 'Togo',
+    'São Tomé and Príncipe', 'Republic of the Congo'],
+  'red-yellow-green-vertical': ['Mali', 'Senegal', 'Guinea', 'Cameroon'],
+  'blue-yellow-red-vertical': ['Chad', 'Romania', 'Moldova', 'Andorra'],
+  'green-white-orange': ['Ireland', 'Côte d’Ivoire', 'Niger', 'India'],
+  'pan-slavic': ['Russia', 'Slovakia', 'Slovenia', 'Serbia', 'Croatia', 'Czechia'],
+  'low-countries': ['Netherlands', 'Luxembourg'],
+  'star-and-crescent': ['Türkiye', 'Tunisia', 'Pakistan', 'Azerbaijan', 'Algeria',
+    'Mauritania', 'Comoros', 'Maldives', 'Turkmenistan', 'Uzbekistan'],
+  'red-disc': ['Japan', 'Bangladesh', 'Laos', 'Palau'],
+  'union-jack-canton': ['Australia', 'New Zealand', 'Fiji', 'Tuvalu'],
+  'southern-cross': ['Australia', 'New Zealand', 'Papua New Guinea', 'Samoa', 'Brazil'],
+  'central-american': ['El Salvador', 'Nicaragua', 'Honduras', 'Guatemala',
+    'Costa Rica', 'Argentina', 'Uruguay'],
+  'gran-colombia': ['Colombia', 'Ecuador', 'Venezuela'],
+  'red-white-red': ['Austria', 'Latvia', 'Lebanon', 'Peru', 'Canada'],
+  'green-white-red': ['Italy', 'Mexico', 'Iran', 'Hungary', 'Bulgaria', 'Tajikistan'],
+  'pacific-blue': ['Micronesia', 'Marshall Islands', 'Nauru', 'Kiribati',
+    'Solomon Islands'],
+  'diagonal-band': ['Tanzania', 'Democratic Republic of the Congo', 'Namibia',
+    'Trinidad and Tobago', 'Republic of the Congo', 'Brunei', 'Guyana',
+    'Saint Kitts and Nevis', 'Bhutan'],
+  'hoist-triangle': ['Philippines', 'Sudan', 'Jordan', 'Kuwait', 'South Sudan',
+    'Djibouti', 'Mozambique', 'Zimbabwe', 'Bahamas', 'Guyana',
+    'Equatorial Guinea', 'Eritrea', 'Vanuatu', 'Czechia', 'Comoros'],
+};
+
 /* Which source array each deck is tiered against, and which tuple slot
  * holds the key the curated lists use. */
 const SOURCES = {
@@ -128,6 +174,8 @@ const src = readFileSync(GENERATORS, 'utf8');
 const problems = [];
 const report = [];
 const emitted = {};
+let emittedFamilies = {};
+let famReport = null;
 
 for (const [deck, { array, keyIndex }] of Object.entries(SOURCES)) {
   const rows = extractArray(src, array);
@@ -158,6 +206,27 @@ for (const [deck, { array, keyIndex }] of Object.entries(SOURCES)) {
   report.push({ deck, array, total: rows.length, common: commonOk.length, medium, hard: hardOk.length });
 }
 
+/* Validate flag families against the real country list. */
+{
+  const flagRows = extractArray(src, 'WORLD_FLAGS');
+  const realFlags = new Set(flagRows.map(r => r[1]));
+  const membership = new Map();
+  for (const [fam, members] of Object.entries(FLAG_FAMILIES)) {
+    for (const name of members) {
+      if (!realFlags.has(name)) {
+        problems.push(`FLAG_FAMILIES["${fam}"]: "${name}" is not in WORLD_FLAGS`);
+        continue;
+      }
+      if (!membership.has(name)) membership.set(name, []);
+      membership.get(name).push(fam);
+    }
+    if (members.length < 2) problems.push(`FLAG_FAMILIES["${fam}"] has fewer than 2 members`);
+  }
+  emittedFamilies = Object.fromEntries([...membership].map(([k, v]) => [k, v]));
+  const grouped = membership.size;
+  famReport = { families: Object.keys(FLAG_FAMILIES).length, grouped, distinctive: flagRows.length - grouped };
+}
+
 console.log('deck            source           total  common  medium  hard   2/2/1');
 console.log('-'.repeat(72));
 for (const r of report) {
@@ -168,6 +237,10 @@ for (const r of report) {
     String(r.medium).padStart(8) + String(r.hard).padStart(6) +
     ok.padStart(8)
   );
+}
+
+if (famReport) {
+  console.log(`\nflag families: ${famReport.families}  |  flags in >=1 family: ${famReport.grouped}  |  distinctive: ${famReport.distinctive}`);
 }
 
 if (problems.length) {
@@ -184,6 +257,8 @@ const body = Object.entries(emitted).map(([deck, t]) =>
   `    },`
 ).join('\n');
 
+const famJson = JSON.stringify(emittedFamilies, null, 2).split('\n').map((l, i) => i ? '  ' + l : l).join('\n');
+
 const out = `'use strict';
 /* Matchdle difficulty tiers. GENERATED by tools/build-tiers.mjs — do not edit.
  * Anything not listed is medium. Tiers describe the fact being tested, not
@@ -194,6 +269,21 @@ const out = `'use strict';
 ${body}
   };
 
+  /* Flag visual-confusability families. A flag absent here is distinctive:
+   * it competes with nothing. Contenders must share a family; anchors must
+   * be pairwise family-disjoint. */
+  const FLAG_FAMILIES = ${famJson};
+
+  function matchdleFamilies(country) {
+    return FLAG_FAMILIES[country] || [];
+  }
+
+  /* True when two flags could plausibly be mistaken for each other. */
+  function matchdleCompetes(a, b) {
+    const fa = matchdleFamilies(a), fb = matchdleFamilies(b);
+    return fa.some(f => fb.includes(f));
+  }
+
   function matchdleTier(deck, key) {
     const t = TIERS[deck];
     if (!t) return 'medium';
@@ -203,7 +293,10 @@ ${body}
   }
 
   window.MATCHDLE_TIERS = TIERS;
+  window.MATCHDLE_FLAG_FAMILIES = FLAG_FAMILIES;
   window.matchdleTier = matchdleTier;
+  window.matchdleFamilies = matchdleFamilies;
+  window.matchdleCompetes = matchdleCompetes;
 })();
 `;
 

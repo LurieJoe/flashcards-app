@@ -23,6 +23,354 @@
     },
   };
 
+  /* Flag visual-confusability families. A flag absent here is distinctive:
+   * it competes with nothing. Contenders must share a family; anchors must
+   * be pairwise family-disjoint. */
+  const FLAG_FAMILIES = {
+    "Denmark": [
+      "nordic-cross"
+    ],
+    "Sweden": [
+      "nordic-cross"
+    ],
+    "Norway": [
+      "nordic-cross"
+    ],
+    "Finland": [
+      "nordic-cross"
+    ],
+    "Iceland": [
+      "nordic-cross"
+    ],
+    "Egypt": [
+      "pan-arab"
+    ],
+    "Iraq": [
+      "pan-arab"
+    ],
+    "Syria": [
+      "pan-arab"
+    ],
+    "Yemen": [
+      "pan-arab"
+    ],
+    "Sudan": [
+      "pan-arab",
+      "hoist-triangle"
+    ],
+    "Jordan": [
+      "pan-arab",
+      "hoist-triangle"
+    ],
+    "Kuwait": [
+      "pan-arab",
+      "hoist-triangle"
+    ],
+    "United Arab Emirates": [
+      "pan-arab"
+    ],
+    "Palestine": [
+      "pan-arab"
+    ],
+    "Ghana": [
+      "pan-african"
+    ],
+    "Ethiopia": [
+      "pan-african"
+    ],
+    "Benin": [
+      "pan-african"
+    ],
+    "Burkina Faso": [
+      "pan-african"
+    ],
+    "Guinea-Bissau": [
+      "pan-african"
+    ],
+    "Zimbabwe": [
+      "pan-african",
+      "hoist-triangle"
+    ],
+    "Cameroon": [
+      "pan-african",
+      "red-yellow-green-vertical"
+    ],
+    "Senegal": [
+      "pan-african",
+      "red-yellow-green-vertical"
+    ],
+    "Mali": [
+      "pan-african",
+      "red-yellow-green-vertical"
+    ],
+    "Guinea": [
+      "pan-african",
+      "red-yellow-green-vertical"
+    ],
+    "Togo": [
+      "pan-african"
+    ],
+    "São Tomé and Príncipe": [
+      "pan-african"
+    ],
+    "Republic of the Congo": [
+      "pan-african",
+      "diagonal-band"
+    ],
+    "Chad": [
+      "blue-yellow-red-vertical"
+    ],
+    "Romania": [
+      "blue-yellow-red-vertical"
+    ],
+    "Moldova": [
+      "blue-yellow-red-vertical"
+    ],
+    "Andorra": [
+      "blue-yellow-red-vertical"
+    ],
+    "Ireland": [
+      "green-white-orange"
+    ],
+    "Côte d’Ivoire": [
+      "green-white-orange"
+    ],
+    "Niger": [
+      "green-white-orange"
+    ],
+    "India": [
+      "green-white-orange"
+    ],
+    "Russia": [
+      "pan-slavic"
+    ],
+    "Slovakia": [
+      "pan-slavic"
+    ],
+    "Slovenia": [
+      "pan-slavic"
+    ],
+    "Serbia": [
+      "pan-slavic"
+    ],
+    "Croatia": [
+      "pan-slavic"
+    ],
+    "Czechia": [
+      "pan-slavic",
+      "hoist-triangle"
+    ],
+    "Netherlands": [
+      "low-countries"
+    ],
+    "Luxembourg": [
+      "low-countries"
+    ],
+    "Türkiye": [
+      "star-and-crescent"
+    ],
+    "Tunisia": [
+      "star-and-crescent"
+    ],
+    "Pakistan": [
+      "star-and-crescent"
+    ],
+    "Azerbaijan": [
+      "star-and-crescent"
+    ],
+    "Algeria": [
+      "star-and-crescent"
+    ],
+    "Mauritania": [
+      "star-and-crescent"
+    ],
+    "Comoros": [
+      "star-and-crescent",
+      "hoist-triangle"
+    ],
+    "Maldives": [
+      "star-and-crescent"
+    ],
+    "Turkmenistan": [
+      "star-and-crescent"
+    ],
+    "Uzbekistan": [
+      "star-and-crescent"
+    ],
+    "Japan": [
+      "red-disc"
+    ],
+    "Bangladesh": [
+      "red-disc"
+    ],
+    "Laos": [
+      "red-disc"
+    ],
+    "Palau": [
+      "red-disc"
+    ],
+    "Australia": [
+      "union-jack-canton",
+      "southern-cross"
+    ],
+    "New Zealand": [
+      "union-jack-canton",
+      "southern-cross"
+    ],
+    "Fiji": [
+      "union-jack-canton"
+    ],
+    "Tuvalu": [
+      "union-jack-canton"
+    ],
+    "Papua New Guinea": [
+      "southern-cross"
+    ],
+    "Samoa": [
+      "southern-cross"
+    ],
+    "Brazil": [
+      "southern-cross"
+    ],
+    "El Salvador": [
+      "central-american"
+    ],
+    "Nicaragua": [
+      "central-american"
+    ],
+    "Honduras": [
+      "central-american"
+    ],
+    "Guatemala": [
+      "central-american"
+    ],
+    "Costa Rica": [
+      "central-american"
+    ],
+    "Argentina": [
+      "central-american"
+    ],
+    "Uruguay": [
+      "central-american"
+    ],
+    "Colombia": [
+      "gran-colombia"
+    ],
+    "Ecuador": [
+      "gran-colombia"
+    ],
+    "Venezuela": [
+      "gran-colombia"
+    ],
+    "Austria": [
+      "red-white-red"
+    ],
+    "Latvia": [
+      "red-white-red"
+    ],
+    "Lebanon": [
+      "red-white-red"
+    ],
+    "Peru": [
+      "red-white-red"
+    ],
+    "Canada": [
+      "red-white-red"
+    ],
+    "Italy": [
+      "green-white-red"
+    ],
+    "Mexico": [
+      "green-white-red"
+    ],
+    "Iran": [
+      "green-white-red"
+    ],
+    "Hungary": [
+      "green-white-red"
+    ],
+    "Bulgaria": [
+      "green-white-red"
+    ],
+    "Tajikistan": [
+      "green-white-red"
+    ],
+    "Micronesia": [
+      "pacific-blue"
+    ],
+    "Marshall Islands": [
+      "pacific-blue"
+    ],
+    "Nauru": [
+      "pacific-blue"
+    ],
+    "Kiribati": [
+      "pacific-blue"
+    ],
+    "Solomon Islands": [
+      "pacific-blue"
+    ],
+    "Tanzania": [
+      "diagonal-band"
+    ],
+    "Democratic Republic of the Congo": [
+      "diagonal-band"
+    ],
+    "Namibia": [
+      "diagonal-band"
+    ],
+    "Trinidad and Tobago": [
+      "diagonal-band"
+    ],
+    "Brunei": [
+      "diagonal-band"
+    ],
+    "Guyana": [
+      "diagonal-band",
+      "hoist-triangle"
+    ],
+    "Saint Kitts and Nevis": [
+      "diagonal-band"
+    ],
+    "Bhutan": [
+      "diagonal-band"
+    ],
+    "Philippines": [
+      "hoist-triangle"
+    ],
+    "South Sudan": [
+      "hoist-triangle"
+    ],
+    "Djibouti": [
+      "hoist-triangle"
+    ],
+    "Mozambique": [
+      "hoist-triangle"
+    ],
+    "Bahamas": [
+      "hoist-triangle"
+    ],
+    "Equatorial Guinea": [
+      "hoist-triangle"
+    ],
+    "Eritrea": [
+      "hoist-triangle"
+    ],
+    "Vanuatu": [
+      "hoist-triangle"
+    ]
+  };
+
+  function matchdleFamilies(country) {
+    return FLAG_FAMILIES[country] || [];
+  }
+
+  /* True when two flags could plausibly be mistaken for each other. */
+  function matchdleCompetes(a, b) {
+    const fa = matchdleFamilies(a), fb = matchdleFamilies(b);
+    return fa.some(f => fb.includes(f));
+  }
+
   function matchdleTier(deck, key) {
     const t = TIERS[deck];
     if (!t) return 'medium';
@@ -32,5 +380,8 @@
   }
 
   window.MATCHDLE_TIERS = TIERS;
+  window.MATCHDLE_FLAG_FAMILIES = FLAG_FAMILIES;
   window.matchdleTier = matchdleTier;
+  window.matchdleFamilies = matchdleFamilies;
+  window.matchdleCompetes = matchdleCompetes;
 })();
