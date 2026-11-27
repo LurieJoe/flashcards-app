@@ -1,0 +1,215 @@
+#!/usr/bin/env node
+/**
+ * build-tiers.mjs — generates app/tiers.js for Matchdle.
+ *
+ * Matchdle builds each daily puzzle from 2 common, 2 medium, and 1 hard card.
+ * Only the extremes are curated here; anything not listed is medium by default,
+ * so the middle tier costs no maintenance.
+ *
+ * Run from the repo root:   node tools/build-tiers.mjs
+ * Check without writing:    node tools/build-tiers.mjs --dry-run
+ *
+ * Edit the CURATED lists below, never app/tiers.js — that file is generated.
+ */
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const repoRoot = process.argv.find(a => a.startsWith('--root='))?.slice(7) ?? '.';
+const dryRun = process.argv.includes('--dry-run');
+const GENERATORS = resolve(repoRoot, 'app/generators.js');
+const OUT = resolve(repoRoot, 'app/tiers.js');
+
+/* ------------------------------------------------------------------ *
+ * Curated tiers. Each deck is tiered on the FACT being tested, not on
+ * how famous the country or state is. Canada is the most recognizable
+ * country on earth and Ottawa is one of the hardest capitals, so it is
+ * common in `flags` and hard in `worldCapitals`.
+ * ------------------------------------------------------------------ */
+
+const CURATED = {
+  // WORLD_FLAGS — keyed by country name. Is the flag itself recognizable?
+  flags: {
+    common: [
+      'United States', 'Canada', 'Mexico', 'Brazil', 'Argentina',
+      'United Kingdom', 'Ireland', 'France', 'Germany', 'Italy', 'Spain',
+      'Portugal', 'Netherlands', 'Switzerland', 'Sweden', 'Norway', 'Denmark',
+      'Finland', 'Greece', 'Poland', 'Russia', 'Ukraine', 'Türkiye', 'Israel',
+      'Egypt', 'South Africa', 'Nigeria', 'Kenya', 'India', 'China', 'Japan',
+      'South Korea', 'Australia', 'New Zealand', 'Jamaica', 'Cuba',
+    ],
+    hard: [
+      'Andorra', 'San Marino', 'Liechtenstein', 'Monaco', 'Malta', 'Moldova',
+      'North Macedonia', 'Montenegro', 'Slovenia', 'Slovakia', 'Estonia',
+      'Latvia', 'Kyrgyzstan', 'Tajikistan', 'Turkmenistan', 'Bhutan',
+      'Brunei', 'Timor-Leste', 'Vanuatu', 'Tuvalu', 'Nauru', 'Kiribati',
+      'Palau', 'Marshall Islands', 'Micronesia', 'Solomon Islands', 'Samoa',
+      'Tonga', 'Comoros', 'Seychelles', 'Djibouti', 'Eritrea', 'Burundi',
+      'Benin', 'Togo', 'Burkina Faso', 'Guinea-Bissau', 'Gabon', 'Chad',
+      'Niger', 'Mauritania', 'Lesotho', 'Eswatini', 'Suriname', 'Guyana',
+      'Belize', 'Dominica', 'Grenada', 'Saint Kitts and Nevis', 'Saint Lucia',
+      'Saint Vincent and the Grenadines', 'Antigua and Barbuda',
+    ],
+  },
+
+  // WORLD_CAPITALS — keyed by country name. Is the CAPITAL known?
+  // The traps live here: famous country, obscure or misremembered capital.
+  worldCapitals: {
+    common: [
+      'France', 'Japan', 'Russia', 'China', 'United Kingdom', 'Italy',
+      'Egypt', 'Germany', 'Spain', 'Greece', 'Mexico', 'India', 'Cuba',
+    ],
+    hard: [
+      'Canada', 'Australia', 'Brazil', 'Turkey', 'Switzerland', 'Nigeria',
+      'South Africa', 'Kazakhstan', 'Morocco', 'Pakistan', 'New Zealand',
+      'Malaysia', 'Ethiopia', 'Bangladesh', 'Ghana', 'Cambodia',
+    ],
+  },
+
+  // US_CAPITALS — keyed by state name. Common when the capital is also the
+  // state's dominant city; hard when the famous city is NOT the capital.
+  usCapitals: {
+    common: [
+      'Arizona', 'Colorado', 'Georgia', 'Hawaii', 'Indiana', 'Massachusetts',
+      'Oklahoma', 'Tennessee', 'Utah', 'Rhode Island', 'Ohio', 'Texas',
+    ],
+    hard: [
+      'South Dakota', 'North Dakota', 'Vermont', 'Maine', 'New Hampshire',
+      'Delaware', 'Maryland', 'West Virginia', 'Kentucky', 'Missouri',
+      'Montana', 'Nevada', 'Oregon', 'Washington', 'Alaska', 'New Jersey',
+      'Pennsylvania', 'Michigan', 'South Carolina', 'Mississippi',
+      'Nebraska', 'Wyoming', 'Connecticut', 'Florida',
+    ],
+  },
+
+  // US_STATES — keyed by state name. Abbreviations: the hard ones are the
+  // confusable clusters (MS/MO/MN/MT, AL/AK/AR/AZ, NE/NV/NH/NM, IA/ID/IN).
+  usStates: {
+    common: [
+      'California', 'Texas', 'New York', 'Florida', 'Ohio', 'Pennsylvania',
+      'Georgia', 'Hawaii', 'Illinois', 'Massachusetts', 'Virginia',
+      'North Carolina', 'Washington',
+    ],
+    hard: [
+      'Mississippi', 'Missouri', 'Minnesota', 'Montana', 'Maine', 'Maryland',
+      'Alabama', 'Alaska', 'Arkansas', 'Arizona', 'Nebraska', 'Nevada',
+      'New Hampshire', 'New Mexico', 'Iowa', 'Idaho', 'Indiana', 'Kansas',
+      'Kentucky',
+    ],
+  },
+};
+
+/* Which source array each deck is tiered against, and which tuple slot
+ * holds the key the curated lists use. */
+const SOURCES = {
+  flags:         { array: 'WORLD_FLAGS',   keyIndex: 1 },
+  worldCapitals: { array: 'WORLD_CAPITALS', keyIndex: 0 },
+  usCapitals:    { array: 'US_CAPITALS',   keyIndex: 0 },
+  usStates:      { array: 'US_STATES',     keyIndex: 0 },
+};
+
+/* ------------------------------------------------------------------ */
+
+function extractArray(src, name) {
+  const marker = `const ${name} = [`;
+  const i = src.indexOf(marker);
+  if (i < 0) throw new Error(`${name} not found in ${GENERATORS}`);
+  const start = src.indexOf('[', i);
+  let depth = 0, j = start;
+  for (; j < src.length; j++) {
+    if (src[j] === '[') depth++;
+    else if (src[j] === ']') { depth--; if (depth === 0) { j++; break; } }
+  }
+  // eslint-disable-next-line no-eval
+  return eval(src.slice(start, j));
+}
+
+const src = readFileSync(GENERATORS, 'utf8');
+const problems = [];
+const report = [];
+const emitted = {};
+
+for (const [deck, { array, keyIndex }] of Object.entries(SOURCES)) {
+  const rows = extractArray(src, array);
+  const realKeys = new Set(rows.map(r => r[keyIndex]));
+  const { common, hard } = CURATED[deck];
+
+  // Typo guard: every curated name must exist in the real data.
+  for (const [tier, names] of [['common', common], ['hard', hard]]) {
+    for (const name of names) {
+      if (!realKeys.has(name)) {
+        problems.push(`${deck}.${tier}: "${name}" is not in ${array}`);
+      }
+    }
+  }
+  const overlap = common.filter(n => hard.includes(n));
+  for (const n of overlap) problems.push(`${deck}: "${n}" is in both common and hard`);
+
+  const commonOk = common.filter(n => realKeys.has(n));
+  const hardOk = hard.filter(n => realKeys.has(n));
+  const medium = rows.length - commonOk.length - hardOk.length;
+
+  // Matchdle needs 2 common + 2 medium + 1 hard from a single deck.
+  if (commonOk.length < 2) problems.push(`${deck}: needs >=2 common, has ${commonOk.length}`);
+  if (hardOk.length < 1) problems.push(`${deck}: needs >=1 hard, has ${hardOk.length}`);
+  if (medium < 2) problems.push(`${deck}: needs >=2 medium, has ${medium}`);
+
+  emitted[deck] = { common: commonOk, hard: hardOk };
+  report.push({ deck, array, total: rows.length, common: commonOk.length, medium, hard: hardOk.length });
+}
+
+console.log('deck            source           total  common  medium  hard   2/2/1');
+console.log('-'.repeat(72));
+for (const r of report) {
+  const ok = r.common >= 2 && r.medium >= 2 && r.hard >= 1 ? 'yes' : 'NO';
+  console.log(
+    r.deck.padEnd(15) + r.array.padEnd(17) +
+    String(r.total).padStart(5) + String(r.common).padStart(8) +
+    String(r.medium).padStart(8) + String(r.hard).padStart(6) +
+    ok.padStart(8)
+  );
+}
+
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):`);
+  for (const p of problems) console.error('  - ' + p);
+  console.error('\nNothing written. Fix the CURATED lists and re-run.');
+  process.exit(1);
+}
+
+const body = Object.entries(emitted).map(([deck, t]) =>
+  `    ${deck}: {\n` +
+  `      common: ${JSON.stringify(t.common)},\n` +
+  `      hard: ${JSON.stringify(t.hard)},\n` +
+  `    },`
+).join('\n');
+
+const out = `'use strict';
+/* Matchdle difficulty tiers. GENERATED by tools/build-tiers.mjs — do not edit.
+ * Anything not listed is medium. Tiers describe the fact being tested, not
+ * the fame of the country or state. */
+
+(function () {
+  const TIERS = {
+${body}
+  };
+
+  function matchdleTier(deck, key) {
+    const t = TIERS[deck];
+    if (!t) return 'medium';
+    if (t.common.includes(key)) return 'common';
+    if (t.hard.includes(key)) return 'hard';
+    return 'medium';
+  }
+
+  window.MATCHDLE_TIERS = TIERS;
+  window.matchdleTier = matchdleTier;
+})();
+`;
+
+if (dryRun) {
+  console.log('\n--dry-run: no file written.');
+} else {
+  writeFileSync(OUT, out);
+  console.log(`\nWrote ${OUT} (${out.length} bytes).`);
+}
