@@ -25,6 +25,11 @@
       hard: ["Mississippi","Missouri","Minnesota","Montana","Maine","Maryland","Alaska","Arkansas","Arizona","Nebraska","Nevada","New Hampshire","New Mexico","Iowa","Idaho","Kansas","Kentucky","Wyoming","Connecticut","Oregon","South Dakota","Vermont"],
       ineligible: ["Massachusetts","Pennsylvania"],
     },
+    elements: {
+      common: ["Hydrogen","Helium","Lithium","Beryllium","Boron","Carbon","Nitrogen","Oxygen","Fluorine","Aluminium","Argon","Calcium","Titanium","Vanadium","Zinc","Uranium","Radium","Radon","Krypton","Xenon","Iodine","Bromine","Arsenic","Barium","Bismuth","Thorium","Gallium","Germanium","Indium","Tellurium","Hafnium","Tantalum","Rhenium","Osmium","Iridium","Thallium","Zirconium","Yttrium","Lanthanum","Actinium","Erbium","Europium","Terbium","Holmium","Dysprosium","Lutetium","Gadolinium","Ytterbium","Thulium","Technetium","Ruthenium","Rhodium","Rubidium","Francium","Berkelium","Einsteinium","Fermium","Lawrencium","Dubnium","Bohrium","Hassium","Flerovium","Livermorium","Tennessine","Oganesson","Roentgenium","Darmstadtium","Rutherfordium"],
+      hard: ["Sodium","Potassium","Iron","Copper","Silver","Gold","Tin","Antimony","Tungsten","Lead","Mercury"],
+      ineligible: [],
+    },
     spanish: {
       common: ["one","two","three","dog","cat","house","water","friend","love","sun","red","hello","goodbye","please","thank you","yes","no","big","man","woman"],
       hard: ["book","school","country","today","tomorrow","sad","happy","cold","yellow"],
@@ -839,6 +844,169 @@
       ],
       "Virginia": [
         "v-cluster"
+      ]
+    },
+    "elements": {
+      "Sodium": [
+        "latin-symbols",
+        "n-cluster"
+      ],
+      "Potassium": [
+        "latin-symbols",
+        "p-cluster"
+      ],
+      "Iron": [
+        "latin-symbols"
+      ],
+      "Copper": [
+        "latin-symbols",
+        "c-cluster"
+      ],
+      "Silver": [
+        "latin-symbols",
+        "s-cluster"
+      ],
+      "Gold": [
+        "latin-symbols"
+      ],
+      "Tin": [
+        "latin-symbols",
+        "s-cluster"
+      ],
+      "Antimony": [
+        "latin-symbols",
+        "s-cluster"
+      ],
+      "Tungsten": [
+        "latin-symbols"
+      ],
+      "Lead": [
+        "latin-symbols",
+        "p-cluster"
+      ],
+      "Mercury": [
+        "latin-symbols",
+        "m-cluster"
+      ],
+      "Carbon": [
+        "c-cluster"
+      ],
+      "Calcium": [
+        "c-cluster"
+      ],
+      "Chlorine": [
+        "c-cluster"
+      ],
+      "Chromium": [
+        "c-cluster"
+      ],
+      "Cobalt": [
+        "c-cluster"
+      ],
+      "Cadmium": [
+        "c-cluster"
+      ],
+      "Cerium": [
+        "c-cluster"
+      ],
+      "Cesium": [
+        "c-cluster"
+      ],
+      "Curium": [
+        "c-cluster"
+      ],
+      "Californium": [
+        "c-cluster"
+      ],
+      "Copernicium": [
+        "c-cluster"
+      ],
+      "Magnesium": [
+        "m-cluster"
+      ],
+      "Manganese": [
+        "m-cluster"
+      ],
+      "Molybdenum": [
+        "m-cluster"
+      ],
+      "Mendelevium": [
+        "m-cluster"
+      ],
+      "Meitnerium": [
+        "m-cluster"
+      ],
+      "Moscovium": [
+        "m-cluster"
+      ],
+      "Phosphorus": [
+        "p-cluster"
+      ],
+      "Palladium": [
+        "p-cluster"
+      ],
+      "Platinum": [
+        "p-cluster"
+      ],
+      "Polonium": [
+        "p-cluster"
+      ],
+      "Praseodymium": [
+        "p-cluster"
+      ],
+      "Promethium": [
+        "p-cluster"
+      ],
+      "Protactinium": [
+        "p-cluster"
+      ],
+      "Plutonium": [
+        "p-cluster"
+      ],
+      "Sulfur": [
+        "s-cluster"
+      ],
+      "Silicon": [
+        "s-cluster"
+      ],
+      "Scandium": [
+        "s-cluster"
+      ],
+      "Selenium": [
+        "s-cluster"
+      ],
+      "Strontium": [
+        "s-cluster"
+      ],
+      "Samarium": [
+        "s-cluster"
+      ],
+      "Seaborgium": [
+        "s-cluster"
+      ],
+      "Nitrogen": [
+        "n-cluster"
+      ],
+      "Neon": [
+        "n-cluster"
+      ],
+      "Nickel": [
+        "n-cluster"
+      ],
+      "Niobium": [
+        "n-cluster"
+      ],
+      "Neodymium": [
+        "n-cluster"
+      ],
+      "Neptunium": [
+        "n-cluster"
+      ],
+      "Nobelium": [
+        "n-cluster"
+      ],
+      "Nihonium": [
+        "n-cluster"
       ]
     },
     "spanish": {

@@ -108,6 +108,30 @@ const CURATED = {
    * nothing to narrow with, so any two unknowns already compete. Families
    * matter where partial knowledge narrows the field, as with flags. */
 
+  /* ---- Chemical elements ----
+   * The task is name -> SYMBOL, not "have you heard of this element". Most
+   * symbols are just the first letters, so Praseodymium -> Pr is derivable
+   * even though the name is obscure. Difficulty lives where the symbol can't
+   * be derived: the Latin-derived ones, and the letter clusters where several
+   * elements compete for the same opening letters. Same shape as the state
+   * abbreviations. */
+  elements: {
+    common: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon',
+      'Nitrogen', 'Oxygen', 'Fluorine', 'Aluminium', 'Argon', 'Calcium',
+      'Titanium', 'Vanadium', 'Zinc', 'Uranium', 'Radium', 'Radon', 'Krypton',
+      'Xenon', 'Iodine', 'Bromine', 'Arsenic', 'Barium', 'Bismuth', 'Thorium',
+      'Gallium', 'Germanium', 'Indium', 'Tellurium', 'Hafnium', 'Tantalum',
+      'Rhenium', 'Osmium', 'Iridium', 'Thallium', 'Zirconium', 'Yttrium',
+      'Lanthanum', 'Actinium', 'Erbium', 'Europium', 'Terbium', 'Holmium',
+      'Dysprosium', 'Lutetium', 'Gadolinium', 'Ytterbium', 'Thulium',
+      'Technetium', 'Ruthenium', 'Rhodium', 'Rubidium', 'Francium',
+      'Berkelium', 'Einsteinium', 'Fermium', 'Lawrencium', 'Dubnium',
+      'Bohrium', 'Hassium', 'Flerovium', 'Livermorium', 'Tennessine',
+      'Oganesson', 'Roentgenium', 'Darmstadtium', 'Rutherfordium'],
+    hard: ['Sodium', 'Potassium', 'Iron', 'Copper', 'Silver', 'Gold', 'Tin',
+      'Antimony', 'Tungsten', 'Lead', 'Mercury'],
+  },
+
   spanish: {
     common: ['one', 'two', 'three', 'dog', 'cat', 'house', 'water', 'friend',
       'love', 'sun', 'red', 'hello', 'goodbye', 'please', 'thank you', 'yes',
@@ -254,6 +278,24 @@ const FAMILIES = {
     'v-cluster': ['Vermont', 'Virginia'],
   },
 
+  /* Hard cards are the symbols you cannot derive; the clusters are where
+   * several elements compete for the same opening letters. */
+  elements: {
+    'latin-symbols': ['Sodium', 'Potassium', 'Iron', 'Copper', 'Silver',
+      'Gold', 'Tin', 'Antimony', 'Tungsten', 'Lead', 'Mercury'],
+    'c-cluster': ['Carbon', 'Calcium', 'Chlorine', 'Chromium', 'Cobalt',
+      'Copper', 'Cadmium', 'Cerium', 'Cesium', 'Curium', 'Californium',
+      'Copernicium'],
+    'm-cluster': ['Magnesium', 'Manganese', 'Molybdenum', 'Mercury',
+      'Mendelevium', 'Meitnerium', 'Moscovium'],
+    'p-cluster': ['Phosphorus', 'Potassium', 'Palladium', 'Platinum', 'Lead',
+      'Polonium', 'Praseodymium', 'Promethium', 'Protactinium', 'Plutonium'],
+    's-cluster': ['Sulfur', 'Silicon', 'Scandium', 'Selenium', 'Strontium',
+      'Silver', 'Tin', 'Antimony', 'Samarium', 'Seaborgium'],
+    'n-cluster': ['Nitrogen', 'Neon', 'Sodium', 'Nickel', 'Niobium',
+      'Neodymium', 'Neptunium', 'Nobelium', 'Nihonium'],
+  },
+
   /* One semantic grouping of the shared English key list serves all seven
    * language decks. Within a deck, two unknown words of the same kind are
    * what make a day feel like the last one. */
@@ -306,6 +348,7 @@ const MEASURED_INELIGIBLE = {
   // Question side ("What is the postal abbreviation for Massachusetts?")
   // wraps past the tile at this bar. The answers are fine; the prompts aren't.
   usStates: ['Massachusetts', 'Pennsylvania'],
+  elements: [],
   spanish: [], french: [], german: [], italian: [], japanese: [], mandarin: [],
   // The card carries both gendered forms and overflows the tile.
   portuguese: ['thank you'],
@@ -318,6 +361,7 @@ const SOURCES = {
   worldCapitals: { array: 'WORLD_CAPITALS', keyIndex: 0 },
   usCapitals:    { array: 'US_CAPITALS',   keyIndex: 0 },
   usStates:      { array: 'US_STATES',     keyIndex: 0 },
+  elements:      { array: 'ELEMENTS',      keyIndex: 0 },
   /* All seven language decks are keyed by the shared English column. */
   spanish:       { array: 'SPANISH', keyIndex: 0 },
   french:        { array: 'SPANISH', keyIndex: 0 },

@@ -86,6 +86,11 @@ const DECKS = {
     array: 'US_STATES',
     card: ([state, abbr]) => ({ key: state, q: `What is the postal abbreviation for ${state}?`, a: abbr }),
   },
+  elements: {
+    label: 'Chemical elements',
+    array: 'ELEMENTS',
+    card: ([name, sym, z]) => ({ key: name, q: `Chemical symbol for ${name}?`, a: `${sym} (atomic number ${z})` }),
+  },
 };
 
 /* The language decks all key off SPANISH's English column. Three store
