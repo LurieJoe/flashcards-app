@@ -893,6 +893,7 @@ function moveDeck(id, direction) {
 
 let builtinBrowserWired = false;
 let builtinPacksReady = false;
+let builtinPacksLoading = false;
 
 function builtinDeckExists(pack) {
   return state.decks.some(d => d.name === pack.name || d.name.startsWith(pack.name + ' ('));
@@ -992,27 +993,59 @@ function setBuiltinStatus(message) {
   }
 }
 
+/* The panel is collapsed by default, which is fine once you have decks of your
+ * own -- but someone arriving with nothing would never think to open it, and
+ * the 50+ decks are the whole pitch on the home page. So it opens itself when
+ * there is nothing else to study, and the summary always carries the count. */
+function updateBuiltinSummary() {
+  const el = document.getElementById('builtin-summary-count');
+  if (!el) return;
+  const n = Array.isArray(window.TOPIC_PACKS) ? window.TOPIC_PACKS.length : 0;
+  el.textContent = n ? ` — ${n} ready to study` : ' — 50+ ready to study';
+}
+
+/* Loading is driven by this function rather than by the toggle event alone:
+ * when the panel opens itself, .open is set before any listener could be
+ * attached, so the event fires into the void and the list stays empty. */
+function loadBuiltinPacks() {
+  if (builtinPacksReady || builtinPacksLoading) return;
+  builtinPacksLoading = true;
+  const listEl = document.getElementById('builtin-list');
+  if (listEl && !listEl.children.length) {
+    const loading = document.createElement('p');
+    loading.className = 'builtin-status';
+    loading.textContent = 'Loading built-in decks…';
+    listEl.appendChild(loading);
+  }
+  ensureGeneratorsLoaded().then(() => {
+    builtinPacksReady = true;
+    builtinPacksLoading = false;
+    setBuiltinStatus('');
+    updateBuiltinSummary();
+    renderBuiltinList();
+  }).catch(() => {
+    builtinPacksLoading = false;
+    setBuiltinStatus('Could not load the built-in decks. Check your connection and try again.');
+  });
+}
+
 function wireBuiltinBrowser() {
-  if (builtinBrowserWired) return;
   const browser = document.getElementById('builtin-browser');
   if (!browser) return;
-  builtinBrowserWired = true;
 
-  const filterEl = document.getElementById('builtin-filter');
-  if (filterEl) filterEl.addEventListener('input', () => { if (builtinPacksReady) renderBuiltinList(); });
+  if (!builtinBrowserWired) {
+    builtinBrowserWired = true;
+    updateBuiltinSummary();
+    const filterEl = document.getElementById('builtin-filter');
+    if (filterEl) filterEl.addEventListener('input', () => { if (builtinPacksReady) renderBuiltinList(); });
+    browser.addEventListener('toggle', () => { if (browser.open) loadBuiltinPacks(); });
+  }
 
-  browser.addEventListener('toggle', () => {
-    if (!browser.open || builtinPacksReady) return;
-    setBuiltinStatus('Loading built-in decks…');
-    ensureGeneratorsLoaded().then(() => {
-      builtinPacksReady = true;
-      setBuiltinStatus('');
-      renderBuiltinList();
-    }).catch(() => {
-      setBuiltinStatus('Could not load the built-in decks. Check your connection and try again.');
-      builtinBrowserWired = true;
-    });
-  });
+  /* The panel ships open: these decks are the whole pitch on the home page, and
+   * a collapsed panel is something you have to already know about. Loading is
+   * cheap on a return visit because generators.js is in the service worker's
+   * precache either way -- being lazy only ever deferred parsing it. */
+  if (browser.open) loadBuiltinPacks();
 }
 
 function renderDeckList() {

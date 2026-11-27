@@ -107,7 +107,7 @@
     <button id="settings-btn" class="gear-btn" aria-label="Settings" title="Settings">⚙</button>
     <button id="tips-btn" class="bulb-btn" aria-label="Tips" title="Tips">💡</button>
     <button id="profile-btn" class="avatar-btn" aria-label="Profiles" title="Profiles">?</button>
-    <h1>Flashcard Flurry</h1>
+    <h1><a href="../" class="app-home-link" title="Back to flashcardflurry.com">Flashcard Flurry</a></h1>
     <nav class="tabs">
       <button class="tab active" data-view="home">Home</button>
       <button class="tab" data-view="study">Study</button>
@@ -192,8 +192,8 @@
         </div>
         <ul id="deck-list" class="deck-list"></ul>
 
-        <details id="builtin-browser" class="builtin-browser">
-          <summary><span class="builtin-summary-text">Browse built-in decks</span></summary>
+        <details id="builtin-browser" class="builtin-browser" open>
+          <summary><span class="builtin-summary-text">Browse built-in decks</span><span class="builtin-summary-count" id="builtin-summary-count"></span></summary>
           <p class="builtin-intro">Ready-made decks you can study straight away. Picking one adds it to your decks.</p>
           <div class="builtin-controls">
             <input type="search" id="builtin-filter" class="builtin-filter"

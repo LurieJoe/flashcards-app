@@ -181,6 +181,10 @@ body {
   text-align: center;
 }
 
+/* The title is the way back out to the marketing site; there was no other. */
+.app-home-link { color: inherit; text-decoration: none; }
+.app-home-link:hover, .app-home-link:focus-visible { text-decoration: underline; }
+
 .website-links {
   display: flex;
   flex-wrap: wrap;
@@ -2003,6 +2007,7 @@ textarea {
 .builtin-browser > summary {
   cursor: pointer; font-weight: 700; list-style: none;
 }
+.builtin-summary-count { color: var(--muted); font-weight: 600; }
 .builtin-browser > summary::-webkit-details-marker { display: none; }
 .builtin-browser > summary::before { content: '\25B8'; display: inline-block; margin-right: 8px; transition: transform .15s; }
 .builtin-browser[open] > summary::before { transform: rotate(90deg); }
