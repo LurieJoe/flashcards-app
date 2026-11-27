@@ -97,6 +97,68 @@ const CURATED = {
       'Kentucky',
     ],
   },
+
+  /* ---- Language decks ----
+   * All seven share one English key list (SPANISH's first column); the flat
+   * decks are index-aligned to it by translatedCards(). Tiering is per
+   * language, because "one" is common in Spanish and hard in Mandarin.
+   *
+   * These need no confusability families: a word you don't know gives you
+   * nothing to narrow with, so any two unknowns already compete. Families
+   * matter where partial knowledge narrows the field, as with flags. */
+
+  spanish: {
+    common: ['one', 'two', 'three', 'dog', 'cat', 'house', 'water', 'friend',
+      'love', 'sun', 'red', 'hello', 'goodbye', 'please', 'thank you', 'yes',
+      'no', 'big', 'man', 'woman'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'sad', 'happy',
+      'cold', 'yellow'],
+  },
+  french: {
+    common: ['one', 'two', 'three', 'hello', 'goodbye', 'thank you', 'yes',
+      'no', 'please', 'cat', 'dog', 'house', 'water', 'friend', 'love', 'sun',
+      'red', 'big', 'small'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy', 'sad',
+      'cold', 'hot', 'yellow', 'green', 'boy', 'girl', 'city', 'car', 'moon'],
+  },
+  portuguese: {
+    // 'thank you' is ineligible here -- the card carries both gendered forms
+    // and overflows the tile -- so it is tiered in neither list.
+    common: ['one', 'two', 'three', 'yes', 'no', 'house', 'water', 'friend',
+      'love', 'sun', 'hello'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy', 'sad',
+      'cold', 'hot', 'yellow', 'green', 'blue', 'boy', 'girl', 'city', 'car',
+      'moon', 'night'],
+  },
+  german: {
+    common: ['one', 'two', 'three', 'hello', 'thank you', 'yes', 'no', 'house',
+      'water', 'man', 'woman', 'cat', 'dog'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy', 'sad',
+      'cold', 'hot', 'yellow', 'green', 'blue', 'boy', 'girl', 'city', 'car',
+      'moon', 'night', 'food', 'please', 'goodbye'],
+  },
+  italian: {
+    common: ['one', 'two', 'three', 'hello', 'goodbye', 'thank you', 'yes',
+      'no', 'house', 'water', 'friend', 'love', 'sun', 'red', 'big', 'please'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy', 'sad',
+      'cold', 'yellow', 'green', 'boy', 'girl', 'city', 'car', 'moon'],
+  },
+  japanese: {
+    // Almost everything is hard for a non-speaker; the commons are the words
+    // that reached English through film, food, and games.
+    common: ['hello', 'thank you', 'goodbye', 'yes', 'cat', 'dog'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy', 'sad',
+      'cold', 'hot', 'yellow', 'green', 'blue', 'black', 'white', 'boy',
+      'girl', 'city', 'car', 'moon', 'night', 'big', 'small', 'please',
+      'seven', 'eight', 'nine', 'ten'],
+  },
+  mandarin: {
+    common: ['hello', 'thank you', 'yes', 'no'],
+    hard: ['book', 'school', 'country', 'today', 'tomorrow', 'happy', 'sad',
+      'cold', 'hot', 'yellow', 'green', 'blue', 'black', 'white', 'boy',
+      'girl', 'city', 'car', 'moon', 'night', 'big', 'small', 'please',
+      'seven', 'eight', 'nine', 'ten', 'friend', 'love', 'food'],
+  },
 };
 
 /* ------------------------------------------------------------------ *
@@ -172,6 +234,9 @@ const MEASURED_INELIGIBLE = {
   // Question side ("What is the postal abbreviation for Massachusetts?")
   // wraps past the tile at this bar. The answers are fine; the prompts aren't.
   usStates: ['Massachusetts', 'Pennsylvania'],
+  spanish: [], french: [], german: [], italian: [], japanese: [], mandarin: [],
+  // The card carries both gendered forms and overflows the tile.
+  portuguese: ['thank you'],
 };
 
 /* Which source array each deck is tiered against, and which tuple slot
@@ -181,6 +246,14 @@ const SOURCES = {
   worldCapitals: { array: 'WORLD_CAPITALS', keyIndex: 0 },
   usCapitals:    { array: 'US_CAPITALS',   keyIndex: 0 },
   usStates:      { array: 'US_STATES',     keyIndex: 0 },
+  /* All seven language decks are keyed by the shared English column. */
+  spanish:       { array: 'SPANISH', keyIndex: 0 },
+  french:        { array: 'SPANISH', keyIndex: 0 },
+  portuguese:    { array: 'SPANISH', keyIndex: 0 },
+  german:        { array: 'SPANISH', keyIndex: 0 },
+  italian:       { array: 'SPANISH', keyIndex: 0 },
+  japanese:      { array: 'SPANISH', keyIndex: 0 },
+  mandarin:      { array: 'SPANISH', keyIndex: 0 },
 };
 
 /* ------------------------------------------------------------------ */

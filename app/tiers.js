@@ -25,6 +25,41 @@
       hard: ["Mississippi","Missouri","Minnesota","Montana","Maine","Maryland","Alabama","Alaska","Arkansas","Arizona","Nebraska","Nevada","New Hampshire","New Mexico","Iowa","Idaho","Indiana","Kansas","Kentucky"],
       ineligible: ["Massachusetts","Pennsylvania"],
     },
+    spanish: {
+      common: ["one","two","three","dog","cat","house","water","friend","love","sun","red","hello","goodbye","please","thank you","yes","no","big","man","woman"],
+      hard: ["book","school","country","today","tomorrow","sad","happy","cold","yellow"],
+      ineligible: [],
+    },
+    french: {
+      common: ["one","two","three","hello","goodbye","thank you","yes","no","please","cat","dog","house","water","friend","love","sun","red","big","small"],
+      hard: ["book","school","country","today","tomorrow","happy","sad","cold","hot","yellow","green","boy","girl","city","car","moon"],
+      ineligible: [],
+    },
+    portuguese: {
+      common: ["one","two","three","yes","no","house","water","friend","love","sun","hello"],
+      hard: ["book","school","country","today","tomorrow","happy","sad","cold","hot","yellow","green","blue","boy","girl","city","car","moon","night"],
+      ineligible: ["thank you"],
+    },
+    german: {
+      common: ["one","two","three","hello","thank you","yes","no","house","water","man","woman","cat","dog"],
+      hard: ["book","school","country","today","tomorrow","happy","sad","cold","hot","yellow","green","blue","boy","girl","city","car","moon","night","food","please","goodbye"],
+      ineligible: [],
+    },
+    italian: {
+      common: ["one","two","three","hello","goodbye","thank you","yes","no","house","water","friend","love","sun","red","big","please"],
+      hard: ["book","school","country","today","tomorrow","happy","sad","cold","yellow","green","boy","girl","city","car","moon"],
+      ineligible: [],
+    },
+    japanese: {
+      common: ["hello","thank you","goodbye","yes","cat","dog"],
+      hard: ["book","school","country","today","tomorrow","happy","sad","cold","hot","yellow","green","blue","black","white","boy","girl","city","car","moon","night","big","small","please","seven","eight","nine","ten"],
+      ineligible: [],
+    },
+    mandarin: {
+      common: ["hello","thank you","yes","no"],
+      hard: ["book","school","country","today","tomorrow","happy","sad","cold","hot","yellow","green","blue","black","white","boy","girl","city","car","moon","night","big","small","please","seven","eight","nine","ten","friend","love","food"],
+      ineligible: [],
+    },
   };
 
   /* Flag visual-confusability families. A flag absent here is distinctive:
