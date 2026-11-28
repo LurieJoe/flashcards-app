@@ -6,6 +6,17 @@
 <title>Matchdle — Flashcard Flurry</title>
 <meta name="description" content="Matchdle — a daily matching-pairs puzzle from Flashcard Flurry. Five pairs, three tries." />
 <meta name="theme-color" content="#0f172a" />
+<link rel="canonical" href="https://flashcardflurry.com/matchdle/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flashcard Flurry">
+<meta property="og:title" content="Matchdle — a daily matching puzzle">
+<meta property="og:description" content="Five pairs, three tries, and a new theme every day — flags, capitals, elements, and languages. Free, no accounts, from Flashcard Flurry.">
+<meta property="og:url" content="https://flashcardflurry.com/matchdle/">
+<meta property="og:image" content="https://flashcardflurry.com/og/matchdle.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matchdle — five pairs, three tries, a new theme daily.">
+<meta name="twitter:card" content="summary_large_image">
 <script src="prefs.js"></script>
 <link rel="stylesheet" href="../site.css" />
 <link rel="stylesheet" href="../app/styles.css" />
@@ -103,6 +114,47 @@
     text-decoration: none;
     margin-top: 12px;
   }
+
+  /* ---- How to play ---- */
+  .md-head-right { display: flex; align-items: center; gap: 10px; }
+
+  .md-icon-btn {
+    display: grid; place-items: center;
+    width: 28px; height: 28px; padding: 0;
+    border: 2px solid var(--surface-2); border-radius: 50%;
+    background: var(--bg); color: var(--muted);
+    font: inherit; font-size: calc(14px * var(--fscale)); line-height: 1;
+    cursor: pointer;
+  }
+  .md-icon-btn:hover, .md-icon-btn:focus-visible {
+    border-color: var(--primary-2); color: var(--text);
+  }
+
+  .md-modal {
+    width: min(30rem, calc(100vw - 32px));
+    padding: 22px;
+    border: 2px solid var(--surface-2);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(14px * var(--fscale));
+  }
+  .md-modal::backdrop { background: rgba(0, 0, 0, .55); }
+
+  .md-modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 4px;
+  }
+  .md-modal-head h2 { margin: 0; font-size: calc(19px * var(--fscale)); }
+  .md-modal-lede { margin: 0 0 14px; color: var(--muted); }
+
+  .md-steps { margin: 0 0 14px; padding-left: 1.2em; }
+  .md-steps li { margin-bottom: 8px; }
+  .md-steps li:last-child { margin-bottom: 0; }
+
+  .md-modal-note { margin: 0 0 12px; color: var(--muted); }
+  .md-modal-pref { display: block; margin: 16px 0 18px; }
+  .md-modal-go { width: 100%; }
 </style>
 </head>
 <body>
@@ -121,19 +173,14 @@
     <div id="preview-note" hidden class="md-preview"></div>
     <div class="md-head">
       <h1 class="md-title">Matchdle</h1>
-      <div class="md-tries" id="tries" aria-label="Tries remaining"></div>
+      <div class="md-head-right">
+        <div class="md-tries" id="tries" aria-label="Tries remaining"></div>
+        <button class="md-icon-btn" id="help-btn" type="button"
+                aria-label="How to play">?</button>
+      </div>
     </div>
     <p class="md-sub" id="subtitle">Loading today's puzzle…</p>
 
-    <details class="md-help">
-      <summary>How to play</summary>
-      <p>Five pairs, three tries. Tap one tile on each side to pair them, then
-        hit Submit. Pairs you get right turn green and lock in; the rest come
-        back for another go. Your score is how many tries you needed.</p>
-      <p>If you run out, we'll show you the answers — matching numbers and
-        colors mark which tile goes with which.</p>
-      <label><input type="checkbox" id="cb-help" /> Colorblind-friendly squares</label>
-    </details>
 
     <div class="match-board" id="board"></div>
 
@@ -144,6 +191,35 @@
     </div>
 
     <section class="md-result" id="result" hidden></section>
+
+    <dialog class="md-modal" id="help-modal" aria-labelledby="help-title">
+      <div class="md-modal-head">
+        <h2 id="help-title">How to play</h2>
+        <button class="md-icon-btn" id="help-close" type="button" aria-label="Close">×</button>
+      </div>
+
+      <p class="md-modal-lede">Match five pairs in three tries.</p>
+
+      <ol class="md-steps">
+        <li>Tap a tile on the left, then its match on the right. A number marks
+          the pair so you can see what you’ve linked.</li>
+        <li>Link all five, then hit <strong>Submit</strong>.</li>
+        <li>Correct pairs turn green and lock in. The rest come back for
+          another try.</li>
+      </ol>
+
+      <p class="md-modal-note">Your score is how many tries you needed. Run out
+        and we’ll show you the answers — matching numbers and colors mark which
+        tile goes with which.</p>
+
+      <p class="md-modal-note">A new puzzle, and a new theme, every day.</p>
+
+      <label class="md-modal-pref">
+        <input type="checkbox" id="cb-help" /> Colorblind-friendly squares
+      </label>
+
+      <button class="md-btn md-modal-go" id="help-play" type="button">Play</button>
+    </dialog>
   </main>
   <script src="matchdle.js"></script>
   <script>

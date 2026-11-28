@@ -91,11 +91,12 @@
   const state = {
     puzzle: null, dayNumber: 0, left: [], right: [],
     pick: null, links: new Map(), locked: new Set(), rounds: [], over: false,
-    tried: new Set(), revealed: false, firstMisses: null, facts: {},
+    tried: new Set(), revealed: false, firstMisses: null, facts: {}, isPreview: false,
   };
 
   function init(puzzle, dayNumber, isPreview, dateKey) {
     state.puzzle = puzzle; state.dayNumber = dayNumber; state.dateKey = dateKey;
+    state.isPreview = isPreview;
     const rnd = seeded('matchdle-board:' + puzzle.date);
     state.left = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.q })), rnd);
     state.right = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.a })), rnd);
@@ -115,6 +116,10 @@
     }
     draw();
     if (state.over) finish(state.locked.size === 5);
+
+    /* First-timers get the rules before the board. Someone returning to a
+     * puzzle they already finished doesn't need them. */
+    if (window.MDHelp && !window.MDHelp.seen() && !state.over) window.MDHelp.open();
   }
 
   /* Pairs still needing assignment. Locked ones are done, so this shrinks as
@@ -314,15 +319,53 @@
     helpBox.addEventListener('change', () => setColorblind(helpBox.checked));
   }
 
+  /* How to play. Opens by itself the first time someone lands here, and from
+   * the ? button after that. The "seen" flag is a convenience, not state we
+   * depend on -- if storage is unavailable the modal simply opens every time,
+   * which is the safe way to fail for an explanation. */
+  const helpModal = $('help-modal');
+  if (helpModal) {
+    const SEEN = 'matchdle:help-seen';
+    const seen = () => { try { return localStorage.getItem(SEEN) === '1'; } catch { return false; } };
+    const markSeen = () => { try { localStorage.setItem(SEEN, '1'); } catch { /* ignore */ } };
+
+    /* <dialog> needs showModal() for the backdrop and focus trap; fall back to
+     * the open attribute where it is missing. */
+    const open = () => {
+      if (helpModal.open) return;
+      if (typeof helpModal.showModal === 'function') helpModal.showModal();
+      else helpModal.setAttribute('open', '');
+    };
+    const close = () => {
+      markSeen();
+      if (typeof helpModal.close === 'function') helpModal.close();
+      else helpModal.removeAttribute('open');
+    };
+
+    $('help-btn')?.addEventListener('click', open);
+    $('help-close')?.addEventListener('click', close);
+    $('help-play')?.addEventListener('click', close);
+    /* Esc and the backdrop both reach us through the dialog's own close event. */
+    helpModal.addEventListener('close', markSeen);
+    helpModal.addEventListener('click', e => { if (e.target === helpModal) close(); });
+
+    window.MDHelp = { open, seen };
+  }
+
   function shareGrid() {
     const pal = palette();
     return state.rounds.map(total => pal.got.repeat(total) + pal.missed.repeat(5 - total)).join('\n');
   }
 
+  /* Same shape as Mapdle's share: badge line, subject, grid, URL. The puzzle
+   * piece is to Matchdle what the globe is to Mapdle -- it makes a pasted
+   * result recognizable before anyone reads a word of it. */
   function shareText() {
     const score = state.locked.size === 5 ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
-    return [`Matchdle #${state.dayNumber} \u2014 ${state.puzzle.deckLabel} ${score}`,
-      shareGrid(), 'flashcardflurry.com/matchdle'].join('\n');
+    const title = state.isPreview
+      ? `\u{1F9E9} Matchdle preview  ${score}`
+      : `\u{1F9E9} Matchdle #${state.dayNumber}  ${score}`;
+    return [title, state.puzzle.deckLabel, shareGrid(), 'flashcardflurry.com/matchdle'].join('\n');
   }
 
   /* Prefer a fact about something they actually got wrong on the first try --
