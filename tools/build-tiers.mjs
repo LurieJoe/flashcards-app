@@ -115,6 +115,24 @@ const CURATED = {
    * be derived: the Latin-derived ones, and the letter clusters where several
    * elements compete for the same opening letters. Same shape as the state
    * abbreviations. */
+  filmsDirectors: {
+    /* Tier the pairing, not the film's fame. Everyone has seen Psycho and can
+     * name Hitchcock; plenty have heard of Tokyo Story and could not name Ozu. */
+    common: ['Jaws', 'Psycho', 'The Godfather', 'Goodfellas', 'Pulp Fiction',
+      'Titanic', 'Star Wars', 'Back to the Future', 'Inception', 'Parasite',
+      'Spirited Away', 'Alien', 'Do the Right Thing', 'The Shining', 'Fargo'],
+    hard: ['The Night of the Hunter', 'Synecdoche, New York', 'Burning',
+      'Suspiria', 'The Deer Hunter', 'City of God',
+      'Tokyo Story', 'Ugetsu', 'Stalker',
+      'The Passion of Joan of Arc', 'Pather Panchali', 'Black Girl',
+      'Close-Up', 'Yi Yi', 'In the Mood for Love',
+      'L\u2019Avventura', 'Rome, Open City', 'The Leopard',
+      'The Rules of the Game', 'Wings of Desire', 'Ali: Fear Eats the Soul', 'Cl\u00e9o from 5 to 7', 'Daisies',
+      'Come and See', 'The Cabinet of Dr. Caligari', 'Touki Bouki',
+      'The Battle of Algiers', 'Au Hasard Balthazar', 'The Red Shoes',
+      'Man with a Movie Camera', 'Last Year at Marienbad',
+      'Breaking the Waves'],
+  },
   booksAuthors: {
     /* Tier the PAIRING, not the book's fame. "Dracula -> Stoker" is general
      * knowledge; "Their Eyes Were Watching God" is a famous novel whose author
@@ -303,6 +321,42 @@ const FAMILIES = {
 
   /* Hard cards are the symbols you cannot derive; the clusters are where
    * several elements compete for the same opening letters. */
+  filmsDirectors: {
+    'new-hollywood': ['The Godfather', 'Goodfellas', 'Chinatown',
+      'The Deer Hunter', 'The Shining'],
+    'classic-hollywood': ['Casablanca', 'It\u2019s a Wonderful Life',
+      'The Searchers', 'Citizen Kane', 'The Night of the Hunter'],
+    'modern-auteur': ['Pulp Fiction', 'Se7en', 'There Will Be Blood',
+      'The Grand Budapest Hotel', 'Blue Velvet', 'Synecdoche, New York',
+      'Lost in Translation'],
+    'italian-neorealism': ['The Bicycle Thieves', 'Rome, Open City',
+      'The Leopard'],
+    'italian-arthouse': ['8\u00bd', 'L\u2019Avventura', 'Cinema Paradiso',
+      'Life Is Beautiful'],
+    'french-new-wave': ['Breathless', 'The 400 Blows', 'Cl\u00e9o from 5 to 7',
+      'Last Year at Marienbad'],
+    'french-classic': ['The Rules of the Game', 'Au Hasard Balthazar',
+      'Belle de Jour'],
+    'japanese-golden-age': ['Rashomon', 'Tokyo Story', 'Ugetsu'],
+    'german-expressionist': ['Metropolis', 'Nosferatu',
+      'The Cabinet of Dr. Caligari'],
+    'new-german-cinema': ['Wings of Desire', 'Aguirre, the Wrath of God',
+      'Ali: Fear Eats the Soul'],
+    'soviet': ['Battleship Potemkin', 'Stalker', 'Come and See',
+      'Man with a Movie Camera'],
+    'nordic': ['The Seventh Seal', 'The Passion of Joan of Arc',
+      'Breaking the Waves'],
+    'korean': ['Parasite', 'Oldboy', 'Burning'],
+    'east-asian-arthouse': ['In the Mood for Love', 'Yi Yi',
+      'Raise the Red Lantern', 'Crouching Tiger, Hidden Dragon'],
+    'iranian': ['Close-Up', 'A Separation'],
+    'african': ['Black Girl', 'Touki Bouki', 'Tsotsi'],
+    'latin-american': ['Pan\u2019s Labyrinth', 'Roma', 'Amores Perros',
+      'City of God'],
+    'horror': ['Halloween', 'Night of the Living Dead', 'Psycho', 'Suspiria'],
+    'british': ['Lawrence of Arabia', 'The Red Shoes', 'The Third Man',
+      'Trainspotting'],
+  },
   booksAuthors: {
     /* A family is a set of DIFFERENT authors a half-knower would swap for one
      * another -- same era, same milieu. Not "same author", which could never
@@ -413,6 +467,7 @@ const MEASURED_INELIGIBLE = {
   usStates: ['Massachusetts', 'Pennsylvania'],
   elements: [],
   booksAuthors: [],
+  filmsDirectors: [],
   spanish: [], french: [], german: [], italian: [], japanese: [], mandarin: [],
   // The card carries both gendered forms and overflows the tile.
   portuguese: ['thank you'],
@@ -427,6 +482,7 @@ const SOURCES = {
   usStates:      { array: 'US_STATES',     keyIndex: 0 },
   elements:      { array: 'ELEMENTS',      keyIndex: 0 },
   booksAuthors:  { array: 'BOOKS_AUTHORS', keyIndex: 0 },
+  filmsDirectors:{ array: 'FILMS_DIRECTORS', keyIndex: 0 },
   /* All seven language decks are keyed by the shared English column. */
   spanish:       { array: 'SPANISH', keyIndex: 0 },
   french:        { array: 'SPANISH', keyIndex: 0 },

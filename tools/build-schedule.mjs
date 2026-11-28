@@ -90,6 +90,12 @@ const DECKS = {
     array: 'US_STATES',
     card: ([state, abbr]) => ({ key: state, q: `What is the postal abbreviation for ${state}?`, a: abbr }),
   },
+  filmsDirectors: {
+    label: 'Films and directors',
+    packId: 'films-directors',
+    array: 'FILMS_DIRECTORS',
+    card: ([film, director]) => ({ key: film, q: film, a: director }),
+  },
   booksAuthors: {
     label: 'Books and authors',
     packId: 'books-authors',

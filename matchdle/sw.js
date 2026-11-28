@@ -9,7 +9,7 @@
  * tombstone deletes every cache starting with it, and would wipe this one.
  */
 
-const CACHE = 'matchdle-v9';
+const CACHE = 'matchdle-v10';
 
 const ASSETS = [
   './',

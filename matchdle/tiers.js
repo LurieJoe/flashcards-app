@@ -35,6 +35,11 @@
       hard: ["The Magic Mountain","The Leopard","Dream of the Red Chamber","Gitanjali","Palace Walk","Hunger","Disgrace","The Cherry Orchard","The God of Small Things","King Solomon’s Mines","We","Naked Lunch","Nausea","The Second Sex","Swann’s Way","Dead Souls","Fathers and Sons","Their Eyes Were Watching God","Go Tell It on the Mountain","Native Son","The House of the Spirits","Ficciones","Hopscotch","Snow Country","Kokoro","The Tale of Genji","Germinal","The Red and the Black","Père Goriot","The Castle of Otranto","Antigone","Medea","Middlemarch","Tess of the d’Urbervilles","Heart of Darkness","The Sound and the Fury","Mrs Dalloway"],
       ineligible: [],
     },
+    filmsDirectors: {
+      common: ["Jaws","Psycho","The Godfather","Goodfellas","Pulp Fiction","Titanic","Star Wars","Back to the Future","Inception","Parasite","Spirited Away","Alien","Do the Right Thing","The Shining","Fargo"],
+      hard: ["The Night of the Hunter","Synecdoche, New York","Burning","Suspiria","The Deer Hunter","City of God","Tokyo Story","Ugetsu","Stalker","The Passion of Joan of Arc","Pather Panchali","Black Girl","Close-Up","Yi Yi","In the Mood for Love","L’Avventura","Rome, Open City","The Leopard","The Rules of the Game","Wings of Desire","Ali: Fear Eats the Soul","Cléo from 5 to 7","Daisies","Come and See","The Cabinet of Dr. Caligari","Touki Bouki","The Battle of Algiers","Au Hasard Balthazar","The Red Shoes","Man with a Movie Camera","Last Year at Marienbad","Breaking the Waves"],
+      ineligible: [],
+    },
     spanish: {
       common: ["one","two","three","dog","cat","house","water","friend","love","sun","red","hello","goodbye","please","thank you","yes","no","big","man","woman"],
       hard: ["book","school","country","today","tomorrow","sad","happy","cold","yellow"],
@@ -849,6 +854,221 @@
       ],
       "Virginia": [
         "v-cluster"
+      ]
+    },
+    "filmsDirectors": {
+      "The Godfather": [
+        "new-hollywood"
+      ],
+      "Goodfellas": [
+        "new-hollywood"
+      ],
+      "Chinatown": [
+        "new-hollywood"
+      ],
+      "The Deer Hunter": [
+        "new-hollywood"
+      ],
+      "The Shining": [
+        "new-hollywood"
+      ],
+      "Casablanca": [
+        "classic-hollywood"
+      ],
+      "It’s a Wonderful Life": [
+        "classic-hollywood"
+      ],
+      "The Searchers": [
+        "classic-hollywood"
+      ],
+      "Citizen Kane": [
+        "classic-hollywood"
+      ],
+      "The Night of the Hunter": [
+        "classic-hollywood"
+      ],
+      "Pulp Fiction": [
+        "modern-auteur"
+      ],
+      "Se7en": [
+        "modern-auteur"
+      ],
+      "There Will Be Blood": [
+        "modern-auteur"
+      ],
+      "The Grand Budapest Hotel": [
+        "modern-auteur"
+      ],
+      "Blue Velvet": [
+        "modern-auteur"
+      ],
+      "Synecdoche, New York": [
+        "modern-auteur"
+      ],
+      "Lost in Translation": [
+        "modern-auteur"
+      ],
+      "The Bicycle Thieves": [
+        "italian-neorealism"
+      ],
+      "Rome, Open City": [
+        "italian-neorealism"
+      ],
+      "The Leopard": [
+        "italian-neorealism"
+      ],
+      "8½": [
+        "italian-arthouse"
+      ],
+      "L’Avventura": [
+        "italian-arthouse"
+      ],
+      "Cinema Paradiso": [
+        "italian-arthouse"
+      ],
+      "Life Is Beautiful": [
+        "italian-arthouse"
+      ],
+      "Breathless": [
+        "french-new-wave"
+      ],
+      "The 400 Blows": [
+        "french-new-wave"
+      ],
+      "Cléo from 5 to 7": [
+        "french-new-wave"
+      ],
+      "Last Year at Marienbad": [
+        "french-new-wave"
+      ],
+      "The Rules of the Game": [
+        "french-classic"
+      ],
+      "Au Hasard Balthazar": [
+        "french-classic"
+      ],
+      "Belle de Jour": [
+        "french-classic"
+      ],
+      "Rashomon": [
+        "japanese-golden-age"
+      ],
+      "Tokyo Story": [
+        "japanese-golden-age"
+      ],
+      "Ugetsu": [
+        "japanese-golden-age"
+      ],
+      "Metropolis": [
+        "german-expressionist"
+      ],
+      "Nosferatu": [
+        "german-expressionist"
+      ],
+      "The Cabinet of Dr. Caligari": [
+        "german-expressionist"
+      ],
+      "Wings of Desire": [
+        "new-german-cinema"
+      ],
+      "Aguirre, the Wrath of God": [
+        "new-german-cinema"
+      ],
+      "Ali: Fear Eats the Soul": [
+        "new-german-cinema"
+      ],
+      "Battleship Potemkin": [
+        "soviet"
+      ],
+      "Stalker": [
+        "soviet"
+      ],
+      "Come and See": [
+        "soviet"
+      ],
+      "Man with a Movie Camera": [
+        "soviet"
+      ],
+      "The Seventh Seal": [
+        "nordic"
+      ],
+      "The Passion of Joan of Arc": [
+        "nordic"
+      ],
+      "Breaking the Waves": [
+        "nordic"
+      ],
+      "Parasite": [
+        "korean"
+      ],
+      "Oldboy": [
+        "korean"
+      ],
+      "Burning": [
+        "korean"
+      ],
+      "In the Mood for Love": [
+        "east-asian-arthouse"
+      ],
+      "Yi Yi": [
+        "east-asian-arthouse"
+      ],
+      "Raise the Red Lantern": [
+        "east-asian-arthouse"
+      ],
+      "Crouching Tiger, Hidden Dragon": [
+        "east-asian-arthouse"
+      ],
+      "Close-Up": [
+        "iranian"
+      ],
+      "A Separation": [
+        "iranian"
+      ],
+      "Black Girl": [
+        "african"
+      ],
+      "Touki Bouki": [
+        "african"
+      ],
+      "Tsotsi": [
+        "african"
+      ],
+      "Pan’s Labyrinth": [
+        "latin-american"
+      ],
+      "Roma": [
+        "latin-american"
+      ],
+      "Amores Perros": [
+        "latin-american"
+      ],
+      "City of God": [
+        "latin-american"
+      ],
+      "Halloween": [
+        "horror"
+      ],
+      "Night of the Living Dead": [
+        "horror"
+      ],
+      "Psycho": [
+        "horror"
+      ],
+      "Suspiria": [
+        "horror"
+      ],
+      "Lawrence of Arabia": [
+        "british"
+      ],
+      "The Red Shoes": [
+        "british"
+      ],
+      "The Third Man": [
+        "british"
+      ],
+      "Trainspotting": [
+        "british"
       ]
     },
     "booksAuthors": {
