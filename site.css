@@ -500,25 +500,13 @@ html[data-theme="dark"] .button.primary:hover {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.sample-card:nth-child(4n + 1) {
-  --card-lift: 12px;
-  --card-tilt: -1.8deg;
-}
-
-.sample-card:nth-child(4n + 2) {
-  --card-lift: -10px;
-  --card-tilt: 1.4deg;
-}
-
-.sample-card:nth-child(4n + 3) {
-  --card-lift: 6px;
-  --card-tilt: -0.8deg;
-}
-
-.sample-card:nth-child(4n) {
-  --card-lift: -4px;
-  --card-tilt: 2deg;
-}
+/* Scattered, not ragged. The tilt gives the row a hand-placed feel; the
+   vertical lift it used to carry broke the shared baseline, which read as
+   misalignment rather than character. Tilt kept, lift dropped. */
+.sample-card:nth-child(4n + 1) { --card-tilt: -1.8deg; }
+.sample-card:nth-child(4n + 2) { --card-tilt: 1.4deg; }
+.sample-card:nth-child(4n + 3) { --card-tilt: -0.8deg; }
+.sample-card:nth-child(4n)     { --card-tilt: 2deg; }
 
 .showcase-viewport:hover .sample-card:hover,
 .showcase-viewport:focus-within .sample-card:hover {
@@ -603,44 +591,85 @@ html[data-theme="dark"] .button.primary:hover {
 .companion-shell {
   width: min(1240px, calc(100% - 32px));
   margin-inline: auto;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 20px;
-  padding: 24px;
+  padding: 28px;
   border: 1px solid var(--cp-border);
   border-radius: 16px;
   background: var(--cp-surface);
   box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
 }
 
-.companion-icon {
-  display: grid;
-  width: 56px;
-  height: 56px;
-  place-items: center;
-  border-radius: 16px;
-  background: var(--cp-accent-soft);
-  font-size: 1.75rem;
-}
-
-.companion-copy .eyebrow {
-  margin-bottom: 4px;
-}
-
-.companion-copy h2 {
-  margin-bottom: 4px;
+.companion-heading { max-width: 640px; margin-bottom: 24px; }
+.companion-heading .eyebrow { margin-bottom: 4px; }
+.companion-heading h2 {
+  margin: 0 0 4px;
   font-size: clamp(1.35rem, 3vw, 1.8rem);
 }
+.companion-heading > p:last-child { margin: 0; }
 
-.companion-copy > p:last-child {
-  max-width: 720px;
+.companion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
   margin: 0;
-  color: var(--cp-text-muted);
+  padding: 0;
+  list-style: none;
 }
 
-.companion-shell .button {
-  white-space: nowrap;
+/* The whole tile is the hit area, via the stretched link below. */
+.companion-item {
+  position: relative;
+  padding: 18px;
+  border: 1px solid var(--cp-border);
+  border-radius: 14px;
+  background: var(--cp-bg-elevated);
+}
+
+.companion-item:hover { border-color: var(--cp-accent); }
+.companion-item > :last-child { margin-bottom: 0; }
+
+.companion-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--cp-accent-soft);
+  font-size: 1.5rem;
+}
+
+.companion-kicker {
+  margin: 0 0 2px;
+  color: var(--cp-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.companion-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.companion-item h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.companion-item h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.companion-item h3 a:hover,
+.companion-item h3 a:focus-visible { color: var(--cp-accent); }
+
+.companion-item > p:last-child {
+  margin: 0;
+  color: var(--cp-text-muted);
+  font-size: 0.93rem;
 }
 
 .footer-shell {
@@ -783,6 +812,10 @@ code {
 }
 
 @media (max-width: 560px) {
+  .companion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .nav-shell,
   .page-shell,
   .footer-shell {
@@ -826,13 +859,8 @@ code {
     width: 270px;
   }
 
-  .companion-shell {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .companion-shell .button {
-    grid-column: 1 / -1;
-    width: 100%;
+  .companion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
