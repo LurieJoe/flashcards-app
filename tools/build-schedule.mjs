@@ -90,6 +90,12 @@ const DECKS = {
     array: 'US_STATES',
     card: ([state, abbr]) => ({ key: state, q: `What is the postal abbreviation for ${state}?`, a: abbr }),
   },
+  booksAuthors: {
+    label: 'Books and authors',
+    packId: 'books-authors',
+    array: 'BOOKS_AUTHORS',
+    card: ([title, author]) => ({ key: title, q: title, a: author }),
+  },
   elements: {
     label: 'Chemical elements',
     packId: 'elements',

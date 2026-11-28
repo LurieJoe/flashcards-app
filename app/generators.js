@@ -1609,6 +1609,122 @@
     return { id, name, category, keywords: [name].concat(keywords || []), all };
   }
 
+  /* Title -> author surname. Deliberately bare on both sides: a wrapper like
+   * "Who wrote ...?" is what pushes a tile over the Matching Pairs size limit,
+   * not the title itself.
+   *
+   * One work per author, so a round can never want two cards with the same
+   * answer -- except the Brontë sisters, where telling them apart is the point
+   * and the answers differ. Chosen for a usable spread of tiers and for
+   * authors who genuinely compete with one another. */
+  const BOOKS_AUTHORS = [
+    // widely known
+    ['Dracula', 'Stoker'],
+    ['Frankenstein', 'Mary Shelley'],
+    ['1984', 'Orwell'],
+    ['Brave New World', 'Huxley'],
+    ['Fahrenheit 451', 'Bradbury'],
+    ['The Handmaid’s Tale', 'Atwood'],
+    ['The Hobbit', 'Tolkien'],
+    ['Moby-Dick', 'Melville'],
+    ['Pride and Prejudice', 'Austen'],
+    ['Jane Eyre', 'Charlotte Brontë'],
+    ['Wuthering Heights', 'Emily Brontë'],
+    ['Oliver Twist', 'Dickens'],
+    ['The Raven', 'Poe'],
+    ['Little Women', 'Alcott'],
+    ['Treasure Island', 'Stevenson'],
+    ['The Jungle Book', 'Kipling'],
+    ['Peter Pan', 'Barrie'],
+    ['Robinson Crusoe', 'Defoe'],
+    ['Gulliver’s Travels', 'Swift'],
+    ['The Odyssey', 'Homer'],
+    ['Romeo and Juliet', 'Shakespeare'],
+    ['Don Quixote', 'Cervantes'],
+    ['The Great Gatsby', 'Fitzgerald'],
+    ['To Kill a Mockingbird', 'Harper Lee'],
+    ['The Old Man and the Sea', 'Hemingway'],
+    ['The Grapes of Wrath', 'Steinbeck'],
+    ['The Catcher in the Rye', 'Salinger'],
+    ['Lord of the Flies', 'Golding'],
+    // middling
+    ['Crime and Punishment', 'Dostoevsky'],
+    ['Anna Karenina', 'Tolstoy'],
+    ['Madame Bovary', 'Flaubert'],
+    ['Les Misérables', 'Hugo'],
+    ['The Count of Monte Cristo', 'Dumas'],
+    ['The Metamorphosis', 'Kafka'],
+    ['The Stranger', 'Camus'],
+    ['Mrs Dalloway', 'Woolf'],
+    ['Ulysses', 'Joyce'],
+    ['The Sound and the Fury', 'Faulkner'],
+    ['Beloved', 'Morrison'],
+    ['Invisible Man', 'Ellison'],
+    ['Catch-22', 'Heller'],
+    ['Slaughterhouse-Five', 'Vonnegut'],
+    ['On the Road', 'Kerouac'],
+    ['Things Fall Apart', 'Achebe'],
+    ['One Hundred Years of Solitude', 'García Márquez'],
+    ['The Picture of Dorian Gray', 'Wilde'],
+    ['Heart of Darkness', 'Conrad'],
+    ['Middlemarch', 'George Eliot'],
+    ['Tess of the d’Urbervilles', 'Hardy'],
+    // harder
+    ['We', 'Zamyatin'],
+    ['Naked Lunch', 'Burroughs'],
+    // German-language
+    ['Faust', 'Goethe'],
+    ['Siddhartha', 'Hesse'],
+    ['The Magic Mountain', 'Mann'],
+    ['All Quiet on the Western Front', 'Remarque'],
+    // Italian
+    ['Inferno', 'Dante'],
+    ['The Name of the Rose', 'Eco'],
+    ['The Leopard', 'Lampedusa'],
+    // Chinese
+    ['Journey to the West', 'Wu Cheng’en'],
+    ['Dream of the Red Chamber', 'Cao Xueqin'],
+    // South Asian
+    ['Midnight’s Children', 'Rushdie'],
+    ['The God of Small Things', 'Roy'],
+    ['Gitanjali', 'Tagore'],
+    // Arabic
+    ['Palace Walk', 'Mahfouz'],
+    // Nordic
+    ['A Doll’s House', 'Ibsen'],
+    ['Pippi Longstocking', 'Lindgren'],
+    ['Hunger', 'Hamsun'],
+    // more of Africa
+    ['Half of a Yellow Sun', 'Adichie'],
+    ['Disgrace', 'Coetzee'],
+    // more of Russia
+    ['The Master and Margarita', 'Bulgakov'],
+    ['The Cherry Orchard', 'Chekhov'],
+    ['King Solomon’s Mines', 'Haggard'],
+    ['Nausea', 'Sartre'],
+    ['The Second Sex', 'de Beauvoir'],
+    ['Swann’s Way', 'Proust'],
+    ['Dead Souls', 'Gogol'],
+    ['Fathers and Sons', 'Turgenev'],
+    ['Their Eyes Were Watching God', 'Hurston'],
+    ['Go Tell It on the Mountain', 'Baldwin'],
+    ['Native Son', 'Wright'],
+    ['The House of the Spirits', 'Allende'],
+    ['Ficciones', 'Borges'],
+    ['Hopscotch', 'Cortázar'],
+    ['Norwegian Wood', 'Murakami'],
+    ['The Aeneid', 'Virgil'],
+    ['Snow Country', 'Kawabata'],
+    ['Kokoro', 'Sōseki'],
+    ['The Tale of Genji', 'Murasaki'],
+    ['Germinal', 'Zola'],
+    ['The Red and the Black', 'Stendhal'],
+    ['Père Goriot', 'Balzac'],
+    ['The Castle of Otranto', 'Walpole'],
+    ['Antigone', 'Sophocles'],
+    ['Medea', 'Euripides'],
+  ];
+
   /* ---------- Packs ---------- */
   const PACKS = [
     pack('colors', 'Colors', 'early-learning', ['colours', 'color', 'colour'], colorCards),
@@ -1656,6 +1772,7 @@
     pack('world-capitals', 'World Capitals', 'geography-civics', ['capitals', 'capital', 'countries', 'country capitals'], () => capitalQA(WORLD_CAPITALS)),
     pack('world-flags', 'World Flags', 'geography-civics', ['country flags', 'flags', 'flag'], () => flagQA(WORLD_FLAGS)),
     pack('us-civics', 'US Civics Basics', 'geography-civics', ['civics', 'citizenship', 'government'], () => pairQA(CIVICS)),
+    pack('books-authors', 'Books & Authors', 'language-arts', ['books', 'authors', 'literature', 'novels'], () => BOOKS_AUTHORS.map(([title, author]) => ({ q: title, a: author }))),
     pack('us-states-abbreviations', 'US States & Abbreviations', 'geography-civics', ['state abbreviations', 'postal abbreviations'], () => US_STATES.map(([state, abbreviation]) => ({ q: `What is the postal abbreviation for ${state}?`, a: abbreviation }))),
     pack('continents-landforms', 'Continents, Oceans & Landforms', 'geography-civics', ['continents', 'oceans', 'landforms'], () => lessonCards('continents-landforms')),
     pack('world-landmarks', 'World Landmarks', 'geography-civics', ['landmarks', 'famous places'], () => lessonCards('world-landmarks')),

@@ -115,6 +115,26 @@ const CURATED = {
    * be derived: the Latin-derived ones, and the letter clusters where several
    * elements compete for the same opening letters. Same shape as the state
    * abbreviations. */
+  booksAuthors: {
+    /* Tier the PAIRING, not the book's fame. "Dracula -> Stoker" is general
+     * knowledge; "Their Eyes Were Watching God" is a famous novel whose author
+     * most people cannot name, so it is hard. Anything untagged is medium. */
+    common: ['Dracula', 'Frankenstein', '1984', 'The Hobbit', 'Moby-Dick',
+      'Pride and Prejudice', 'Oliver Twist', 'The Raven', 'Little Women',
+      'Treasure Island', 'The Jungle Book', 'Peter Pan', 'Robinson Crusoe',
+      'The Odyssey', 'Romeo and Juliet', 'Don Quixote', 'The Great Gatsby',
+      'To Kill a Mockingbird', 'The Old Man and the Sea', 'Brave New World',
+      'The Catcher in the Rye', 'Lord of the Flies', 'The Grapes of Wrath',
+      'Fahrenheit 451'],
+    hard: ['King Solomon\u2019s Mines', 'We', 'Naked Lunch', 'Nausea', 'The Second Sex', 'Swann\u2019s Way', 'Dead Souls',
+      'Fathers and Sons', 'Their Eyes Were Watching God',
+      'Go Tell It on the Mountain', 'Native Son', 'The House of the Spirits',
+      'Ficciones', 'Hopscotch', 'Snow Country', 'Kokoro', 'The Tale of Genji',
+      'Germinal', 'The Red and the Black', 'P\u00e8re Goriot',
+      'The Castle of Otranto', 'Antigone', 'Medea', 'Middlemarch',
+      'Tess of the d\u2019Urbervilles', 'Heart of Darkness',
+      'The Sound and the Fury', 'Mrs Dalloway'],
+  },
   elements: {
     common: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon',
       'Nitrogen', 'Oxygen', 'Fluorine', 'Aluminium', 'Argon', 'Calcium',
@@ -280,6 +300,38 @@ const FAMILIES = {
 
   /* Hard cards are the symbols you cannot derive; the clusters are where
    * several elements compete for the same opening letters. */
+  booksAuthors: {
+    /* A family is a set of DIFFERENT authors a half-knower would swap for one
+     * another -- same era, same milieu. Not "same author", which could never
+     * share a puzzle anyway: conflictFree() already bars two cards with the
+     * same answer. */
+    'russian-novel': ['Crime and Punishment', 'Anna Karenina', 'Dead Souls',
+      'Fathers and Sons'],
+    'french-existential': ['The Stranger', 'Nausea', 'The Second Sex'],
+    'french-realist': ['Madame Bovary', 'Germinal', 'The Red and the Black',
+      'P\u00e8re Goriot', 'Les Mis\u00e9rables', 'The Count of Monte Cristo'],
+    'modernist': ['Ulysses', 'Mrs Dalloway', 'Swann\u2019s Way',
+      'The Sound and the Fury', 'The Metamorphosis'],
+    'black-american': ['Beloved', 'Invisible Man', 'Their Eyes Were Watching God',
+      'Go Tell It on the Mountain', 'Native Son'],
+    'latin-american': ['One Hundred Years of Solitude', 'The House of the Spirits',
+      'Ficciones', 'Hopscotch'],
+    'victorian': ['Oliver Twist', 'Middlemarch', 'Tess of the d\u2019Urbervilles',
+      'The Picture of Dorian Gray'],
+    'nineteenth-c-women': ['Pride and Prejudice', 'Jane Eyre',
+      'Wuthering Heights', 'Middlemarch'],
+    'gothic': ['Dracula', 'Frankenstein', 'The Raven', 'The Castle of Otranto',
+      'The Picture of Dorian Gray'],
+    'dystopia': ['1984', 'Brave New World', 'Fahrenheit 451',
+      'The Handmaid\u2019s Tale', 'We'],
+    'postwar-american': ['Catch-22', 'Slaughterhouse-Five', 'On the Road',
+      'The Catcher in the Rye', 'Naked Lunch'],
+    'japanese': ['Snow Country', 'Kokoro', 'The Tale of Genji',
+      'Norwegian Wood'],
+    'classical': ['The Odyssey', 'Antigone', 'Medea', 'The Aeneid'],
+    'adventure-boys-own': ['Treasure Island', 'The Jungle Book', 'Peter Pan',
+      'Robinson Crusoe', 'Gulliver\u2019s Travels', 'King Solomon\u2019s Mines'],
+  },
   elements: {
     'latin-symbols': ['Sodium', 'Potassium', 'Iron', 'Copper', 'Silver',
       'Gold', 'Tin', 'Antimony', 'Tungsten', 'Lead', 'Mercury'],
@@ -349,6 +401,7 @@ const MEASURED_INELIGIBLE = {
   // wraps past the tile at this bar. The answers are fine; the prompts aren't.
   usStates: ['Massachusetts', 'Pennsylvania'],
   elements: [],
+  booksAuthors: [],
   spanish: [], french: [], german: [], italian: [], japanese: [], mandarin: [],
   // The card carries both gendered forms and overflows the tile.
   portuguese: ['thank you'],
@@ -362,6 +415,7 @@ const SOURCES = {
   usCapitals:    { array: 'US_CAPITALS',   keyIndex: 0 },
   usStates:      { array: 'US_STATES',     keyIndex: 0 },
   elements:      { array: 'ELEMENTS',      keyIndex: 0 },
+  booksAuthors:  { array: 'BOOKS_AUTHORS', keyIndex: 0 },
   /* All seven language decks are keyed by the shared English column. */
   spanish:       { array: 'SPANISH', keyIndex: 0 },
   french:        { array: 'SPANISH', keyIndex: 0 },

@@ -30,6 +30,11 @@
       hard: ["Sodium","Potassium","Iron","Copper","Silver","Gold","Tin","Antimony","Tungsten","Lead","Mercury"],
       ineligible: [],
     },
+    booksAuthors: {
+      common: ["Dracula","Frankenstein","1984","The Hobbit","Moby-Dick","Pride and Prejudice","Oliver Twist","The Raven","Little Women","Treasure Island","The Jungle Book","Peter Pan","Robinson Crusoe","The Odyssey","Romeo and Juliet","Don Quixote","The Great Gatsby","To Kill a Mockingbird","The Old Man and the Sea","Brave New World","The Catcher in the Rye","Lord of the Flies","The Grapes of Wrath","Fahrenheit 451"],
+      hard: ["King Solomon’s Mines","We","Naked Lunch","Nausea","The Second Sex","Swann’s Way","Dead Souls","Fathers and Sons","Their Eyes Were Watching God","Go Tell It on the Mountain","Native Son","The House of the Spirits","Ficciones","Hopscotch","Snow Country","Kokoro","The Tale of Genji","Germinal","The Red and the Black","Père Goriot","The Castle of Otranto","Antigone","Medea","Middlemarch","Tess of the d’Urbervilles","Heart of Darkness","The Sound and the Fury","Mrs Dalloway"],
+      ineligible: [],
+    },
     spanish: {
       common: ["one","two","three","dog","cat","house","water","friend","love","sun","red","hello","goodbye","please","thank you","yes","no","big","man","woman"],
       hard: ["book","school","country","today","tomorrow","sad","happy","cold","yellow"],
@@ -844,6 +849,196 @@
       ],
       "Virginia": [
         "v-cluster"
+      ]
+    },
+    "booksAuthors": {
+      "1984": [
+        "dystopia"
+      ],
+      "Crime and Punishment": [
+        "russian-novel"
+      ],
+      "Anna Karenina": [
+        "russian-novel"
+      ],
+      "Dead Souls": [
+        "russian-novel"
+      ],
+      "Fathers and Sons": [
+        "russian-novel"
+      ],
+      "The Stranger": [
+        "french-existential"
+      ],
+      "Nausea": [
+        "french-existential"
+      ],
+      "The Second Sex": [
+        "french-existential"
+      ],
+      "Madame Bovary": [
+        "french-realist"
+      ],
+      "Germinal": [
+        "french-realist"
+      ],
+      "The Red and the Black": [
+        "french-realist"
+      ],
+      "Père Goriot": [
+        "french-realist"
+      ],
+      "Les Misérables": [
+        "french-realist"
+      ],
+      "The Count of Monte Cristo": [
+        "french-realist"
+      ],
+      "Ulysses": [
+        "modernist"
+      ],
+      "Mrs Dalloway": [
+        "modernist"
+      ],
+      "Swann’s Way": [
+        "modernist"
+      ],
+      "The Sound and the Fury": [
+        "modernist"
+      ],
+      "The Metamorphosis": [
+        "modernist"
+      ],
+      "Beloved": [
+        "black-american"
+      ],
+      "Invisible Man": [
+        "black-american"
+      ],
+      "Their Eyes Were Watching God": [
+        "black-american"
+      ],
+      "Go Tell It on the Mountain": [
+        "black-american"
+      ],
+      "Native Son": [
+        "black-american"
+      ],
+      "One Hundred Years of Solitude": [
+        "latin-american"
+      ],
+      "The House of the Spirits": [
+        "latin-american"
+      ],
+      "Ficciones": [
+        "latin-american"
+      ],
+      "Hopscotch": [
+        "latin-american"
+      ],
+      "Oliver Twist": [
+        "victorian"
+      ],
+      "Middlemarch": [
+        "victorian",
+        "nineteenth-c-women"
+      ],
+      "Tess of the d’Urbervilles": [
+        "victorian"
+      ],
+      "The Picture of Dorian Gray": [
+        "victorian",
+        "gothic"
+      ],
+      "Pride and Prejudice": [
+        "nineteenth-c-women"
+      ],
+      "Jane Eyre": [
+        "nineteenth-c-women"
+      ],
+      "Wuthering Heights": [
+        "nineteenth-c-women"
+      ],
+      "Dracula": [
+        "gothic"
+      ],
+      "Frankenstein": [
+        "gothic"
+      ],
+      "The Raven": [
+        "gothic"
+      ],
+      "The Castle of Otranto": [
+        "gothic"
+      ],
+      "Brave New World": [
+        "dystopia"
+      ],
+      "Fahrenheit 451": [
+        "dystopia"
+      ],
+      "The Handmaid’s Tale": [
+        "dystopia"
+      ],
+      "We": [
+        "dystopia"
+      ],
+      "Catch-22": [
+        "postwar-american"
+      ],
+      "Slaughterhouse-Five": [
+        "postwar-american"
+      ],
+      "On the Road": [
+        "postwar-american"
+      ],
+      "The Catcher in the Rye": [
+        "postwar-american"
+      ],
+      "Naked Lunch": [
+        "postwar-american"
+      ],
+      "Snow Country": [
+        "japanese"
+      ],
+      "Kokoro": [
+        "japanese"
+      ],
+      "The Tale of Genji": [
+        "japanese"
+      ],
+      "Norwegian Wood": [
+        "japanese"
+      ],
+      "The Odyssey": [
+        "classical"
+      ],
+      "Antigone": [
+        "classical"
+      ],
+      "Medea": [
+        "classical"
+      ],
+      "The Aeneid": [
+        "classical"
+      ],
+      "Treasure Island": [
+        "adventure-boys-own"
+      ],
+      "The Jungle Book": [
+        "adventure-boys-own"
+      ],
+      "Peter Pan": [
+        "adventure-boys-own"
+      ],
+      "Robinson Crusoe": [
+        "adventure-boys-own"
+      ],
+      "Gulliver’s Travels": [
+        "adventure-boys-own"
+      ],
+      "King Solomon’s Mines": [
+        "adventure-boys-own"
       ]
     },
     "elements": {
