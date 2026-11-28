@@ -168,10 +168,20 @@
       const color = REVEAL_COLORS[(n - 1) % REVEAL_COLORS.length];
       b.classList.add('md-reviewed');
       b.style.borderColor = color;
+      /* Tint the whole tile, not just its edge -- two tiles of a pair read as
+       * a pair across the gap far faster when the fill matches. Mixed against
+       * the surface so it works in either theme and the text stays legible. */
+      b.style.background = `color-mix(in srgb, ${color} 20%, var(--surface))`;
       const badge = document.createElement('span');
       badge.className = 'md-badge';
-      badge.style.color = color;
-      badge.textContent = String(n);
+      /* Keep the hue so the badge still reads as part of its pair, but pull it
+       * toward the theme's text color. Pure yellow on a pale yellow fill is
+       * unreadable in light mode, and the number is the fallback the whole
+       * colorblind case rests on, so it can't be the thing that washes out. */
+      badge.style.color = `color-mix(in srgb, ${color} 55%, var(--text))`;
+      /* The fill now carries "which pair", so correctness needs its own
+       * channel: a tick, which costs no color at all. */
+      badge.textContent = state.locked.has(item.i) ? `✓ ${n}` : String(n);
       b.appendChild(badge);
       return b;
     }

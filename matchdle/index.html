@@ -27,10 +27,12 @@
     background: color-mix(in srgb, #22c55e 16%, var(--surface));
     border-color: #4ade80; }
   .match-tile.md-wrong { animation: md-shake .3s; }
-  /* End of game: border color per pair, set in JS from a colorblind-safe
-     palette. The green fill from .md-locked still shows through. */
+  /* End of game: the whole tile takes its pair's color, so a pair reads
+     across the gap at a glance. The fill and border are set inline from JS
+     (a colorblind-safe palette), which is why they beat .md-locked's green
+     without needing an override. Correctness moves to a tick on the badge. */
   .match-tile.md-reviewed { pointer-events: none; }
-  .match-tile.md-reviewed .md-badge { font-size: 13px; }
+  .match-tile.md-reviewed .md-badge { font-size: 13px; white-space: nowrap; }
   @keyframes md-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   .md-badge { position: absolute; top: 3px; right: 5px; font-size: 11px; font-weight: 800; color: var(--accent, #4f46e5); }
   .match-tile { position: relative; }
