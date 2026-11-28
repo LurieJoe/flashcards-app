@@ -352,6 +352,29 @@
     window.MDHelp = { open, seen };
   }
 
+  /* Stats dialog. Rebuilt each time it opens so it never shows a stale
+   * streak, and so the countdown inside it starts ticking on open. */
+  const statsModal = $('stats-modal');
+  if (statsModal) {
+    const openStats = () => {
+      if (statsModal.open) return;
+      const body = $('stats-body');
+      body.replaceChildren(statsNode(statsStore.read()));
+      if (typeof statsModal.showModal === 'function') statsModal.showModal();
+      else statsModal.setAttribute('open', '');
+      startTicking();
+    };
+    const closeStats = () => {
+      if (typeof statsModal.close === 'function') statsModal.close();
+      else statsModal.removeAttribute('open');
+    };
+    $('stats-btn')?.addEventListener('click', openStats);
+    $('stats-close')?.addEventListener('click', closeStats);
+    statsModal.addEventListener('click', e => { if (e.target === statsModal) closeStats(); });
+
+    window.MDStats = { open: openStats };
+  }
+
   function shareGrid() {
     const pal = palette();
     return state.rounds.map(total => pal.got.repeat(total) + pal.missed.repeat(5 - total)).join('\n');
@@ -395,10 +418,160 @@
     return null;
   }
 
+
+  /* Stats. Same model Mapdle uses, so a skipped day behaves identically in
+   * both games: the stored streak is only ever extended or reset on a finish,
+   * and it is decayed at *read* time by currentStreak(). That way a streak
+   * doesn't silently die just because the player hasn't opened the page. */
+  const statsStore = {
+    KEY: 'matchdle:stats',
+    empty: () => ({ played: 0, wins: 0, streak: 0, maxStreak: 0,
+                    lastWonDay: 0, lastFinishedDay: 0, dist: [0, 0, 0, 0] }),
+    read() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(this.KEY) || 'null');
+        if (!raw || typeof raw !== 'object') return this.empty();
+        const base = this.empty();
+        /* Merge rather than trust: a half-written or older blob shouldn't
+         * crash the results card. */
+        return { ...base, ...raw,
+                 dist: Array.isArray(raw.dist) && raw.dist.length === 4
+                   ? raw.dist.map(n => Number(n) || 0) : base.dist };
+      } catch { return this.empty(); }
+    },
+    write(v) { try { localStorage.setItem(this.KEY, JSON.stringify(v)); } catch { /* ignore */ } },
+  };
+
+  /* dist slots: 0,1,2 = won on try 1/2/3; 3 = ran out. */
+  function recordFinished(stats, day, won, tries) {
+    if (state.isPreview || day < 1 || day <= stats.lastFinishedDay) return stats;
+    const next = { ...stats, dist: [...stats.dist],
+                   played: stats.played + 1, lastFinishedDay: day };
+    if (won) {
+      next.wins += 1;
+      next.streak = stats.lastWonDay === day - 1 ? stats.streak + 1 : 1;
+      next.maxStreak = Math.max(stats.maxStreak, next.streak);
+      next.lastWonDay = day;
+      next.dist[Math.min(tries, 3) - 1] += 1;
+    } else {
+      next.streak = 0;
+      next.dist[3] += 1;
+    }
+    return next;
+  }
+
+  /* A streak is alive only if the last win was today or yesterday. */
+  function currentStreak(stats, today) {
+    return stats.lastWonDay >= today - 1 ? stats.streak : 0;
+  }
+
+  function msUntilNextDay(now = new Date()) {
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now;
+  }
+
+  function countdownText(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const h = String(Math.floor(total / 3600)).padStart(2, '0');
+    const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+    const sec = String(total % 60).padStart(2, '0');
+    return `${h}:${m}:${sec}`;
+  }
+
+  /* One ticker drives every countdown on the page, so the result card and the
+   * stats dialog can't drift apart. */
+  let tickHandle = null;
+  function startTicking() {
+    const paint = () => {
+      const nodes = document.querySelectorAll('.md-next-value');
+      if (!nodes.length) { clearInterval(tickHandle); tickHandle = null; return; }
+      const t = countdownText(msUntilNextDay());
+      for (const n of nodes) n.textContent = t;
+    };
+    paint();
+    if (!tickHandle) tickHandle = setInterval(paint, 1000);
+  }
+
+  /* `mine` highlights the row for the game just finished, the way Wordle
+   * marks your score in its distribution. The stats dialog passes none. */
+  function statsNode(stats, mine) {
+    const wrap = document.createElement('div');
+    wrap.className = 'md-stats';
+
+    const row = document.createElement('div');
+    row.className = 'md-stat-row';
+    const pct = stats.played ? Math.round((stats.wins / stats.played) * 100) : 0;
+    const cells = [
+      [stats.played, 'Played'],
+      [pct + '%', 'Solved'],
+      [currentStreak(stats, state.dayNumber), 'Streak'],
+      [stats.maxStreak, 'Best'],
+    ];
+    for (const [value, label] of cells) {
+      const cell = document.createElement('div');
+      cell.className = 'md-stat';
+      const v = document.createElement('strong');
+      v.textContent = String(value);
+      const l = document.createElement('span');
+      l.textContent = label;
+      cell.append(v, l);
+      row.appendChild(cell);
+    }
+    wrap.appendChild(row);
+
+    const heading = document.createElement('p');
+    heading.className = 'md-stats-head';
+    heading.textContent = 'Tries needed';
+    wrap.appendChild(heading);
+
+    const chart = document.createElement('div');
+    chart.className = 'md-dist';
+    const max = Math.max(1, ...stats.dist);
+    const labels = ['1', '2', '3', 'X'];
+    stats.dist.forEach((n, i) => {
+      const label = document.createElement('span');
+      label.className = 'md-dist-label';
+      label.textContent = labels[i];
+
+      const track = document.createElement('div');
+      track.className = 'md-dist-track';
+      const bar = document.createElement('div');
+      bar.className = 'md-dist-bar';
+      if (i === 3) bar.classList.add('miss');
+      if (i === mine) { bar.classList.add('mine'); label.classList.add('mine'); }
+      /* Always leave a sliver so a zero row still reads as a row. */
+      bar.style.width = Math.max(6, Math.round((n / max) * 100)) + '%';
+      bar.textContent = String(n);
+      track.appendChild(bar);
+
+      chart.append(label, track);
+    });
+    wrap.appendChild(chart);
+
+    const next = document.createElement('p');
+    next.className = 'md-next';
+    next.append('Next puzzle in ');
+    const value = document.createElement('strong');
+    value.className = 'md-next-value';
+    value.textContent = countdownText(msUntilNextDay());
+    next.appendChild(value);
+    wrap.appendChild(next);
+
+    return wrap;
+  }
+
   function finish(won) {
     const score = won ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
     resultEl.hidden = false;
     resultEl.replaceChildren();
+
+    /* Record before rendering, so the card shows the game just played.
+     * recordFinished is guarded on lastFinishedDay, so replaying this on a
+     * refresh of a finished puzzle counts nothing twice. */
+    const before = statsStore.read();
+    const stats = recordFinished(before, state.dayNumber, won, state.rounds.length);
+    /* Only touch storage when something actually changed, so a preview game or
+     * a refresh of a finished puzzle leaves no trace. */
+    if (stats !== before) statsStore.write(stats);
 
     const HEADINGS = { 1: 'You got all greens!', 2: 'Nice recovery!', 3: 'Phew!' };
     const h = document.createElement('h2');
@@ -452,6 +625,9 @@
     cb.appendChild(box);
     cb.appendChild(document.createTextNode(' Colorblind-friendly squares'));
     resultEl.appendChild(cb);
+
+    resultEl.appendChild(statsNode(stats, won ? Math.min(state.rounds.length, 3) - 1 : 3));
+    startTicking();
 
     const fact = pickFact();
     if (fact) {
