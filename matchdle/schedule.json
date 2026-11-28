@@ -143,27 +143,27 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Jungle Book",
-     "q": "The Jungle Book",
-     "a": "Kipling",
+     "key": "All Quiet on the Western Front",
+     "q": "All Quiet on the Western Front",
+     "a": "Remarque",
      "tier": "common"
     },
     {
-     "key": "Little Women",
-     "q": "Little Women",
-     "a": "Alcott",
+     "key": "Frankenstein",
+     "q": "Frankenstein",
+     "a": "Mary Shelley",
      "tier": "common"
     },
     {
-     "key": "The Handmaid’s Tale",
-     "q": "The Handmaid’s Tale",
-     "a": "Atwood",
+     "key": "Crime and Punishment",
+     "q": "Crime and Punishment",
+     "a": "Dostoevsky",
      "tier": "medium"
     },
     {
-     "key": "Kokoro",
-     "q": "Kokoro",
-     "a": "Sōseki",
+     "key": "The Tale of Genji",
+     "q": "The Tale of Genji",
+     "a": "Murasaki",
      "tier": "hard"
     },
     {
@@ -174,10 +174,10 @@
     }
    ],
    "contenders": [
-    "Kokoro",
+    "The Tale of Genji",
     "Norwegian Wood"
    ],
-   "hard": "Kokoro"
+   "hard": "The Tale of Genji"
   },
   {
    "date": "2027-01-05",
@@ -1199,41 +1199,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Hobbit",
-     "q": "The Hobbit",
-     "a": "Tolkien",
+     "key": "Peter Pan",
+     "q": "Peter Pan",
+     "a": "Barrie",
      "tier": "common"
     },
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "Pride and Prejudice",
+     "q": "Pride and Prejudice",
+     "a": "Austen",
      "tier": "common"
     },
     {
-     "key": "Les Misérables",
-     "q": "Les Misérables",
-     "a": "Hugo",
+     "key": "Things Fall Apart",
+     "q": "Things Fall Apart",
+     "a": "Achebe",
      "tier": "medium"
     },
     {
-     "key": "The House of the Spirits",
-     "q": "The House of the Spirits",
-     "a": "Allende",
+     "key": "We",
+     "q": "We",
+     "a": "Zamyatin",
      "tier": "hard"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "The Handmaid’s Tale",
+     "q": "The Handmaid’s Tale",
+     "a": "Atwood",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The House of the Spirits",
-    "One Hundred Years of Solitude"
+    "We",
+    "The Handmaid’s Tale"
    ],
-   "hard": "The House of the Spirits"
+   "hard": "We"
   },
   {
    "date": "2027-01-29",
@@ -1507,41 +1507,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Dracula",
-     "q": "Dracula",
-     "a": "Stoker",
+     "key": "The Hobbit",
+     "q": "The Hobbit",
+     "a": "Tolkien",
      "tier": "common"
     },
     {
-     "key": "Don Quixote",
-     "q": "Don Quixote",
-     "a": "Cervantes",
+     "key": "Moby-Dick",
+     "q": "Moby-Dick",
+     "a": "Melville",
      "tier": "common"
     },
     {
-     "key": "On the Road",
-     "q": "On the Road",
-     "a": "Kerouac",
+     "key": "Crime and Punishment",
+     "q": "Crime and Punishment",
+     "a": "Dostoevsky",
      "tier": "medium"
     },
     {
-     "key": "Medea",
-     "q": "Medea",
-     "a": "Euripides",
+     "key": "Gitanjali",
+     "q": "Gitanjali",
+     "a": "Tagore",
      "tier": "hard"
     },
     {
-     "key": "The Aeneid",
-     "q": "The Aeneid",
-     "a": "Virgil",
+     "key": "Midnight’s Children",
+     "q": "Midnight’s Children",
+     "a": "Rushdie",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Medea",
-    "The Aeneid"
+    "Gitanjali",
+    "Midnight’s Children"
    ],
-   "hard": "Medea"
+   "hard": "Gitanjali"
   },
   {
    "date": "2027-02-05",
@@ -1771,21 +1771,21 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Great Gatsby",
-     "q": "The Great Gatsby",
-     "a": "Fitzgerald",
+     "key": "Dracula",
+     "q": "Dracula",
+     "a": "Stoker",
      "tier": "common"
     },
     {
-     "key": "The Old Man and the Sea",
-     "q": "The Old Man and the Sea",
-     "a": "Hemingway",
+     "key": "All Quiet on the Western Front",
+     "q": "All Quiet on the Western Front",
+     "a": "Remarque",
      "tier": "common"
     },
     {
-     "key": "The Stranger",
-     "q": "The Stranger",
-     "a": "Camus",
+     "key": "The Master and Margarita",
+     "q": "The Master and Margarita",
+     "a": "Bulgakov",
      "tier": "medium"
     },
     {
@@ -1795,15 +1795,15 @@
      "tier": "hard"
     },
     {
-     "key": "The Count of Monte Cristo",
-     "q": "The Count of Monte Cristo",
-     "a": "Dumas",
+     "key": "Madame Bovary",
+     "q": "Madame Bovary",
+     "a": "Flaubert",
      "tier": "medium"
     }
    ],
    "contenders": [
     "The Red and the Black",
-    "The Count of Monte Cristo"
+    "Madame Bovary"
    ],
    "hard": "The Red and the Black"
   },
@@ -2211,41 +2211,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Frankenstein",
-     "q": "Frankenstein",
-     "a": "Mary Shelley",
+     "key": "1984",
+     "q": "1984",
+     "a": "Orwell",
      "tier": "common"
     },
     {
-     "key": "Moby-Dick",
-     "q": "Moby-Dick",
-     "a": "Melville",
+     "key": "The Great Gatsby",
+     "q": "The Great Gatsby",
+     "a": "Fitzgerald",
      "tier": "common"
     },
     {
-     "key": "Les Misérables",
-     "q": "Les Misérables",
-     "a": "Hugo",
+     "key": "A Doll’s House",
+     "q": "A Doll’s House",
+     "a": "Ibsen",
      "tier": "medium"
     },
     {
-     "key": "Fathers and Sons",
-     "q": "Fathers and Sons",
-     "a": "Turgenev",
+     "key": "Middlemarch",
+     "q": "Middlemarch",
+     "a": "George Eliot",
      "tier": "hard"
     },
     {
-     "key": "Crime and Punishment",
-     "q": "Crime and Punishment",
-     "a": "Dostoevsky",
+     "key": "Jane Eyre",
+     "q": "Jane Eyre",
+     "a": "Charlotte Brontë",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Fathers and Sons",
-    "Crime and Punishment"
+    "Middlemarch",
+    "Jane Eyre"
    ],
-   "hard": "Fathers and Sons"
+   "hard": "Middlemarch"
   },
   {
    "date": "2027-02-21",
@@ -2431,41 +2431,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Grapes of Wrath",
-     "q": "The Grapes of Wrath",
-     "a": "Steinbeck",
+     "key": "The Odyssey",
+     "q": "The Odyssey",
+     "a": "Homer",
      "tier": "common"
     },
     {
-     "key": "Robinson Crusoe",
-     "q": "Robinson Crusoe",
-     "a": "Defoe",
+     "key": "Pride and Prejudice",
+     "q": "Pride and Prejudice",
+     "a": "Austen",
      "tier": "common"
     },
     {
-     "key": "On the Road",
-     "q": "On the Road",
-     "a": "Kerouac",
+     "key": "Ulysses",
+     "q": "Ulysses",
+     "a": "Joyce",
      "tier": "medium"
     },
     {
-     "key": "Snow Country",
-     "q": "Snow Country",
-     "a": "Kawabata",
+     "key": "Dead Souls",
+     "q": "Dead Souls",
+     "a": "Gogol",
      "tier": "hard"
     },
     {
-     "key": "Norwegian Wood",
-     "q": "Norwegian Wood",
-     "a": "Murakami",
+     "key": "Anna Karenina",
+     "q": "Anna Karenina",
+     "a": "Tolstoy",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Snow Country",
-    "Norwegian Wood"
+    "Dead Souls",
+    "Anna Karenina"
    ],
-   "hard": "Snow Country"
+   "hard": "Dead Souls"
   },
   {
    "date": "2027-02-26",
@@ -2695,41 +2695,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Catcher in the Rye",
-     "q": "The Catcher in the Rye",
-     "a": "Salinger",
+     "key": "Don Quixote",
+     "q": "Don Quixote",
+     "a": "Cervantes",
      "tier": "common"
     },
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "Little Women",
+     "q": "Little Women",
+     "a": "Alcott",
      "tier": "common"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "The Name of the Rose",
+     "q": "The Name of the Rose",
+     "a": "Eco",
      "tier": "medium"
     },
     {
-     "key": "Their Eyes Were Watching God",
-     "q": "Their Eyes Were Watching God",
-     "a": "Hurston",
+     "key": "Mrs Dalloway",
+     "q": "Mrs Dalloway",
+     "a": "Woolf",
      "tier": "hard"
     },
     {
-     "key": "Beloved",
-     "q": "Beloved",
-     "a": "Morrison",
+     "key": "The Metamorphosis",
+     "q": "The Metamorphosis",
+     "a": "Kafka",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Their Eyes Were Watching God",
-    "Beloved"
+    "Mrs Dalloway",
+    "The Metamorphosis"
    ],
-   "hard": "Their Eyes Were Watching God"
+   "hard": "Mrs Dalloway"
   },
   {
    "date": "2027-03-04",
@@ -3839,41 +3839,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Great Gatsby",
-     "q": "The Great Gatsby",
-     "a": "Fitzgerald",
+     "key": "The Hobbit",
+     "q": "The Hobbit",
+     "a": "Tolkien",
      "tier": "common"
     },
     {
-     "key": "The Catcher in the Rye",
-     "q": "The Catcher in the Rye",
-     "a": "Salinger",
+     "key": "Little Women",
+     "q": "Little Women",
+     "a": "Alcott",
      "tier": "common"
-    },
-    {
-     "key": "Things Fall Apart",
-     "q": "Things Fall Apart",
-     "a": "Achebe",
-     "tier": "medium"
-    },
-    {
-     "key": "Their Eyes Were Watching God",
-     "q": "Their Eyes Were Watching God",
-     "a": "Hurston",
-     "tier": "hard"
     },
     {
      "key": "Invisible Man",
      "q": "Invisible Man",
      "a": "Ellison",
      "tier": "medium"
+    },
+    {
+     "key": "Hopscotch",
+     "q": "Hopscotch",
+     "a": "Cortázar",
+     "tier": "hard"
+    },
+    {
+     "key": "One Hundred Years of Solitude",
+     "q": "One Hundred Years of Solitude",
+     "a": "García Márquez",
+     "tier": "medium"
     }
    ],
    "contenders": [
-    "Their Eyes Were Watching God",
-    "Invisible Man"
+    "Hopscotch",
+    "One Hundred Years of Solitude"
    ],
-   "hard": "Their Eyes Were Watching God"
+   "hard": "Hopscotch"
   },
   {
    "date": "2027-03-30",
@@ -3971,41 +3971,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "Treasure Island",
+     "q": "Treasure Island",
+     "a": "Stevenson",
      "tier": "common"
     },
     {
-     "key": "Brave New World",
-     "q": "Brave New World",
-     "a": "Huxley",
+     "key": "All Quiet on the Western Front",
+     "q": "All Quiet on the Western Front",
+     "a": "Remarque",
      "tier": "common"
     },
     {
-     "key": "The Metamorphosis",
-     "q": "The Metamorphosis",
-     "a": "Kafka",
+     "key": "Slaughterhouse-Five",
+     "q": "Slaughterhouse-Five",
+     "a": "Vonnegut",
      "tier": "medium"
     },
     {
-     "key": "King Solomon’s Mines",
-     "q": "King Solomon’s Mines",
-     "a": "Haggard",
+     "key": "Snow Country",
+     "q": "Snow Country",
+     "a": "Kawabata",
      "tier": "hard"
     },
     {
-     "key": "Gulliver’s Travels",
-     "q": "Gulliver’s Travels",
-     "a": "Swift",
+     "key": "Norwegian Wood",
+     "q": "Norwegian Wood",
+     "a": "Murakami",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "King Solomon’s Mines",
-    "Gulliver’s Travels"
+    "Snow Country",
+    "Norwegian Wood"
    ],
-   "hard": "King Solomon’s Mines"
+   "hard": "Snow Country"
   },
   {
    "date": "2027-04-02",
@@ -4059,41 +4059,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Don Quixote",
-     "q": "Don Quixote",
-     "a": "Cervantes",
+     "key": "Fahrenheit 451",
+     "q": "Fahrenheit 451",
+     "a": "Bradbury",
      "tier": "common"
     },
     {
-     "key": "The Hobbit",
-     "q": "The Hobbit",
-     "a": "Tolkien",
+     "key": "Robinson Crusoe",
+     "q": "Robinson Crusoe",
+     "a": "Defoe",
      "tier": "common"
     },
     {
-     "key": "Ulysses",
-     "q": "Ulysses",
-     "a": "Joyce",
+     "key": "Half of a Yellow Sun",
+     "q": "Half of a Yellow Sun",
+     "a": "Adichie",
      "tier": "medium"
     },
     {
-     "key": "Antigone",
-     "q": "Antigone",
-     "a": "Sophocles",
+     "key": "Dream of the Red Chamber",
+     "q": "Dream of the Red Chamber",
+     "a": "Cao Xueqin",
      "tier": "hard"
     },
     {
-     "key": "The Aeneid",
-     "q": "The Aeneid",
-     "a": "Virgil",
+     "key": "Journey to the West",
+     "q": "Journey to the West",
+     "a": "Wu Cheng’en",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Antigone",
-    "The Aeneid"
+    "Dream of the Red Chamber",
+    "Journey to the West"
    ],
-   "hard": "Antigone"
+   "hard": "Dream of the Red Chamber"
   },
   {
    "date": "2027-04-04",
@@ -4147,41 +4147,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Jungle Book",
-     "q": "The Jungle Book",
-     "a": "Kipling",
+     "key": "The Great Gatsby",
+     "q": "The Great Gatsby",
+     "a": "Fitzgerald",
      "tier": "common"
     },
     {
-     "key": "Robinson Crusoe",
-     "q": "Robinson Crusoe",
-     "a": "Defoe",
+     "key": "The Old Man and the Sea",
+     "q": "The Old Man and the Sea",
+     "a": "Hemingway",
      "tier": "common"
     },
     {
-     "key": "Les Misérables",
-     "q": "Les Misérables",
-     "a": "Hugo",
+     "key": "The Handmaid’s Tale",
+     "q": "The Handmaid’s Tale",
+     "a": "Atwood",
      "tier": "medium"
     },
     {
-     "key": "Dead Souls",
-     "q": "Dead Souls",
-     "a": "Gogol",
+     "key": "The Second Sex",
+     "q": "The Second Sex",
+     "a": "de Beauvoir",
      "tier": "hard"
     },
     {
-     "key": "Crime and Punishment",
-     "q": "Crime and Punishment",
-     "a": "Dostoevsky",
+     "key": "The Stranger",
+     "q": "The Stranger",
+     "a": "Camus",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Dead Souls",
-    "Crime and Punishment"
+    "The Second Sex",
+    "The Stranger"
    ],
-   "hard": "Dead Souls"
+   "hard": "The Second Sex"
   },
   {
    "date": "2027-04-06",
@@ -4719,41 +4719,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Fahrenheit 451",
-     "q": "Fahrenheit 451",
-     "a": "Bradbury",
+     "key": "The Odyssey",
+     "q": "The Odyssey",
+     "a": "Homer",
      "tier": "common"
     },
     {
-     "key": "Lord of the Flies",
-     "q": "Lord of the Flies",
-     "a": "Golding",
+     "key": "To Kill a Mockingbird",
+     "q": "To Kill a Mockingbird",
+     "a": "Harper Lee",
      "tier": "common"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "Wuthering Heights",
+     "q": "Wuthering Heights",
+     "a": "Emily Brontë",
      "tier": "medium"
     },
     {
-     "key": "Tess of the d’Urbervilles",
-     "q": "Tess of the d’Urbervilles",
-     "a": "Hardy",
+     "key": "The Cherry Orchard",
+     "q": "The Cherry Orchard",
+     "a": "Chekhov",
      "tier": "hard"
     },
     {
-     "key": "The Picture of Dorian Gray",
-     "q": "The Picture of Dorian Gray",
-     "a": "Wilde",
+     "key": "The Master and Margarita",
+     "q": "The Master and Margarita",
+     "a": "Bulgakov",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Tess of the d’Urbervilles",
-    "The Picture of Dorian Gray"
+    "The Cherry Orchard",
+    "The Master and Margarita"
    ],
-   "hard": "Tess of the d’Urbervilles"
+   "hard": "The Cherry Orchard"
   },
   {
    "date": "2027-04-19",
@@ -4895,41 +4895,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Grapes of Wrath",
-     "q": "The Grapes of Wrath",
-     "a": "Steinbeck",
+     "key": "Brave New World",
+     "q": "Brave New World",
+     "a": "Huxley",
      "tier": "common"
     },
     {
-     "key": "Frankenstein",
-     "q": "Frankenstein",
-     "a": "Mary Shelley",
+     "key": "Dracula",
+     "q": "Dracula",
+     "a": "Stoker",
      "tier": "common"
     },
     {
-     "key": "The Handmaid’s Tale",
-     "q": "The Handmaid’s Tale",
-     "a": "Atwood",
+     "key": "Les Misérables",
+     "q": "Les Misérables",
+     "a": "Hugo",
      "tier": "medium"
     },
     {
-     "key": "Mrs Dalloway",
-     "q": "Mrs Dalloway",
-     "a": "Woolf",
+     "key": "Medea",
+     "q": "Medea",
+     "a": "Euripides",
      "tier": "hard"
     },
     {
-     "key": "Ulysses",
-     "q": "Ulysses",
-     "a": "Joyce",
+     "key": "The Aeneid",
+     "q": "The Aeneid",
+     "a": "Virgil",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Mrs Dalloway",
-    "Ulysses"
+    "Medea",
+    "The Aeneid"
    ],
-   "hard": "Mrs Dalloway"
+   "hard": "Medea"
   },
   {
    "date": "2027-04-23",
@@ -5599,41 +5599,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Brave New World",
-     "q": "Brave New World",
-     "a": "Huxley",
+     "key": "Pride and Prejudice",
+     "q": "Pride and Prejudice",
+     "a": "Austen",
      "tier": "common"
     },
     {
-     "key": "Dracula",
-     "q": "Dracula",
-     "a": "Stoker",
+     "key": "Lord of the Flies",
+     "q": "Lord of the Flies",
+     "a": "Golding",
      "tier": "common"
     },
     {
-     "key": "Gulliver’s Travels",
-     "q": "Gulliver’s Travels",
-     "a": "Swift",
+     "key": "The Metamorphosis",
+     "q": "The Metamorphosis",
+     "a": "Kafka",
      "tier": "medium"
     },
     {
-     "key": "Native Son",
-     "q": "Native Son",
-     "a": "Wright",
+     "key": "Fathers and Sons",
+     "q": "Fathers and Sons",
+     "a": "Turgenev",
      "tier": "hard"
     },
     {
-     "key": "Invisible Man",
-     "q": "Invisible Man",
-     "a": "Ellison",
+     "key": "Anna Karenina",
+     "q": "Anna Karenina",
+     "a": "Tolstoy",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Native Son",
-    "Invisible Man"
+    "Fathers and Sons",
+    "Anna Karenina"
    ],
-   "hard": "Native Son"
+   "hard": "Fathers and Sons"
   },
   {
    "date": "2027-05-09",
@@ -5819,41 +5819,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "1984",
-     "q": "1984",
-     "a": "Orwell",
+     "key": "Peter Pan",
+     "q": "Peter Pan",
+     "a": "Barrie",
      "tier": "common"
     },
     {
-     "key": "Pride and Prejudice",
-     "q": "Pride and Prejudice",
-     "a": "Austen",
+     "key": "Robinson Crusoe",
+     "q": "Robinson Crusoe",
+     "a": "Defoe",
      "tier": "common"
     },
     {
-     "key": "Anna Karenina",
-     "q": "Anna Karenina",
-     "a": "Tolstoy",
+     "key": "Slaughterhouse-Five",
+     "q": "Slaughterhouse-Five",
+     "a": "Vonnegut",
      "tier": "medium"
     },
     {
-     "key": "Père Goriot",
-     "q": "Père Goriot",
-     "a": "Balzac",
+     "key": "Mrs Dalloway",
+     "q": "Mrs Dalloway",
+     "a": "Woolf",
      "tier": "hard"
     },
     {
-     "key": "The Count of Monte Cristo",
-     "q": "The Count of Monte Cristo",
-     "a": "Dumas",
+     "key": "Ulysses",
+     "q": "Ulysses",
+     "a": "Joyce",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Père Goriot",
-    "The Count of Monte Cristo"
+    "Mrs Dalloway",
+    "Ulysses"
    ],
-   "hard": "Père Goriot"
+   "hard": "Mrs Dalloway"
   },
   {
    "date": "2027-05-14",
@@ -5951,27 +5951,27 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Great Gatsby",
-     "q": "The Great Gatsby",
-     "a": "Fitzgerald",
+     "key": "The Grapes of Wrath",
+     "q": "The Grapes of Wrath",
+     "a": "Steinbeck",
      "tier": "common"
     },
     {
-     "key": "Romeo and Juliet",
-     "q": "Romeo and Juliet",
-     "a": "Shakespeare",
+     "key": "Treasure Island",
+     "q": "Treasure Island",
+     "a": "Stevenson",
      "tier": "common"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "Wuthering Heights",
+     "q": "Wuthering Heights",
+     "a": "Emily Brontë",
      "tier": "medium"
     },
     {
-     "key": "The Castle of Otranto",
-     "q": "The Castle of Otranto",
-     "a": "Walpole",
+     "key": "Tess of the d’Urbervilles",
+     "q": "Tess of the d’Urbervilles",
+     "a": "Hardy",
      "tier": "hard"
     },
     {
@@ -5982,10 +5982,10 @@
     }
    ],
    "contenders": [
-    "The Castle of Otranto",
+    "Tess of the d’Urbervilles",
     "The Picture of Dorian Gray"
    ],
-   "hard": "The Castle of Otranto"
+   "hard": "Tess of the d’Urbervilles"
   },
   {
    "date": "2027-05-17",
@@ -6127,41 +6127,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Old Man and the Sea",
-     "q": "The Old Man and the Sea",
-     "a": "Hemingway",
+     "key": "Oliver Twist",
+     "q": "Oliver Twist",
+     "a": "Dickens",
      "tier": "common"
     },
     {
-     "key": "Treasure Island",
-     "q": "Treasure Island",
-     "a": "Stevenson",
+     "key": "Don Quixote",
+     "q": "Don Quixote",
+     "a": "Cervantes",
      "tier": "common"
     },
     {
-     "key": "Jane Eyre",
-     "q": "Jane Eyre",
-     "a": "Charlotte Brontë",
+     "key": "Journey to the West",
+     "q": "Journey to the West",
+     "a": "Wu Cheng’en",
      "tier": "medium"
     },
     {
-     "key": "The Second Sex",
-     "q": "The Second Sex",
-     "a": "de Beauvoir",
+     "key": "Their Eyes Were Watching God",
+     "q": "Their Eyes Were Watching God",
+     "a": "Hurston",
      "tier": "hard"
     },
     {
-     "key": "The Stranger",
-     "q": "The Stranger",
-     "a": "Camus",
+     "key": "Beloved",
+     "q": "Beloved",
+     "a": "Morrison",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The Second Sex",
-    "The Stranger"
+    "Their Eyes Were Watching God",
+    "Beloved"
    ],
-   "hard": "The Second Sex"
+   "hard": "Their Eyes Were Watching God"
   },
   {
    "date": "2027-05-21",
@@ -6743,41 +6743,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Great Gatsby",
-     "q": "The Great Gatsby",
-     "a": "Fitzgerald",
+     "key": "The Raven",
+     "q": "The Raven",
+     "a": "Poe",
      "tier": "common"
     },
     {
-     "key": "Little Women",
-     "q": "Little Women",
-     "a": "Alcott",
+     "key": "Treasure Island",
+     "q": "Treasure Island",
+     "a": "Stevenson",
      "tier": "common"
     },
     {
-     "key": "On the Road",
-     "q": "On the Road",
-     "a": "Kerouac",
+     "key": "A Doll’s House",
+     "q": "A Doll’s House",
+     "a": "Ibsen",
      "tier": "medium"
     },
     {
-     "key": "Go Tell It on the Mountain",
-     "q": "Go Tell It on the Mountain",
-     "a": "Baldwin",
+     "key": "The Cherry Orchard",
+     "q": "The Cherry Orchard",
+     "a": "Chekhov",
      "tier": "hard"
     },
     {
-     "key": "Beloved",
-     "q": "Beloved",
-     "a": "Morrison",
+     "key": "Anna Karenina",
+     "q": "Anna Karenina",
+     "a": "Tolstoy",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Go Tell It on the Mountain",
-    "Beloved"
+    "The Cherry Orchard",
+    "Anna Karenina"
    ],
-   "hard": "Go Tell It on the Mountain"
+   "hard": "The Cherry Orchard"
   },
   {
    "date": "2027-06-04",
@@ -7095,41 +7095,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Raven",
-     "q": "The Raven",
-     "a": "Poe",
+     "key": "To Kill a Mockingbird",
+     "q": "To Kill a Mockingbird",
+     "a": "Harper Lee",
      "tier": "common"
     },
     {
-     "key": "The Grapes of Wrath",
-     "q": "The Grapes of Wrath",
-     "a": "Steinbeck",
+     "key": "The Old Man and the Sea",
+     "q": "The Old Man and the Sea",
+     "a": "Hemingway",
      "tier": "common"
     },
     {
-     "key": "The Count of Monte Cristo",
-     "q": "The Count of Monte Cristo",
-     "a": "Dumas",
+     "key": "Ulysses",
+     "q": "Ulysses",
+     "a": "Joyce",
      "tier": "medium"
     },
     {
-     "key": "Ficciones",
-     "q": "Ficciones",
-     "a": "Borges",
+     "key": "Dead Souls",
+     "q": "Dead Souls",
+     "a": "Gogol",
      "tier": "hard"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "Crime and Punishment",
+     "q": "Crime and Punishment",
+     "a": "Dostoevsky",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Ficciones",
-    "One Hundred Years of Solitude"
+    "Dead Souls",
+    "Crime and Punishment"
    ],
-   "hard": "Ficciones"
+   "hard": "Dead Souls"
   },
   {
    "date": "2027-06-12",
@@ -7491,41 +7491,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Hobbit",
-     "q": "The Hobbit",
-     "a": "Tolkien",
+     "key": "The Odyssey",
+     "q": "The Odyssey",
+     "a": "Homer",
      "tier": "common"
     },
     {
-     "key": "Frankenstein",
-     "q": "Frankenstein",
-     "a": "Mary Shelley",
+     "key": "Oliver Twist",
+     "q": "Oliver Twist",
+     "a": "Dickens",
      "tier": "common"
     },
     {
-     "key": "Things Fall Apart",
-     "q": "Things Fall Apart",
-     "a": "Achebe",
+     "key": "Half of a Yellow Sun",
+     "q": "Half of a Yellow Sun",
+     "a": "Adichie",
      "tier": "medium"
     },
     {
-     "key": "Fathers and Sons",
-     "q": "Fathers and Sons",
-     "a": "Turgenev",
+     "key": "Nausea",
+     "q": "Nausea",
+     "a": "Sartre",
      "tier": "hard"
     },
     {
-     "key": "Anna Karenina",
-     "q": "Anna Karenina",
-     "a": "Tolstoy",
+     "key": "The Stranger",
+     "q": "The Stranger",
+     "a": "Camus",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Fathers and Sons",
-    "Anna Karenina"
+    "Nausea",
+    "The Stranger"
    ],
-   "hard": "Fathers and Sons"
+   "hard": "Nausea"
   },
   {
    "date": "2027-06-21",
@@ -7579,41 +7579,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Robinson Crusoe",
-     "q": "Robinson Crusoe",
-     "a": "Defoe",
+     "key": "Moby-Dick",
+     "q": "Moby-Dick",
+     "a": "Melville",
      "tier": "common"
     },
     {
-     "key": "The Catcher in the Rye",
-     "q": "The Catcher in the Rye",
-     "a": "Salinger",
+     "key": "Don Quixote",
+     "q": "Don Quixote",
+     "a": "Cervantes",
      "tier": "common"
-    },
-    {
-     "key": "Wuthering Heights",
-     "q": "Wuthering Heights",
-     "a": "Emily Brontë",
-     "tier": "medium"
-    },
-    {
-     "key": "Swann’s Way",
-     "q": "Swann’s Way",
-     "a": "Proust",
-     "tier": "hard"
     },
     {
      "key": "The Metamorphosis",
      "q": "The Metamorphosis",
      "a": "Kafka",
      "tier": "medium"
+    },
+    {
+     "key": "The Castle of Otranto",
+     "q": "The Castle of Otranto",
+     "a": "Walpole",
+     "tier": "hard"
+    },
+    {
+     "key": "The Picture of Dorian Gray",
+     "q": "The Picture of Dorian Gray",
+     "a": "Wilde",
+     "tier": "medium"
     }
    ],
    "contenders": [
-    "Swann’s Way",
-    "The Metamorphosis"
+    "The Castle of Otranto",
+    "The Picture of Dorian Gray"
    ],
-   "hard": "Swann’s Way"
+   "hard": "The Castle of Otranto"
   },
   {
    "date": "2027-06-23",
@@ -7799,41 +7799,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "The Grapes of Wrath",
+     "q": "The Grapes of Wrath",
+     "a": "Steinbeck",
      "tier": "common"
     },
     {
-     "key": "Brave New World",
-     "q": "Brave New World",
-     "a": "Huxley",
+     "key": "Peter Pan",
+     "q": "Peter Pan",
+     "a": "Barrie",
      "tier": "common"
     },
     {
-     "key": "Slaughterhouse-Five",
-     "q": "Slaughterhouse-Five",
-     "a": "Vonnegut",
+     "key": "Invisible Man",
+     "q": "Invisible Man",
+     "a": "Ellison",
      "tier": "medium"
     },
     {
-     "key": "Middlemarch",
-     "q": "Middlemarch",
-     "a": "George Eliot",
+     "key": "The Magic Mountain",
+     "q": "The Magic Mountain",
+     "a": "Mann",
      "tier": "hard"
     },
     {
-     "key": "The Picture of Dorian Gray",
-     "q": "The Picture of Dorian Gray",
-     "a": "Wilde",
+     "key": "Siddhartha",
+     "q": "Siddhartha",
+     "a": "Hesse",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Middlemarch",
-    "The Picture of Dorian Gray"
+    "The Magic Mountain",
+    "Siddhartha"
    ],
-   "hard": "Middlemarch"
+   "hard": "The Magic Mountain"
   },
   {
    "date": "2027-06-28",
@@ -8509,21 +8509,21 @@
      "tier": "common"
     },
     {
-     "key": "To Kill a Mockingbird",
-     "q": "To Kill a Mockingbird",
-     "a": "Harper Lee",
+     "key": "Treasure Island",
+     "q": "Treasure Island",
+     "a": "Stevenson",
      "tier": "common"
     },
     {
-     "key": "The Count of Monte Cristo",
-     "q": "The Count of Monte Cristo",
-     "a": "Dumas",
+     "key": "Beloved",
+     "q": "Beloved",
+     "a": "Morrison",
      "tier": "medium"
     },
     {
-     "key": "Mrs Dalloway",
-     "q": "Mrs Dalloway",
-     "a": "Woolf",
+     "key": "Swann’s Way",
+     "q": "Swann’s Way",
+     "a": "Proust",
      "tier": "hard"
     },
     {
@@ -8534,10 +8534,10 @@
     }
    ],
    "contenders": [
-    "Mrs Dalloway",
+    "Swann’s Way",
     "The Metamorphosis"
    ],
-   "hard": "Mrs Dalloway"
+   "hard": "Swann’s Way"
   },
   {
    "date": "2027-07-14",
@@ -8679,15 +8679,15 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Old Man and the Sea",
-     "q": "The Old Man and the Sea",
-     "a": "Hemingway",
+     "key": "All Quiet on the Western Front",
+     "q": "All Quiet on the Western Front",
+     "a": "Remarque",
      "tier": "common"
     },
     {
-     "key": "Peter Pan",
-     "q": "Peter Pan",
-     "a": "Barrie",
+     "key": "Don Quixote",
+     "q": "Don Quixote",
+     "a": "Cervantes",
      "tier": "common"
     },
     {
@@ -8697,23 +8697,23 @@
      "tier": "medium"
     },
     {
-     "key": "Go Tell It on the Mountain",
-     "q": "Go Tell It on the Mountain",
-     "a": "Baldwin",
+     "key": "Germinal",
+     "q": "Germinal",
+     "a": "Zola",
      "tier": "hard"
     },
     {
-     "key": "Invisible Man",
-     "q": "Invisible Man",
-     "a": "Ellison",
+     "key": "Les Misérables",
+     "q": "Les Misérables",
+     "a": "Hugo",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Go Tell It on the Mountain",
-    "Invisible Man"
+    "Germinal",
+    "Les Misérables"
    ],
-   "hard": "Go Tell It on the Mountain"
+   "hard": "Germinal"
   },
   {
    "date": "2027-07-18",
@@ -9031,41 +9031,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "Fahrenheit 451",
+     "q": "Fahrenheit 451",
+     "a": "Bradbury",
      "tier": "common"
     },
     {
-     "key": "The Odyssey",
-     "q": "The Odyssey",
-     "a": "Homer",
+     "key": "To Kill a Mockingbird",
+     "q": "To Kill a Mockingbird",
+     "a": "Harper Lee",
      "tier": "common"
     },
     {
-     "key": "The Picture of Dorian Gray",
-     "q": "The Picture of Dorian Gray",
-     "a": "Wilde",
+     "key": "Norwegian Wood",
+     "q": "Norwegian Wood",
+     "a": "Murakami",
      "tier": "medium"
     },
     {
-     "key": "The Sound and the Fury",
-     "q": "The Sound and the Fury",
-     "a": "Faulkner",
+     "key": "Middlemarch",
+     "q": "Middlemarch",
+     "a": "George Eliot",
      "tier": "hard"
     },
     {
-     "key": "Ulysses",
-     "q": "Ulysses",
-     "a": "Joyce",
+     "key": "Wuthering Heights",
+     "q": "Wuthering Heights",
+     "a": "Emily Brontë",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The Sound and the Fury",
-    "Ulysses"
+    "Middlemarch",
+    "Wuthering Heights"
    ],
-   "hard": "The Sound and the Fury"
+   "hard": "Middlemarch"
   },
   {
    "date": "2027-07-26",
@@ -9339,41 +9339,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Moby-Dick",
-     "q": "Moby-Dick",
-     "a": "Melville",
+     "key": "The Hobbit",
+     "q": "The Hobbit",
+     "a": "Tolkien",
      "tier": "common"
     },
     {
-     "key": "Romeo and Juliet",
-     "q": "Romeo and Juliet",
-     "a": "Shakespeare",
+     "key": "Pippi Longstocking",
+     "q": "Pippi Longstocking",
+     "a": "Lindgren",
      "tier": "common"
     },
     {
-     "key": "Norwegian Wood",
-     "q": "Norwegian Wood",
-     "a": "Murakami",
+     "key": "The Count of Monte Cristo",
+     "q": "The Count of Monte Cristo",
+     "a": "Dumas",
      "tier": "medium"
     },
     {
-     "key": "Hopscotch",
-     "q": "Hopscotch",
-     "a": "Cortázar",
+     "key": "King Solomon’s Mines",
+     "q": "King Solomon’s Mines",
+     "a": "Haggard",
      "tier": "hard"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "Gulliver’s Travels",
+     "q": "Gulliver’s Travels",
+     "a": "Swift",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Hopscotch",
-    "One Hundred Years of Solitude"
+    "King Solomon’s Mines",
+    "Gulliver’s Travels"
    ],
-   "hard": "Hopscotch"
+   "hard": "King Solomon’s Mines"
   },
   {
    "date": "2027-08-02",
@@ -10043,15 +10043,15 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "Lord of the Flies",
+     "q": "Lord of the Flies",
+     "a": "Golding",
      "tier": "common"
     },
     {
-     "key": "1984",
-     "q": "1984",
-     "a": "Orwell",
+     "key": "The Raven",
+     "q": "The Raven",
+     "a": "Poe",
      "tier": "common"
     },
     {
@@ -10061,23 +10061,23 @@
      "tier": "medium"
     },
     {
-     "key": "The Red and the Black",
-     "q": "The Red and the Black",
-     "a": "Stendhal",
+     "key": "The House of the Spirits",
+     "q": "The House of the Spirits",
+     "a": "Allende",
      "tier": "hard"
     },
     {
-     "key": "Madame Bovary",
-     "q": "Madame Bovary",
-     "a": "Flaubert",
+     "key": "One Hundred Years of Solitude",
+     "q": "One Hundred Years of Solitude",
+     "a": "García Márquez",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The Red and the Black",
-    "Madame Bovary"
+    "The House of the Spirits",
+    "One Hundred Years of Solitude"
    ],
-   "hard": "The Red and the Black"
+   "hard": "The House of the Spirits"
   },
   {
    "date": "2027-08-18",
@@ -10263,41 +10263,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Jungle Book",
-     "q": "The Jungle Book",
-     "a": "Kipling",
+     "key": "Pippi Longstocking",
+     "q": "Pippi Longstocking",
+     "a": "Lindgren",
      "tier": "common"
     },
     {
-     "key": "Frankenstein",
-     "q": "Frankenstein",
-     "a": "Mary Shelley",
+     "key": "Don Quixote",
+     "q": "Don Quixote",
+     "a": "Cervantes",
      "tier": "common"
-    },
-    {
-     "key": "Les Misérables",
-     "q": "Les Misérables",
-     "a": "Hugo",
-     "tier": "medium"
-    },
-    {
-     "key": "We",
-     "q": "We",
-     "a": "Zamyatin",
-     "tier": "hard"
     },
     {
      "key": "The Handmaid’s Tale",
      "q": "The Handmaid’s Tale",
      "a": "Atwood",
      "tier": "medium"
+    },
+    {
+     "key": "Their Eyes Were Watching God",
+     "q": "Their Eyes Were Watching God",
+     "a": "Hurston",
+     "tier": "hard"
+    },
+    {
+     "key": "Invisible Man",
+     "q": "Invisible Man",
+     "a": "Ellison",
+     "tier": "medium"
     }
    ],
    "contenders": [
-    "We",
-    "The Handmaid’s Tale"
+    "Their Eyes Were Watching God",
+    "Invisible Man"
    ],
-   "hard": "We"
+   "hard": "Their Eyes Were Watching God"
   },
   {
    "date": "2027-08-23",
@@ -10747,41 +10747,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Peter Pan",
-     "q": "Peter Pan",
-     "a": "Barrie",
+     "key": "Romeo and Juliet",
+     "q": "Romeo and Juliet",
+     "a": "Shakespeare",
      "tier": "common"
     },
     {
-     "key": "Robinson Crusoe",
-     "q": "Robinson Crusoe",
-     "a": "Defoe",
+     "key": "Fahrenheit 451",
+     "q": "Fahrenheit 451",
+     "a": "Bradbury",
      "tier": "common"
     },
     {
-     "key": "The Count of Monte Cristo",
-     "q": "The Count of Monte Cristo",
-     "a": "Dumas",
+     "key": "Jane Eyre",
+     "q": "Jane Eyre",
+     "a": "Charlotte Brontë",
      "tier": "medium"
     },
     {
-     "key": "The House of the Spirits",
-     "q": "The House of the Spirits",
-     "a": "Allende",
+     "key": "Hunger",
+     "q": "Hunger",
+     "a": "Hamsun",
      "tier": "hard"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "A Doll’s House",
+     "q": "A Doll’s House",
+     "a": "Ibsen",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The House of the Spirits",
-    "One Hundred Years of Solitude"
+    "Hunger",
+    "A Doll’s House"
    ],
-   "hard": "The House of the Spirits"
+   "hard": "Hunger"
   },
   {
    "date": "2027-09-03",
@@ -10835,41 +10835,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Pride and Prejudice",
-     "q": "Pride and Prejudice",
-     "a": "Austen",
+     "key": "Oliver Twist",
+     "q": "Oliver Twist",
+     "a": "Dickens",
      "tier": "common"
     },
     {
-     "key": "Dracula",
-     "q": "Dracula",
-     "a": "Stoker",
+     "key": "The Hobbit",
+     "q": "The Hobbit",
+     "a": "Tolkien",
      "tier": "common"
     },
     {
-     "key": "The Stranger",
-     "q": "The Stranger",
-     "a": "Camus",
+     "key": "Midnight’s Children",
+     "q": "Midnight’s Children",
+     "a": "Rushdie",
      "tier": "medium"
     },
     {
-     "key": "Kokoro",
-     "q": "Kokoro",
-     "a": "Sōseki",
+     "key": "Ficciones",
+     "q": "Ficciones",
+     "a": "Borges",
      "tier": "hard"
     },
     {
-     "key": "Norwegian Wood",
-     "q": "Norwegian Wood",
-     "a": "Murakami",
+     "key": "One Hundred Years of Solitude",
+     "q": "One Hundred Years of Solitude",
+     "a": "García Márquez",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Kokoro",
-    "Norwegian Wood"
+    "Ficciones",
+    "One Hundred Years of Solitude"
    ],
-   "hard": "Kokoro"
+   "hard": "Ficciones"
   },
   {
    "date": "2027-09-05",
@@ -10923,41 +10923,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Old Man and the Sea",
-     "q": "The Old Man and the Sea",
-     "a": "Hemingway",
+     "key": "Lord of the Flies",
+     "q": "Lord of the Flies",
+     "a": "Golding",
      "tier": "common"
     },
     {
-     "key": "To Kill a Mockingbird",
-     "q": "To Kill a Mockingbird",
-     "a": "Harper Lee",
+     "key": "Inferno",
+     "q": "Inferno",
+     "a": "Dante",
      "tier": "common"
     },
     {
-     "key": "Gulliver’s Travels",
-     "q": "Gulliver’s Travels",
-     "a": "Swift",
+     "key": "The Name of the Rose",
+     "q": "The Name of the Rose",
+     "a": "Eco",
      "tier": "medium"
     },
     {
-     "key": "Their Eyes Were Watching God",
-     "q": "Their Eyes Were Watching God",
-     "a": "Hurston",
+     "key": "Père Goriot",
+     "q": "Père Goriot",
+     "a": "Balzac",
      "tier": "hard"
     },
     {
-     "key": "Beloved",
-     "q": "Beloved",
-     "a": "Morrison",
+     "key": "Madame Bovary",
+     "q": "Madame Bovary",
+     "a": "Flaubert",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Their Eyes Were Watching God",
-    "Beloved"
+    "Père Goriot",
+    "Madame Bovary"
    ],
-   "hard": "Their Eyes Were Watching God"
+   "hard": "Père Goriot"
   },
   {
    "date": "2027-09-07",
@@ -11055,41 +11055,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "1984",
-     "q": "1984",
-     "a": "Orwell",
+     "key": "The Old Man and the Sea",
+     "q": "The Old Man and the Sea",
+     "a": "Hemingway",
      "tier": "common"
     },
     {
-     "key": "Treasure Island",
-     "q": "Treasure Island",
-     "a": "Stevenson",
+     "key": "All Quiet on the Western Front",
+     "q": "All Quiet on the Western Front",
+     "a": "Remarque",
      "tier": "common"
-    },
-    {
-     "key": "The Aeneid",
-     "q": "The Aeneid",
-     "a": "Virgil",
-     "tier": "medium"
-    },
-    {
-     "key": "The Red and the Black",
-     "q": "The Red and the Black",
-     "a": "Stendhal",
-     "tier": "hard"
     },
     {
      "key": "Les Misérables",
      "q": "Les Misérables",
      "a": "Hugo",
      "tier": "medium"
+    },
+    {
+     "key": "Antigone",
+     "q": "Antigone",
+     "a": "Sophocles",
+     "tier": "hard"
+    },
+    {
+     "key": "The Aeneid",
+     "q": "The Aeneid",
+     "a": "Virgil",
+     "tier": "medium"
     }
    ],
    "contenders": [
-    "The Red and the Black",
-    "Les Misérables"
+    "Antigone",
+    "The Aeneid"
    ],
-   "hard": "The Red and the Black"
+   "hard": "Antigone"
   },
   {
    "date": "2027-09-10",
@@ -11495,41 +11495,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Raven",
-     "q": "The Raven",
-     "a": "Poe",
+     "key": "Robinson Crusoe",
+     "q": "Robinson Crusoe",
+     "a": "Defoe",
      "tier": "common"
     },
     {
-     "key": "Brave New World",
-     "q": "Brave New World",
-     "a": "Huxley",
+     "key": "Dracula",
+     "q": "Dracula",
+     "a": "Stoker",
      "tier": "common"
+    },
+    {
+     "key": "Anna Karenina",
+     "q": "Anna Karenina",
+     "a": "Tolstoy",
+     "tier": "medium"
+    },
+    {
+     "key": "Naked Lunch",
+     "q": "Naked Lunch",
+     "a": "Burroughs",
+     "tier": "hard"
     },
     {
      "key": "Slaughterhouse-Five",
      "q": "Slaughterhouse-Five",
      "a": "Vonnegut",
      "tier": "medium"
-    },
-    {
-     "key": "Père Goriot",
-     "q": "Père Goriot",
-     "a": "Balzac",
-     "tier": "hard"
-    },
-    {
-     "key": "Madame Bovary",
-     "q": "Madame Bovary",
-     "a": "Flaubert",
-     "tier": "medium"
     }
    ],
    "contenders": [
-    "Père Goriot",
-    "Madame Bovary"
+    "Naked Lunch",
+    "Slaughterhouse-Five"
    ],
-   "hard": "Père Goriot"
+   "hard": "Naked Lunch"
   },
   {
    "date": "2027-09-20",
@@ -12067,21 +12067,21 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Romeo and Juliet",
-     "q": "Romeo and Juliet",
-     "a": "Shakespeare",
+     "key": "1984",
+     "q": "1984",
+     "a": "Orwell",
      "tier": "common"
     },
     {
-     "key": "The Old Man and the Sea",
-     "q": "The Old Man and the Sea",
-     "a": "Hemingway",
+     "key": "Don Quixote",
+     "q": "Don Quixote",
+     "a": "Cervantes",
      "tier": "common"
     },
     {
-     "key": "Invisible Man",
-     "q": "Invisible Man",
-     "a": "Ellison",
+     "key": "Norwegian Wood",
+     "q": "Norwegian Wood",
+     "a": "Murakami",
      "tier": "medium"
     },
     {
@@ -12155,21 +12155,21 @@
    "mode": "family",
    "pairs": [
     {
+     "key": "Romeo and Juliet",
+     "q": "Romeo and Juliet",
+     "a": "Shakespeare",
+     "tier": "common"
+    },
+    {
      "key": "The Jungle Book",
      "q": "The Jungle Book",
      "a": "Kipling",
      "tier": "common"
     },
     {
-     "key": "The Odyssey",
-     "q": "The Odyssey",
-     "a": "Homer",
-     "tier": "common"
-    },
-    {
-     "key": "On the Road",
-     "q": "On the Road",
-     "a": "Kerouac",
+     "key": "Crime and Punishment",
+     "q": "Crime and Punishment",
+     "a": "Dostoevsky",
      "tier": "medium"
     },
     {
@@ -12179,15 +12179,15 @@
      "tier": "hard"
     },
     {
-     "key": "The Count of Monte Cristo",
-     "q": "The Count of Monte Cristo",
-     "a": "Dumas",
+     "key": "Madame Bovary",
+     "q": "Madame Bovary",
+     "a": "Flaubert",
      "tier": "medium"
     }
    ],
    "contenders": [
     "The Red and the Black",
-    "The Count of Monte Cristo"
+    "Madame Bovary"
    ],
    "hard": "The Red and the Black"
   },
@@ -12727,41 +12727,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Peter Pan",
-     "q": "Peter Pan",
-     "a": "Barrie",
+     "key": "Dracula",
+     "q": "Dracula",
+     "a": "Stoker",
      "tier": "common"
     },
     {
-     "key": "Moby-Dick",
-     "q": "Moby-Dick",
-     "a": "Melville",
+     "key": "Treasure Island",
+     "q": "Treasure Island",
+     "a": "Stevenson",
      "tier": "common"
     },
     {
-     "key": "Slaughterhouse-Five",
-     "q": "Slaughterhouse-Five",
-     "a": "Vonnegut",
+     "key": "Invisible Man",
+     "q": "Invisible Man",
+     "a": "Ellison",
      "tier": "medium"
     },
     {
-     "key": "King Solomon’s Mines",
-     "q": "King Solomon’s Mines",
-     "a": "Haggard",
+     "key": "Père Goriot",
+     "q": "Père Goriot",
+     "a": "Balzac",
      "tier": "hard"
     },
     {
-     "key": "Gulliver’s Travels",
-     "q": "Gulliver’s Travels",
-     "a": "Swift",
+     "key": "The Count of Monte Cristo",
+     "q": "The Count of Monte Cristo",
+     "a": "Dumas",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "King Solomon’s Mines",
-    "Gulliver’s Travels"
+    "Père Goriot",
+    "The Count of Monte Cristo"
    ],
-   "hard": "King Solomon’s Mines"
+   "hard": "Père Goriot"
   },
   {
    "date": "2027-10-18",
@@ -12903,27 +12903,27 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Fahrenheit 451",
-     "q": "Fahrenheit 451",
-     "a": "Bradbury",
+     "key": "Pride and Prejudice",
+     "q": "Pride and Prejudice",
+     "a": "Austen",
      "tier": "common"
     },
     {
-     "key": "The Grapes of Wrath",
-     "q": "The Grapes of Wrath",
-     "a": "Steinbeck",
+     "key": "The Catcher in the Rye",
+     "q": "The Catcher in the Rye",
+     "a": "Salinger",
      "tier": "common"
     },
     {
-     "key": "One Hundred Years of Solitude",
-     "q": "One Hundred Years of Solitude",
-     "a": "García Márquez",
+     "key": "Siddhartha",
+     "q": "Siddhartha",
+     "a": "Hesse",
      "tier": "medium"
     },
     {
-     "key": "Snow Country",
-     "q": "Snow Country",
-     "a": "Kawabata",
+     "key": "Kokoro",
+     "q": "Kokoro",
+     "a": "Sōseki",
      "tier": "hard"
     },
     {
@@ -12934,10 +12934,10 @@
     }
    ],
    "contenders": [
-    "Snow Country",
+    "Kokoro",
     "Norwegian Wood"
    ],
-   "hard": "Snow Country"
+   "hard": "Kokoro"
   },
   {
    "date": "2027-10-22",
@@ -12997,35 +12997,35 @@
      "tier": "common"
     },
     {
-     "key": "Romeo and Juliet",
-     "q": "Romeo and Juliet",
-     "a": "Shakespeare",
+     "key": "Little Women",
+     "q": "Little Women",
+     "a": "Alcott",
      "tier": "common"
     },
     {
-     "key": "Things Fall Apart",
-     "q": "Things Fall Apart",
-     "a": "Achebe",
+     "key": "Jane Eyre",
+     "q": "Jane Eyre",
+     "a": "Charlotte Brontë",
      "tier": "medium"
     },
     {
-     "key": "Dead Souls",
-     "q": "Dead Souls",
-     "a": "Gogol",
+     "key": "Go Tell It on the Mountain",
+     "q": "Go Tell It on the Mountain",
+     "a": "Baldwin",
      "tier": "hard"
     },
     {
-     "key": "Crime and Punishment",
-     "q": "Crime and Punishment",
-     "a": "Dostoevsky",
+     "key": "Beloved",
+     "q": "Beloved",
+     "a": "Morrison",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Dead Souls",
-    "Crime and Punishment"
+    "Go Tell It on the Mountain",
+    "Beloved"
    ],
-   "hard": "Dead Souls"
+   "hard": "Go Tell It on the Mountain"
   },
   {
    "date": "2027-10-24",
@@ -13167,41 +13167,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Robinson Crusoe",
-     "q": "Robinson Crusoe",
-     "a": "Defoe",
+     "key": "The Great Gatsby",
+     "q": "The Great Gatsby",
+     "a": "Fitzgerald",
      "tier": "common"
     },
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "All Quiet on the Western Front",
+     "q": "All Quiet on the Western Front",
+     "a": "Remarque",
      "tier": "common"
     },
     {
-     "key": "Madame Bovary",
-     "q": "Madame Bovary",
-     "a": "Flaubert",
+     "key": "A Doll’s House",
+     "q": "A Doll’s House",
+     "a": "Ibsen",
      "tier": "medium"
     },
     {
-     "key": "Naked Lunch",
-     "q": "Naked Lunch",
-     "a": "Burroughs",
+     "key": "Dead Souls",
+     "q": "Dead Souls",
+     "a": "Gogol",
      "tier": "hard"
     },
     {
-     "key": "Catch-22",
-     "q": "Catch-22",
-     "a": "Heller",
+     "key": "The Master and Margarita",
+     "q": "The Master and Margarita",
+     "a": "Bulgakov",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Naked Lunch",
-    "Catch-22"
+    "Dead Souls",
+    "The Master and Margarita"
    ],
-   "hard": "Naked Lunch"
+   "hard": "Dead Souls"
   },
   {
    "date": "2027-10-28",
@@ -13255,41 +13255,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Raven",
-     "q": "The Raven",
-     "a": "Poe",
+     "key": "Robinson Crusoe",
+     "q": "Robinson Crusoe",
+     "a": "Defoe",
      "tier": "common"
     },
     {
-     "key": "The Hobbit",
-     "q": "The Hobbit",
-     "a": "Tolkien",
+     "key": "The Grapes of Wrath",
+     "q": "The Grapes of Wrath",
+     "a": "Steinbeck",
      "tier": "common"
     },
     {
-     "key": "The Aeneid",
-     "q": "The Aeneid",
-     "a": "Virgil",
+     "key": "Madame Bovary",
+     "q": "Madame Bovary",
+     "a": "Flaubert",
      "tier": "medium"
     },
     {
-     "key": "Père Goriot",
-     "q": "Père Goriot",
-     "a": "Balzac",
+     "key": "The God of Small Things",
+     "q": "The God of Small Things",
+     "a": "Roy",
      "tier": "hard"
     },
     {
-     "key": "Les Misérables",
-     "q": "Les Misérables",
-     "a": "Hugo",
+     "key": "Midnight’s Children",
+     "q": "Midnight’s Children",
+     "a": "Rushdie",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Père Goriot",
-    "Les Misérables"
+    "The God of Small Things",
+    "Midnight’s Children"
    ],
-   "hard": "Père Goriot"
+   "hard": "The God of Small Things"
   },
   {
    "date": "2027-10-30",
@@ -13607,15 +13607,15 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Odyssey",
-     "q": "The Odyssey",
-     "a": "Homer",
+     "key": "Treasure Island",
+     "q": "Treasure Island",
+     "a": "Stevenson",
      "tier": "common"
     },
     {
-     "key": "To Kill a Mockingbird",
-     "q": "To Kill a Mockingbird",
-     "a": "Harper Lee",
+     "key": "The Old Man and the Sea",
+     "q": "The Old Man and the Sea",
+     "a": "Hemingway",
      "tier": "common"
     },
     {
@@ -13625,23 +13625,23 @@
      "tier": "medium"
     },
     {
-     "key": "Tess of the d’Urbervilles",
-     "q": "Tess of the d’Urbervilles",
-     "a": "Hardy",
+     "key": "The Magic Mountain",
+     "q": "The Magic Mountain",
+     "a": "Mann",
      "tier": "hard"
     },
     {
-     "key": "The Picture of Dorian Gray",
-     "q": "The Picture of Dorian Gray",
-     "a": "Wilde",
+     "key": "The Metamorphosis",
+     "q": "The Metamorphosis",
+     "a": "Kafka",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Tess of the d’Urbervilles",
-    "The Picture of Dorian Gray"
+    "The Magic Mountain",
+    "The Metamorphosis"
    ],
-   "hard": "Tess of the d’Urbervilles"
+   "hard": "The Magic Mountain"
   },
   {
    "date": "2027-11-07",
@@ -14179,41 +14179,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Dracula",
-     "q": "Dracula",
-     "a": "Stoker",
+     "key": "Pride and Prejudice",
+     "q": "Pride and Prejudice",
+     "a": "Austen",
      "tier": "common"
     },
     {
-     "key": "1984",
-     "q": "1984",
-     "a": "Orwell",
+     "key": "Frankenstein",
+     "q": "Frankenstein",
+     "a": "Mary Shelley",
      "tier": "common"
     },
     {
-     "key": "Norwegian Wood",
-     "q": "Norwegian Wood",
-     "a": "Murakami",
+     "key": "Ulysses",
+     "q": "Ulysses",
+     "a": "Joyce",
      "tier": "medium"
     },
     {
-     "key": "The Second Sex",
-     "q": "The Second Sex",
-     "a": "de Beauvoir",
+     "key": "Their Eyes Were Watching God",
+     "q": "Their Eyes Were Watching God",
+     "a": "Hurston",
      "tier": "hard"
     },
     {
-     "key": "The Stranger",
-     "q": "The Stranger",
-     "a": "Camus",
+     "key": "Beloved",
+     "q": "Beloved",
+     "a": "Morrison",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The Second Sex",
-    "The Stranger"
+    "Their Eyes Were Watching God",
+    "Beloved"
    ],
-   "hard": "The Second Sex"
+   "hard": "Their Eyes Were Watching God"
   },
   {
    "date": "2027-11-20",
@@ -14267,41 +14267,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Lord of the Flies",
-     "q": "Lord of the Flies",
-     "a": "Golding",
+     "key": "Inferno",
+     "q": "Inferno",
+     "a": "Dante",
      "tier": "common"
     },
     {
-     "key": "Pride and Prejudice",
-     "q": "Pride and Prejudice",
-     "a": "Austen",
+     "key": "Don Quixote",
+     "q": "Don Quixote",
+     "a": "Cervantes",
      "tier": "common"
     },
     {
-     "key": "Slaughterhouse-Five",
-     "q": "Slaughterhouse-Five",
-     "a": "Vonnegut",
+     "key": "Les Misérables",
+     "q": "Les Misérables",
+     "a": "Hugo",
      "tier": "medium"
     },
     {
-     "key": "Their Eyes Were Watching God",
-     "q": "Their Eyes Were Watching God",
-     "a": "Hurston",
+     "key": "The Leopard",
+     "q": "The Leopard",
+     "a": "Lampedusa",
      "tier": "hard"
     },
     {
-     "key": "Invisible Man",
-     "q": "Invisible Man",
-     "a": "Ellison",
+     "key": "The Name of the Rose",
+     "q": "The Name of the Rose",
+     "a": "Eco",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Their Eyes Were Watching God",
-    "Invisible Man"
+    "The Leopard",
+    "The Name of the Rose"
    ],
-   "hard": "Their Eyes Were Watching God"
+   "hard": "The Leopard"
   },
   {
    "date": "2027-11-22",
@@ -14355,41 +14355,41 @@
    "mode": "family",
    "pairs": [
     {
+     "key": "1984",
+     "q": "1984",
+     "a": "Orwell",
+     "tier": "common"
+    },
+    {
      "key": "Oliver Twist",
      "q": "Oliver Twist",
      "a": "Dickens",
      "tier": "common"
     },
     {
-     "key": "Robinson Crusoe",
-     "q": "Robinson Crusoe",
-     "a": "Defoe",
-     "tier": "common"
-    },
-    {
-     "key": "Ulysses",
-     "q": "Ulysses",
-     "a": "Joyce",
+     "key": "Wuthering Heights",
+     "q": "Wuthering Heights",
+     "a": "Emily Brontë",
      "tier": "medium"
     },
     {
-     "key": "Germinal",
-     "q": "Germinal",
-     "a": "Zola",
+     "key": "The Second Sex",
+     "q": "The Second Sex",
+     "a": "de Beauvoir",
      "tier": "hard"
     },
     {
-     "key": "Madame Bovary",
-     "q": "Madame Bovary",
-     "a": "Flaubert",
+     "key": "The Stranger",
+     "q": "The Stranger",
+     "a": "Camus",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Germinal",
-    "Madame Bovary"
+    "The Second Sex",
+    "The Stranger"
    ],
-   "hard": "Germinal"
+   "hard": "The Second Sex"
   },
   {
    "date": "2027-11-24",
@@ -14575,41 +14575,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Old Man and the Sea",
-     "q": "The Old Man and the Sea",
-     "a": "Hemingway",
+     "key": "Pippi Longstocking",
+     "q": "Pippi Longstocking",
+     "a": "Lindgren",
      "tier": "common"
     },
     {
-     "key": "Frankenstein",
-     "q": "Frankenstein",
-     "a": "Mary Shelley",
+     "key": "Brave New World",
+     "q": "Brave New World",
+     "a": "Huxley",
      "tier": "common"
     },
     {
-     "key": "On the Road",
-     "q": "On the Road",
-     "a": "Kerouac",
+     "key": "The Count of Monte Cristo",
+     "q": "The Count of Monte Cristo",
+     "a": "Dumas",
      "tier": "medium"
     },
     {
-     "key": "Native Son",
-     "q": "Native Son",
-     "a": "Wright",
+     "key": "Fathers and Sons",
+     "q": "Fathers and Sons",
+     "a": "Turgenev",
      "tier": "hard"
     },
     {
-     "key": "Beloved",
-     "q": "Beloved",
-     "a": "Morrison",
+     "key": "Anna Karenina",
+     "q": "Anna Karenina",
+     "a": "Tolstoy",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Native Son",
-    "Beloved"
+    "Fathers and Sons",
+    "Anna Karenina"
    ],
-   "hard": "Native Son"
+   "hard": "Fathers and Sons"
   },
   {
    "date": "2027-11-29",
@@ -14663,41 +14663,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Little Women",
-     "q": "Little Women",
-     "a": "Alcott",
+     "key": "Romeo and Juliet",
+     "q": "Romeo and Juliet",
+     "a": "Shakespeare",
      "tier": "common"
     },
     {
-     "key": "Brave New World",
-     "q": "Brave New World",
-     "a": "Huxley",
+     "key": "To Kill a Mockingbird",
+     "q": "To Kill a Mockingbird",
+     "a": "Harper Lee",
      "tier": "common"
     },
     {
-     "key": "Anna Karenina",
-     "q": "Anna Karenina",
-     "a": "Tolstoy",
+     "key": "Crime and Punishment",
+     "q": "Crime and Punishment",
+     "a": "Dostoevsky",
      "tier": "medium"
     },
     {
-     "key": "The Castle of Otranto",
-     "q": "The Castle of Otranto",
-     "a": "Walpole",
+     "key": "Native Son",
+     "q": "Native Son",
+     "a": "Wright",
      "tier": "hard"
     },
     {
-     "key": "The Picture of Dorian Gray",
-     "q": "The Picture of Dorian Gray",
-     "a": "Wilde",
+     "key": "Invisible Man",
+     "q": "Invisible Man",
+     "a": "Ellison",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The Castle of Otranto",
-    "The Picture of Dorian Gray"
+    "Native Son",
+    "Invisible Man"
    ],
-   "hard": "The Castle of Otranto"
+   "hard": "Native Son"
   },
   {
    "date": "2027-12-01",
@@ -14795,41 +14795,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Raven",
-     "q": "The Raven",
-     "a": "Poe",
+     "key": "Treasure Island",
+     "q": "Treasure Island",
+     "a": "Stevenson",
      "tier": "common"
     },
     {
-     "key": "The Catcher in the Rye",
-     "q": "The Catcher in the Rye",
-     "a": "Salinger",
+     "key": "The Grapes of Wrath",
+     "q": "The Grapes of Wrath",
+     "a": "Steinbeck",
      "tier": "common"
     },
     {
-     "key": "The Count of Monte Cristo",
-     "q": "The Count of Monte Cristo",
-     "a": "Dumas",
+     "key": "Slaughterhouse-Five",
+     "q": "Slaughterhouse-Five",
+     "a": "Vonnegut",
      "tier": "medium"
     },
     {
-     "key": "The Sound and the Fury",
-     "q": "The Sound and the Fury",
-     "a": "Faulkner",
+     "key": "We",
+     "q": "We",
+     "a": "Zamyatin",
      "tier": "hard"
     },
     {
-     "key": "The Metamorphosis",
-     "q": "The Metamorphosis",
-     "a": "Kafka",
+     "key": "The Handmaid’s Tale",
+     "q": "The Handmaid’s Tale",
+     "a": "Atwood",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "The Sound and the Fury",
-    "The Metamorphosis"
+    "We",
+    "The Handmaid’s Tale"
    ],
-   "hard": "The Sound and the Fury"
+   "hard": "We"
   },
   {
    "date": "2027-12-04",
@@ -15015,41 +15015,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "1984",
-     "q": "1984",
-     "a": "Orwell",
+     "key": "Robinson Crusoe",
+     "q": "Robinson Crusoe",
+     "a": "Defoe",
      "tier": "common"
     },
     {
-     "key": "Romeo and Juliet",
-     "q": "Romeo and Juliet",
-     "a": "Shakespeare",
+     "key": "Fahrenheit 451",
+     "q": "Fahrenheit 451",
+     "a": "Bradbury",
      "tier": "common"
     },
     {
-     "key": "Jane Eyre",
-     "q": "Jane Eyre",
-     "a": "Charlotte Brontë",
+     "key": "One Hundred Years of Solitude",
+     "q": "One Hundred Years of Solitude",
+     "a": "García Márquez",
      "tier": "medium"
     },
     {
-     "key": "Antigone",
-     "q": "Antigone",
-     "a": "Sophocles",
+     "key": "Gitanjali",
+     "q": "Gitanjali",
+     "a": "Tagore",
      "tier": "hard"
     },
     {
-     "key": "The Aeneid",
-     "q": "The Aeneid",
-     "a": "Virgil",
+     "key": "Midnight’s Children",
+     "q": "Midnight’s Children",
+     "a": "Rushdie",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Antigone",
-    "The Aeneid"
+    "Gitanjali",
+    "Midnight’s Children"
    ],
-   "hard": "Antigone"
+   "hard": "Gitanjali"
   },
   {
    "date": "2027-12-09",
@@ -15235,41 +15235,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "The Grapes of Wrath",
-     "q": "The Grapes of Wrath",
-     "a": "Steinbeck",
+     "key": "All Quiet on the Western Front",
+     "q": "All Quiet on the Western Front",
+     "a": "Remarque",
      "tier": "common"
     },
     {
-     "key": "Oliver Twist",
-     "q": "Oliver Twist",
-     "a": "Dickens",
+     "key": "Pride and Prejudice",
+     "q": "Pride and Prejudice",
+     "a": "Austen",
      "tier": "common"
     },
     {
-     "key": "Crime and Punishment",
-     "q": "Crime and Punishment",
-     "a": "Dostoevsky",
+     "key": "The Picture of Dorian Gray",
+     "q": "The Picture of Dorian Gray",
+     "a": "Wilde",
      "tier": "medium"
     },
     {
-     "key": "Nausea",
-     "q": "Nausea",
-     "a": "Sartre",
+     "key": "Père Goriot",
+     "q": "Père Goriot",
+     "a": "Balzac",
      "tier": "hard"
     },
     {
-     "key": "The Stranger",
-     "q": "The Stranger",
-     "a": "Camus",
+     "key": "Les Misérables",
+     "q": "Les Misérables",
+     "a": "Hugo",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Nausea",
-    "The Stranger"
+    "Père Goriot",
+    "Les Misérables"
    ],
-   "hard": "Nausea"
+   "hard": "Père Goriot"
   },
   {
    "date": "2027-12-14",
@@ -15367,41 +15367,41 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Moby-Dick",
-     "q": "Moby-Dick",
-     "a": "Melville",
+     "key": "Oliver Twist",
+     "q": "Oliver Twist",
+     "a": "Dickens",
      "tier": "common"
     },
     {
-     "key": "The Old Man and the Sea",
-     "q": "The Old Man and the Sea",
-     "a": "Hemingway",
+     "key": "The Catcher in the Rye",
+     "q": "The Catcher in the Rye",
+     "a": "Salinger",
      "tier": "common"
     },
     {
-     "key": "Les Misérables",
-     "q": "Les Misérables",
-     "a": "Hugo",
+     "key": "Ulysses",
+     "q": "Ulysses",
+     "a": "Joyce",
      "tier": "medium"
     },
     {
-     "key": "Naked Lunch",
-     "q": "Naked Lunch",
-     "a": "Burroughs",
+     "key": "The Magic Mountain",
+     "q": "The Magic Mountain",
+     "a": "Mann",
      "tier": "hard"
     },
     {
-     "key": "Slaughterhouse-Five",
-     "q": "Slaughterhouse-Five",
-     "a": "Vonnegut",
+     "key": "Faust",
+     "q": "Faust",
+     "a": "Goethe",
      "tier": "medium"
     }
    ],
    "contenders": [
-    "Naked Lunch",
-    "Slaughterhouse-Five"
+    "The Magic Mountain",
+    "Faust"
    ],
-   "hard": "Naked Lunch"
+   "hard": "The Magic Mountain"
   },
   {
    "date": "2027-12-17",
@@ -15807,9 +15807,9 @@
    "mode": "family",
    "pairs": [
     {
-     "key": "Little Women",
-     "q": "Little Women",
-     "a": "Alcott",
+     "key": "The Hobbit",
+     "q": "The Hobbit",
+     "a": "Tolkien",
      "tier": "common"
     },
     {
@@ -15819,15 +15819,15 @@
      "tier": "common"
     },
     {
-     "key": "Things Fall Apart",
-     "q": "Things Fall Apart",
-     "a": "Achebe",
+     "key": "A Doll’s House",
+     "q": "A Doll’s House",
+     "a": "Ibsen",
      "tier": "medium"
     },
     {
-     "key": "Native Son",
-     "q": "Native Son",
-     "a": "Wright",
+     "key": "Go Tell It on the Mountain",
+     "q": "Go Tell It on the Mountain",
+     "a": "Baldwin",
      "tier": "hard"
     },
     {
@@ -15838,10 +15838,10 @@
     }
    ],
    "contenders": [
-    "Native Son",
+    "Go Tell It on the Mountain",
     "Invisible Man"
    ],
-   "hard": "Native Son"
+   "hard": "Go Tell It on the Mountain"
   },
   {
    "date": "2027-12-27",
