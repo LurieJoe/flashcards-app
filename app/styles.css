@@ -836,7 +836,7 @@ main {
 .deck-swipe {
   position: relative;
   z-index: 1;
-  transition: transform 0.18s ease;
+  transition: transform 0.18s ease, padding-right 0.18s ease;
   will-change: transform;
 }
 .deck-actions {
@@ -861,9 +861,24 @@ main {
 .deck-hide-btn { background: var(--danger); }
 .deck-row.revealed .deck-swipe { transform: translateX(-176px); }
 .deck-row:has(.deck-edit-btn).revealed .deck-swipe { transform: translateX(-234px); }
+/* Touch swipes the row aside to uncover the buttons. A mouse shouldn't:
+   sliding the whole row carries the reorder handle and the deck name off the
+   left edge, so you hover a deck and can no longer tell which one it is.
+   Here the row stays put and simply makes room on the right instead.
+   .revealed is excluded so a swipe on a hybrid touchscreen laptop still
+   behaves like a swipe. */
 @media (hover: hover) {
-  .deck-row:hover .deck-swipe { transform: translateX(-176px); }
-  .deck-row:has(.deck-edit-btn):hover .deck-swipe { transform: translateX(-234px); }
+  .deck-row:hover:not(.revealed) .deck-swipe { padding-right: 176px; }
+  .deck-row:has(.deck-edit-btn):hover:not(.revealed) .deck-swipe { padding-right: 234px; }
+  /* Lift the buttons above the row content so they stay clickable. */
+  .deck-row:hover:not(.revealed) .deck-actions { z-index: 2; }
+  /* With less room the name would wrap and jolt the row taller, so clip it
+     instead. The full name stays available as a tooltip. */
+  .deck-row:hover:not(.revealed) .deck-item-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 /* Individual card manager */

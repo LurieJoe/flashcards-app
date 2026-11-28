@@ -2,7 +2,7 @@
 
 /* App version — keep in sync with the service-worker CACHE name.
    Shown at the bottom of Settings so you can confirm which build is running. */
-const APP_VERSION = 'v69';
+const APP_VERSION = 'v70';
 
 /* ============================================================
    Storage model (multi-deck)
@@ -1160,6 +1160,9 @@ function renderDeckList() {
     const text = document.createElement('span');
     text.className = 'deck-item-name';
     text.textContent = d.name;
+    /* Hovering makes room for the action buttons, which can clip a long name,
+     * so keep the whole thing reachable as a tooltip. */
+    text.title = d.name;
 
     const count = document.createElement('span');
     count.className = 'deck-item-count';
@@ -4562,7 +4565,7 @@ if ('serviceWorker' in navigator) {
     document.getElementById('update-ready-restart').addEventListener('click', () => {
       if (!waitingWorker) return;
       updateRequested = true;
-      waitingWorker.postMessage('activate-v69');
+      waitingWorker.postMessage('activate-v70');
     });
     document.getElementById('update-ready-later').addEventListener('click', hideUpdateReady);
   }
