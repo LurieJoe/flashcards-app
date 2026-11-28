@@ -363,8 +363,8 @@
   function shareText() {
     const score = state.locked.size === 5 ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
     const title = state.isPreview
-      ? `\u{1F9E9} Matchdle preview  ${score}`
-      : `\u{1F9E9} Matchdle #${state.dayNumber}  ${score}`;
+      ? `\u{1F422} Matchdle preview  ${score}`
+      : `\u{1F422} Matchdle #${state.dayNumber}  ${score}`;
     return [title, state.puzzle.deckLabel, shareGrid(), 'flashcardflurry.com/matchdle'].join('\n');
   }
 
