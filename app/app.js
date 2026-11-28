@@ -2,7 +2,7 @@
 
 /* App version — keep in sync with the service-worker CACHE name.
    Shown at the bottom of Settings so you can confirm which build is running. */
-const APP_VERSION = 'v71';
+const APP_VERSION = 'v72';
 
 /* ============================================================
    Storage model (multi-deck)
@@ -3775,6 +3775,42 @@ function backupCounts(registry, storage) {
   return { profiles: registry.profiles.length, decks, cards };
 }
 
+/* Matchdle keeps its streak outside the per-profile namespace, so the backup
+ * used to carry every deck to a new device and silently drop the streak.
+ *
+ * This rides along as an OPTIONAL field at backup version 1 rather than a new
+ * version, because restore asserts version === BACKUP_VERSION exactly: bumping
+ * it would make this build reject every backup already sitting in people's
+ * files. Old builds reading a new file ignore what they don't know.
+ *
+ * Per-day board state (matchdle:2027-01-01) is deliberately left out -- it is
+ * today's half-finished puzzle, not something worth moving. */
+const GAME_PREFIX = 'matchdle:';
+const GAME_DAY_KEY = /^matchdle:\d{4}-\d{2}-\d{2}$/;
+
+function collectGameStorage() {
+  const out = Object.create(null);
+  try {
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (!key || !key.startsWith(GAME_PREFIX) || GAME_DAY_KEY.test(key)) continue;
+      out[key] = localStorage.getItem(key);
+    }
+  } catch { /* private mode: nothing to carry */ }
+  return out;
+}
+
+function clearGameStorage() {
+  try {
+    const keys = [];
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (key && key.startsWith(GAME_PREFIX) && !GAME_DAY_KEY.test(key)) keys.push(key);
+    }
+    keys.forEach(key => localStorage.removeItem(key));
+  } catch { /* ignore */ }
+}
+
 function createFullBackup() {
   save();
   saveProfiles();
@@ -3791,6 +3827,7 @@ function createFullBackup() {
     appVersion: APP_VERSION,
     profiles: registry,
     storage,
+    games: collectGameStorage(),
     counts: backupCounts(registry, storage),
   };
 }
@@ -4057,6 +4094,10 @@ function replaceFromBackup(backup) {
   storageTransaction(() => {
     clearManagedStorage();
     applyManagedStorage(backupStorageEntries(backup));
+    if (backup.games && Object.keys(backup.games).length) {
+      clearGameStorage();
+      applyManagedStorage(backup.games);
+    }
   });
 }
 
@@ -4075,6 +4116,11 @@ function mergeFromBackup(backup) {
       }
     }
     localStorage.setItem(PROFILES_KEY, JSON.stringify(merged));
+    /* Merge adds, it never overwrites -- restoring alongside an existing
+     * streak must not cost you the one you are standing on. */
+    for (const [key, value] of Object.entries(backup.games || {})) {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+    }
   });
 }
 
@@ -4595,7 +4641,7 @@ if ('serviceWorker' in navigator) {
     document.getElementById('update-ready-restart').addEventListener('click', () => {
       if (!waitingWorker) return;
       updateRequested = true;
-      waitingWorker.postMessage('activate-v71');
+      waitingWorker.postMessage('activate-v72');
     });
     document.getElementById('update-ready-later').addEventListener('click', hideUpdateReady);
   }

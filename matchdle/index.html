@@ -215,6 +215,44 @@
   }
   .md-dist-bar.mine { box-shadow: 0 0 0 2px var(--text); }
   .md-dist-label.mine { color: var(--text); font-weight: 800; }
+
+  /* ---- Settings ---- */
+  .md-head { flex-wrap: wrap; }
+  .md-set { margin-bottom: 16px; }
+  .md-set-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: calc(13px * var(--fscale));
+  }
+  .md-set-control {
+    width: 100%;
+    padding: 9px 11px;
+    border: 2px solid var(--surface-2);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: calc(14px * var(--fscale));
+  }
+  .md-set-note {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: calc(12px * var(--fscale));
+  }
+  .md-set-check { display: block; margin-bottom: 12px; }
+  .md-set-shared { margin: 16px 0 18px; }
+
+  .md-move { margin-top: 4px; padding-top: 16px; border-top: 2px solid var(--surface-2); }
+  .md-move-btn { width: 100%; margin-top: 8px; }
+  .md-move-text {
+    margin-top: 8px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: calc(12px * var(--fscale));
+    resize: vertical;
+    word-break: break-all;
+  }
+  .md-import-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -235,6 +273,8 @@
       <h1 class="md-title">Matchdle</h1>
       <div class="md-head-right">
         <div class="md-tries" id="tries" aria-label="Tries remaining"></div>
+        <button class="md-icon-btn" id="settings-btn" type="button"
+                aria-label="Settings">⚙</button>
         <button class="md-icon-btn" id="stats-btn" type="button"
                 aria-label="Statistics">▤</button>
         <button class="md-icon-btn" id="help-btn" type="button"
@@ -276,11 +316,69 @@
 
       <p class="md-modal-note">A new puzzle, and a new theme, every day.</p>
 
-      <label class="md-modal-pref">
+      <button class="md-btn md-modal-go" id="help-play" type="button">Play</button>
+    </dialog>
+
+    <dialog class="md-modal" id="settings-modal" aria-labelledby="settings-title">
+      <div class="md-modal-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="md-icon-btn" id="settings-close" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="md-set">
+        <label class="md-set-label" for="set-theme">Theme</label>
+        <select class="md-set-control" id="set-theme">
+          <option value="system">Match my device</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="md-set-note">Just for Matchdle. Flashcard Flurry keeps its own.</p>
+      </div>
+
+      <div class="md-set">
+        <label class="md-set-label" for="set-font">Text size</label>
+        <select class="md-set-control" id="set-font">
+          <option value="small">Small</option>
+          <option value="default">Default</option>
+          <option value="large">Large</option>
+          <option value="xl">Extra large</option>
+        </select>
+      </div>
+
+      <label class="md-set-check">
+        <input type="checkbox" id="set-contrast" /> Higher contrast
+      </label>
+
+      <label class="md-set-check">
         <input type="checkbox" id="cb-help" /> Colorblind-friendly squares
       </label>
 
-      <button class="md-btn md-modal-go" id="help-play" type="button">Play</button>
+      <p class="md-set-note md-set-shared">Text size, contrast, and colors are
+        shared with Flashcard Flurry, so you only set them once.</p>
+
+      <div class="md-set md-move">
+        <span class="md-set-label">New phone or browser?</span>
+        <button class="md-btn secondary md-move-btn" id="move-streak" type="button">Move my streak</button>
+        <div id="move-out" hidden>
+          <p class="md-set-note">Open this link on the other device. Your streak
+            travels in the link itself — nothing is uploaded anywhere.</p>
+          <textarea class="md-set-control md-move-text" id="move-link" rows="3" readonly></textarea>
+          <button class="md-btn secondary md-move-btn" id="move-copy" type="button">Copy link</button>
+        </div>
+      </div>
+
+      <button class="md-btn md-modal-go" id="settings-done" type="button">Done</button>
+    </dialog>
+
+    <dialog class="md-modal" id="import-modal" aria-labelledby="import-title">
+      <div class="md-modal-head">
+        <h2 id="import-title">Bring over your streak?</h2>
+      </div>
+      <p class="md-set-note" id="import-compare"></p>
+      <div class="md-import-actions">
+        <button class="md-btn" id="import-yes" type="button">Use it</button>
+        <button class="md-btn secondary" id="import-no" type="button">Keep this device’s</button>
+      </div>
     </dialog>
 
     <dialog class="md-modal" id="stats-modal" aria-labelledby="stats-title">

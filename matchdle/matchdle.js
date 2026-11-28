@@ -312,9 +312,9 @@
   }
   function palette() { return colorblindOn() ? PALETTES.colorblind : PALETTES.normal; }
 
-  /* The preference lives in How to play, where a player looks for settings.
-   * It is mirrored on the results card because that is where you are when you
-   * notice the squares are hard to read. One setter keeps the two in step. */
+  /* The preference lives in Settings, and is mirrored on the results card
+   * because that is where you are when you notice the squares are hard to
+   * read. One setter keeps every copy in step. */
   function setColorblind(on) {
     if (window.MDPrefs) window.MDPrefs.set('pref.colorblind', on ? '1' : '0');
     for (const box of document.querySelectorAll('.md-cb-toggle')) box.checked = on;
@@ -327,6 +327,114 @@
     helpBox.classList.add('md-cb-toggle');
     helpBox.checked = colorblindOn();
     helpBox.addEventListener('change', () => setColorblind(helpBox.checked));
+  }
+
+  /* Settings. prefs.js draws the line: theme is a look, so a local choice here
+   * overrides the study app's -- someone can want a dark puzzle and a light
+   * study app. Text size and contrast are accessibility, so they're one shared
+   * setting with no local override; a person's eyes don't change between
+   * pages. The controls below follow that split exactly. */
+  const settingsModal = $('settings-modal');
+  if (settingsModal && window.MDPrefs) {
+    const P = window.MDPrefs;
+    const themeSel = $('set-theme');
+    const fontSel = $('set-font');
+    const contrastBox = $('set-contrast');
+
+    function loadSettings() {
+      if (themeSel) themeSel.value = P.getLook('theme', 'system');
+      if (fontSel) fontSel.value = P.get('pref.font', 'default');
+      if (contrastBox) contrastBox.checked = P.bool('pref.highContrast', false);
+      const box = $('cb-help');
+      if (box) box.checked = colorblindOn();
+    }
+
+    themeSel?.addEventListener('change', () => {
+      P.setLook('theme', themeSel.value);
+      P.apply();
+    });
+    fontSel?.addEventListener('change', () => {
+      P.set('pref.font', fontSel.value);
+      P.apply();
+      /* Tile sizes are measured against the font scale, so redraw the board
+       * rather than leaving it laid out for the old size. */
+      if (state.puzzle) draw();
+    });
+    contrastBox?.addEventListener('change', () => {
+      P.set('pref.highContrast', contrastBox.checked ? '1' : '0');
+      P.apply();
+    });
+
+    const openSettings = () => {
+      if (settingsModal.open) return;
+      loadSettings();
+      if (typeof settingsModal.showModal === 'function') settingsModal.showModal();
+      else settingsModal.setAttribute('open', '');
+    };
+    const closeSettings = () => {
+      if (typeof settingsModal.close === 'function') settingsModal.close();
+      else settingsModal.removeAttribute('open');
+    };
+    $('settings-btn')?.addEventListener('click', openSettings);
+    $('settings-close')?.addEventListener('click', closeSettings);
+    $('settings-done')?.addEventListener('click', closeSettings);
+    settingsModal.addEventListener('click', e => { if (e.target === settingsModal) closeSettings(); });
+
+    /* Hand the streak to another device as a link. */
+    const moveOut = $('move-out');
+    $('move-streak')?.addEventListener('click', () => {
+      $('move-link').value = transferLink();
+      moveOut.hidden = false;
+      $('move-link').select();
+    });
+    $('move-copy')?.addEventListener('click', async () => {
+      const btn = $('move-copy');
+      try {
+        await navigator.clipboard.writeText($('move-link').value);
+        btn.textContent = 'Copied';
+      } catch {
+        /* Clipboard access can be refused; the text is selectable either way. */
+        $('move-link').select();
+        btn.textContent = 'Select and copy';
+      }
+      setTimeout(() => { btn.textContent = 'Copy link'; }, 2000);
+    });
+
+    window.MDSettings = { open: openSettings };
+  }
+
+  /* Receiving end of a move. Always ask -- arriving with a link shouldn't
+   * silently overwrite a streak the player is standing on. */
+  function offerImport(incoming) {
+    const modal = $('import-modal');
+    const here = statsStore.read();
+    const strip = () => history.replaceState(null, '', location.pathname);
+
+    if (!modal) { strip(); return; }
+
+    const describe = st => st.played
+      ? `${st.played} played, best streak ${st.maxStreak}`
+      : 'nothing yet';
+    $('import-compare').textContent =
+      `That link carries ${describe(incoming)}. This device has ${describe(here)}. ` +
+      `Using the link replaces what's here.`;
+
+    const close = () => {
+      strip();
+      if (typeof modal.close === 'function') modal.close();
+      else modal.removeAttribute('open');
+    };
+    $('import-yes')?.addEventListener('click', () => {
+      statsStore.write(incoming);
+      close();
+      /* Repaint whatever is already on screen with the new numbers. */
+      const body = $('stats-body');
+      if (body && body.firstChild) body.replaceChildren(statsNode(statsStore.read()));
+    }, { once: true });
+    $('import-no')?.addEventListener('click', close, { once: true });
+
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
   }
 
   /* How to play. Opens by itself the first time someone lands here, and from
@@ -503,6 +611,53 @@
 
   /* `mine` highlights the row for the game just finished, the way Wordle
    * marks your score in its distribution. The stats dialog passes none. */
+  /* ---- Moving a streak between devices ----
+   *
+   * Flashcard Flurry has no accounts and no server, and a streak isn't worth
+   * giving that up for. Instead the whole stats blob -- a handful of numbers --
+   * packs into a link you send yourself. Nothing leaves the device except the
+   * text the player copies.
+   *
+   * Yes, a determined person could hand-craft a 900-day streak. There is no
+   * leaderboard, so there is nothing to win by lying to yourself. */
+  const TRANSFER_V = 1;
+
+  function encodeStats(st) {
+    const packed = [TRANSFER_V, st.played, st.wins, st.streak, st.maxStreak,
+                    st.lastWonDay, st.lastFinishedDay, ...st.dist];
+    /* base64url so it survives being pasted into a chat, a mail client, or an
+     * address bar without anything re-encoding it. */
+    return btoa(JSON.stringify(packed))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeStats(text) {
+    try {
+      const raw = String(text).trim();
+      /* Accept a whole link or the bare code, since people paste both. */
+      const token = raw.includes('s=') ? raw.split('s=').pop().split(/[&#\s]/)[0] : raw;
+      const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+      const packed = JSON.parse(atob(b64));
+      if (!Array.isArray(packed) || packed[0] !== TRANSFER_V || packed.length !== 11) return null;
+      const n = packed.map(Number);
+      if (n.some(v => !Number.isFinite(v) || v < 0)) return null;
+      const st = {
+        played: n[1], wins: n[2], streak: n[3], maxStreak: n[4],
+        lastWonDay: n[5], lastFinishedDay: n[6], dist: n.slice(7, 11),
+      };
+      /* Reject anything internally impossible rather than storing nonsense. */
+      if (st.wins > st.played) return null;
+      if (st.streak > st.maxStreak) return null;
+      if (st.dist.reduce((a, b) => a + b, 0) > st.played) return null;
+      return st;
+    } catch { return null; }
+  }
+
+  function transferLink() {
+    const base = location.origin + location.pathname;
+    return `${base}?s=${encodeStats(statsStore.read())}`;
+  }
+
   function statsNode(stats, mine) {
     const wrap = document.createElement('div');
     wrap.className = 'md-stats';
@@ -685,6 +840,14 @@
     }
   }
 
+  function maybeImport() {
+    const token = new URLSearchParams(location.search).get('s');
+    if (!token) return;
+    const incoming = decodeStats(token);
+    if (!incoming) { history.replaceState(null, '', location.pathname); return; }
+    offerImport(incoming);
+  }
+
   Promise.all([
     fetch(SCHEDULE_URL).then(r => r.json()),
     fetch(FACTS_URL).then(r => r.json()).catch(() => ({})),
@@ -695,9 +858,13 @@
       let idx = data.schedule.findIndex(p => p.date === key);
       const isPreview = idx < 0;
       const wantsPreview = new URLSearchParams(location.search).has('preview');
-      if (isPreview && !wantsPreview && countdown(data.schedule[0].date)) return;
+      if (isPreview && !wantsPreview && countdown(data.schedule[0].date)) {
+        maybeImport();
+        return;
+      }
       if (isPreview) idx = 0;
       init(data.schedule[idx], idx + 1, isPreview, isPreview ? 'preview:' + data.schedule[idx].date : key);
+      maybeImport();
     })
     .catch(() => { subtitle.textContent = "Couldn't load today's puzzle. Try again in a moment."; });
 })();
