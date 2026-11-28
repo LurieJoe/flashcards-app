@@ -25,6 +25,25 @@
   const FLAG_RE = /^\{\{flag:([A-Za-z]{2})\}\}$/;
 
   const $ = id => document.getElementById(id);
+
+  /* The tester window. ?preview turns it on and this browser remembers it,
+   * so a tester can use the plain link from then on; ?preview=0 turns it off
+   * again, which is how to check what a stranger sees without clearing site
+   * data. It only means anything before LAUNCH -- after that the flag is
+   * cleaned up and the live puzzle is what everybody gets. */
+  const PREVIEW_KEY = 'matchdle:preview';
+  const previewing = (() => {
+    const v = new URLSearchParams(location.search).get('preview');
+    const off = v === '0' || v === 'off';
+    try {
+      if (off) { localStorage.removeItem(PREVIEW_KEY); return false; }
+      if (v !== null) { localStorage.setItem(PREVIEW_KEY, '1'); return true; }
+      return localStorage.getItem(PREVIEW_KEY) === '1';
+    } catch {
+      /* Private mode: the link still works, it just won't be remembered. */
+      return v !== null && !off;
+    }
+  })();
   const board = $('board'), subtitle = $('subtitle'), triesEl = $('tries');
   const submitBtn = $('submit'), clearBtn = $('clear'), resultEl = $('result');
 
@@ -524,9 +543,7 @@
     /* A tester opening help from ?preview should come back to ?preview after
      * the practice round, not to the countdown. */
     const practiceLink = $('help-practice');
-    if (practiceLink && new URLSearchParams(location.search).has('preview')) {
-      practiceLink.href = '?preview&practice=1';
-    }
+    if (practiceLink && previewing) practiceLink.href = '?preview&practice=1';
 
     window.MDHelp = { open, seen };
   }
@@ -913,7 +930,7 @@
       const back = document.createElement('a');
       /* Keep a tester inside the tester window; everyone else goes to the
        * live page, which before launch is the countdown. */
-      back.href = new URLSearchParams(location.search).has('preview') ? './?preview' : './';
+      back.href = previewing ? './?preview' : './';
       back.textContent = 'Play the real one';
       p.appendChild(back);
       resultEl.appendChild(p);
@@ -948,12 +965,14 @@
 
       const key = todayKey();
       const beforeLaunch = key < LAUNCH;
+      /* Nothing to remember once the real puzzles start. */
+      if (!beforeLaunch) { try { localStorage.removeItem(PREVIEW_KEY); } catch { /* ignore */ } }
 
       /* Before launch the puzzle sits behind a countdown, so nobody stumbles
        * onto day one early. ?preview is the tester link: it walks the same
        * dated schedule, so testers get a different puzzle every day instead
        * of day one over and over. */
-      if (beforeLaunch && !params.has('preview') && countdown(LAUNCH)) {
+      if (beforeLaunch && !previewing && countdown(LAUNCH)) {
         maybeImport();
         return;
       }

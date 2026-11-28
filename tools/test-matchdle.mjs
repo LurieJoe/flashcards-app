@@ -110,6 +110,49 @@ test('the tester link plays the puzzle scheduled for that day', async () => {
   } finally { done(); }
 });
 
+test('the tester link is remembered, so the plain link works after it', async () => {
+  /* One ?preview visit, then the bare URL from the nav or a bookmark. */
+  const first = await boot({ date: '2026-12-10', search: '?preview' });
+  const remembered = first.w.localStorage.getItem('matchdle:preview');
+  first.done();
+  assert.equal(remembered, '1', '?preview did not stick');
+
+  const { w, done } = await boot({ date: '2026-12-11', seed: { 'matchdle:preview': '1' } });
+  try {
+    assert.ok(!shown($(w, 'soon')), 'a remembered tester still got the countdown');
+    assert.equal(tiles(w).length, 10);
+    assert.match($(w, 'subtitle').textContent, new RegExp(deckOn('2026-12-11')));
+  } finally { done(); }
+});
+
+test('?preview=0 puts a tester back on the countdown', async () => {
+  const { w, done } = await boot({
+    date: '2026-12-11', search: '?preview=0', seed: { 'matchdle:preview': '1' },
+  });
+  try {
+    assert.ok(shown($(w, 'soon')), 'preview=0 did not turn the tester window off');
+    assert.equal(tiles(w).length, 0);
+    assert.equal(w.localStorage.getItem('matchdle:preview'), null, 'the flag survived preview=0');
+  } finally { done(); }
+});
+
+test('a stranger with no flag still sees the countdown', async () => {
+  const { w, done } = await boot({ date: '2026-12-11' });
+  try {
+    assert.ok(shown($(w, 'soon')));
+    assert.equal(tiles(w).length, 0, 'the plain link played a puzzle for someone who never opted in');
+  } finally { done(); }
+});
+
+test('the remembered flag is cleaned up once launch has passed', async () => {
+  const { w, done } = await boot({ date: '2027-01-02', seed: { 'matchdle:preview': '1' } });
+  try {
+    assert.equal(w.localStorage.getItem('matchdle:preview'), null, 'the flag outlived launch');
+    assert.equal(noteText(w), null, 'a live day was flagged as a preview');
+    assert.equal(tiles(w).length, 10);
+  } finally { done(); }
+});
+
 test('the tester link gives a different puzzle on a different day', async () => {
   /* The regression this suite exists for: ?preview used to pin to
    * schedule[0], so every tester day was puzzle #1 over again. */
