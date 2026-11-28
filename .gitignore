@@ -1,2 +1,5 @@
 .DS_Store
 *.bak
+
+# Local helper scripts, not part of the site
+*.command

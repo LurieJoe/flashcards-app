@@ -2,7 +2,7 @@
 
 /* App version — keep in sync with the service-worker CACHE name.
    Shown at the bottom of Settings so you can confirm which build is running. */
-const APP_VERSION = 'v68';
+const APP_VERSION = 'v69';
 
 /* ============================================================
    Storage model (multi-deck)
@@ -4562,7 +4562,7 @@ if ('serviceWorker' in navigator) {
     document.getElementById('update-ready-restart').addEventListener('click', () => {
       if (!waitingWorker) return;
       updateRequested = true;
-      waitingWorker.postMessage('activate-v68');
+      waitingWorker.postMessage('activate-v69');
     });
     document.getElementById('update-ready-later').addEventListener('click', hideUpdateReady);
   }
@@ -4591,3 +4591,73 @@ if ('serviceWorker' in navigator) {
     }).catch(() => {});
   });
 }
+
+
+/* ---------- Matchdle practice hand-off ----------
+   Matchdle writes the cards you missed into localStorage (same origin, so this
+   is just a shared drawer) and links here with ?drill=matchdle.
+
+   The round is built from the cards you got wrong on your FIRST try, padded
+   with more from the same deck so it's a real round and not a replay. The deck
+   itself is added too, so "practice this" leaves you with something to come
+   back to rather than a one-off. */
+
+(function initMatchdleDrill() {
+  const KEY = 'flashcards.matchdle.drill.v1';
+  let params;
+  try { params = new URLSearchParams(location.search); } catch { return; }
+  if (params.get('drill') !== 'matchdle') return;
+
+  let handoff = null;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) handoff = JSON.parse(raw);
+    localStorage.removeItem(KEY);   // single use: a reload shouldn't replay it
+  } catch { /* storage blocked; nothing to drill */ }
+  if (!handoff) return;
+
+  const missed = Array.isArray(handoff.missed) ? handoff.missed : [];
+  const everything = Array.isArray(handoff.all) ? handoff.all : [];
+  const label = `Matchdle practice · ${handoff.label || "today's puzzle"}`;
+
+  function begin(cards, text) {
+    const rounds = buildMatchRounds(getMatchEligibleCards(cards));
+    if (!rounds.length) return false;
+    showView('study');
+    studyDeckIds = [];
+    matchRounds = rounds;
+    matchRoundIndex = 0;
+    matchSessionToken++;
+    deckPicker.classList.add('hidden');
+    studyArea.classList.add('hidden');
+    matchArea.classList.remove('hidden');
+    if (choiceArea) choiceArea.classList.add('hidden');
+    stopTimer();
+    timerEl.classList.add('hidden');
+    const labelEl = document.getElementById('match-deck-label');
+    if (labelEl) labelEl.textContent = text;
+    renderMatchRound();
+    return true;
+  }
+
+  ensureGeneratorsLoaded().then(() => {
+    const pack = (window.TOPIC_PACKS || []).find(p => p.id === handoff.packId);
+    if (!pack) throw new Error('that deck is not available');
+
+    if (!builtinDeckExists(pack)) {
+      addBuiltInDeck(pack);
+      renderDeckList();
+      renderDeckOptions();
+    }
+
+    const pool = pack.all();
+    const missedKeys = new Set(missed.map(c => String(c.q)));
+    const extras = shuffled(pool.filter(c => !missedKeys.has(String(c.q))));
+    const cards = [...missed, ...extras].slice(0, Math.max(MATCH_SIZE, missed.length));
+    if (!begin(cards, label)) throw new Error('could not build a round');
+  }).catch(() => {
+    /* No deck to pad from -- fall back to the puzzle Matchdle handed over. */
+    const cards = missed.length >= MATCH_SIZE ? missed : everything;
+    if (!begin(cards, label)) showView('study');
+  });
+})();

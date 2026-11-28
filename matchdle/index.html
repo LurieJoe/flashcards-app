@@ -83,11 +83,41 @@
     .md-actions { flex: 0 0 auto; margin-top: 10px; }
     .md-btn { padding: 10px; }
   }
+
+  .md-soon {
+    text-align: center;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 2rem 0 1rem;
+  }
+  .md-soon .md-title { margin-bottom: .5rem; }
+  .md-soon-lede { margin: 0 0 1.75rem; opacity: .85; }
+  .md-soon-date { font-size: 1.25rem; font-weight: 600; margin: 0 0 .25rem; }
+  .md-soon-count { margin: 0 0 1.75rem; opacity: .8; }
+  .md-soon-note { margin: 0 0 1.75rem; }
+  .md-soon-cta { display: inline-block; text-decoration: none; }
+
+  .md-drill {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 12px;
+  }
 </style>
 </head>
 <body>
   <main class="md-wrap">
-    <div class="md-play">
+    <section class="md-soon" id="soon" hidden>
+      <h1 class="md-title">Matchdle</h1>
+      <p class="md-soon-lede">A new matching puzzle every day, from Flashcard Flurry.</p>
+      <p class="md-soon-date" id="soon-date"></p>
+      <p class="md-soon-count" id="soon-count"></p>
+      <p class="md-soon-note">Five pairs, three tries, one puzzle a day. Until then, there's
+        a whole flurry of decks waiting for you.</p>
+      <p><a class="md-btn md-soon-cta" href="../app/">Practice at Flashcard Flurry</a></p>
+    </section>
+
+    <div class="md-play" id="play">
     <div id="preview-note" hidden class="md-preview"></div>
     <div class="md-head">
       <h1 class="md-title">Matchdle</h1>
@@ -116,5 +146,13 @@
     <section class="md-result" id="result" hidden></section>
   </main>
   <script src="matchdle.js"></script>
+  <script>
+    /* Scoped to /matchdle/ -- see sw.js for why it needs its own. */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => { /* offline play is a bonus */ });
+      });
+    }
+  </script>
 </body>
 </html>

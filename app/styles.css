@@ -2037,6 +2037,29 @@ textarea {
   border-radius: 10px; background: var(--bg); color: var(--text);
   font: inherit; text-align: left; cursor: pointer;
 }
-.builtin-item:hover:not(:disabled) { border-color: var(--accent); }
+.builtin-item:hover:not(:disabled) { border-color: var(--primary-2); }
 .builtin-item:disabled { opacity: .55; cursor: default; }
 .builtin-item .builtin-added { color: #4ade80; font-size: 0.8rem; font-weight: 700; }
+
+/* Way in to the daily game. Lives on the Home view under the welcome copy. */
+.home-matchdle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  margin: 20px auto 0;
+  padding: 14px 16px;
+  border: 2px solid var(--surface-2);
+  border-radius: 12px;
+  background: var(--bg);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.home-matchdle:hover,
+.home-matchdle:focus-visible {
+  border-color: var(--primary-2);
+}
+.home-matchdle-icon { font-size: 1.6rem; line-height: 1; }
+.home-matchdle strong { display: block; }
+.home-matchdle small { display: block; opacity: .75; }

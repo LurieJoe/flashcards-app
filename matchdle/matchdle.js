@@ -13,8 +13,8 @@
 
 (function () {
   const TRIES = 3;
-  const SCHEDULE_URL = '../app/matchdle-schedule.json';
-  const FACTS_URL = '../app/matchdle-facts.json';
+  const SCHEDULE_URL = 'schedule.json';
+  const FACTS_URL = 'facts.json';
   const FLAG_RE = /^\{\{flag:([A-Za-z]{2})\}\}$/;
 
   const $ = id => document.getElementById(id);
@@ -25,6 +25,27 @@
   function todayKey() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  /* Before launch there's no puzzle for today, and showing day one early would
+   * spoil it. ?preview=1 opts past this for our own testing. */
+  function countdown(firstDate) {
+    const soon = $('soon'), play = $('play');
+    const [y, m, d] = firstDate.split('-').map(Number);
+    const start = new Date(y, m - 1, d);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.round((start - today) / 86400000);
+    if (days <= 0) return false;
+
+    const pretty = start.toLocaleDateString(undefined, {
+      month: 'long', day: 'numeric', year: 'numeric',
+    });
+    $('soon-date').textContent = `Matchdle starts ${pretty}.`;
+    $('soon-count').textContent = days === 1 ? 'One more day.' : `${days} days to go.`;
+    play.hidden = true;
+    soon.hidden = false;
+    document.title = 'Matchdle — starting ' + pretty;
+    return true;
   }
 
   /* Board order must be identical for everyone, so it's seeded by the date
@@ -410,8 +431,29 @@
       resultEl.appendChild(box);
     }
 
-    /* Still to come: the drill link back into this theme's Matching Pairs,
-     * built from the cards missed on the first try (state.firstMisses). */
+    /* Hand off to the study app's Matching Pairs, loaded with the cards that
+     * got away on the first try. The app reads this key once and clears it. */
+    if (state.puzzle.packId) {
+      const missed = (state.firstMisses || []).map(i => state.puzzle.pairs[i]);
+      const link = document.createElement('a');
+      link.className = 'md-btn md-drill';
+      link.href = '../app/?drill=matchdle';
+      link.textContent = missed.length
+        ? `Practice these ${state.puzzle.deckLabel} cards`
+        : `More ${state.puzzle.deckLabel} at Flashcard Flurry`;
+      link.addEventListener('click', () => {
+        try {
+          localStorage.setItem('flashcards.matchdle.drill.v1', JSON.stringify({
+            date: state.puzzle.date,
+            packId: state.puzzle.packId,
+            label: state.puzzle.deckLabel,
+            missed: missed.map(p => ({ q: p.q, a: p.a })),
+            all: state.puzzle.pairs.map(p => ({ q: p.q, a: p.a })),
+          }));
+        } catch { /* private mode: the app falls back to the deck itself */ }
+      });
+      resultEl.appendChild(link);
+    }
   }
 
   Promise.all([
@@ -423,6 +465,8 @@
       const key = todayKey();
       let idx = data.schedule.findIndex(p => p.date === key);
       const isPreview = idx < 0;
+      const wantsPreview = new URLSearchParams(location.search).has('preview');
+      if (isPreview && !wantsPreview && countdown(data.schedule[0].date)) return;
       if (isPreview) idx = 0;
       init(data.schedule[idx], idx + 1, isPreview, isPreview ? 'preview:' + data.schedule[idx].date : key);
     })

@@ -30,7 +30,7 @@ const arg = (name, dflt) => {
   return hit ? hit.slice(name.length + 3) : dflt;
 };
 const repoRoot = arg('root', '.');
-const DAYS = Number(arg('days', 180));
+const DAYS = Number(arg('days', 365));   // a full year; the pool supports ~1,095
 const START = arg('start', '2027-01-01');
 const COOLDOWN = Number(arg('cooldown', 18));        // days before a card may reappear
 const PAIR_COOLDOWN = Number(arg('paircooldown', 180)); // days before a contender pair may reappear
@@ -40,8 +40,8 @@ const PRINT = Number(arg('print', 10));
 const dryRun = process.argv.includes('--dry-run');
 
 const GEN = resolve(repoRoot, 'app/generators.js');
-const TIERS = resolve(repoRoot, 'app/tiers.js');
-const OUT = resolve(repoRoot, 'app/matchdle-schedule.json');
+const TIERS = resolve(repoRoot, 'matchdle/tiers.js');
+const OUT = resolve(repoRoot, 'matchdle/schedule.json');
 
 /* ---------- load the app's own data ---------- */
 
@@ -68,26 +68,31 @@ const { MATCHDLE_TIERS, MATCHDLE_FAMILIES, matchdleTier, matchdleEligible } = ti
 const DECKS = {
   flags: {
     label: 'Flags',
+    packId: 'world-flags',
     array: 'WORLD_FLAGS',
     card: ([code, country]) => ({ key: country, q: `{{flag:${code}}}`, a: country }),
   },
   worldCapitals: {
     label: 'World capitals',
+    packId: 'world-capitals',
     array: 'WORLD_CAPITALS',
     card: ([country, capital]) => ({ key: country, q: `Capital of ${country}?`, a: capital }),
   },
   usCapitals: {
     label: 'US capitals',
+    packId: 'us-capitals',
     array: 'US_CAPITALS',
     card: ([state, capital]) => ({ key: state, q: `Capital of ${state}?`, a: capital }),
   },
   usStates: {
     label: 'State abbreviations',
+    packId: 'us-states-abbreviations',
     array: 'US_STATES',
     card: ([state, abbr]) => ({ key: state, q: `What is the postal abbreviation for ${state}?`, a: abbr }),
   },
   elements: {
     label: 'Chemical elements',
+    packId: 'elements',
     array: 'ELEMENTS',
     card: ([name, sym, z]) => ({ key: name, q: `Chemical symbol for ${name}?`, a: `${sym} (atomic number ${z})` }),
   },
@@ -111,6 +116,7 @@ const ENGLISH = extractArray(genSrc, 'SPANISH').map(r => r[0]);
 for (const [id, label, array, shape, overrides] of LANGUAGES) {
   DECKS[id] = {
     label: label + ' vocabulary',
+    packId: id,
     array,
     rows: () => {
       const raw = extractArray(genSrc, array);
@@ -261,6 +267,7 @@ for (let i = 0; i < DAYS; i++) {
     date,
     deck: puzzle.deck,
     deckLabel: pool[puzzle.deck].label,
+    packId: pool[puzzle.deck].packId,
     mode: puzzle.mode,
     pairs: puzzle.cards.map(c => ({ key: c.key, q: c.q, a: c.a, tier: c.tier })),
     contenders: puzzle.contenders.map(c => c.key),

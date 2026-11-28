@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-tiers.mjs — generates app/tiers.js for Matchdle.
+ * build-tiers.mjs — generates matchdle/tiers.js for Matchdle.
  *
  * Matchdle builds each daily puzzle from 2 common, 2 medium, and 1 hard card.
  * Only the extremes are curated here; anything not listed is medium by default,
@@ -9,7 +9,7 @@
  * Run from the repo root:   node tools/build-tiers.mjs
  * Check without writing:    node tools/build-tiers.mjs --dry-run
  *
- * Edit the CURATED lists below, never app/tiers.js — that file is generated.
+ * Edit the CURATED lists below, never matchdle/tiers.js — that file is generated.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ import { resolve } from 'node:path';
 const repoRoot = process.argv.find(a => a.startsWith('--root='))?.slice(7) ?? '.';
 const dryRun = process.argv.includes('--dry-run');
 const GENERATORS = resolve(repoRoot, 'app/generators.js');
-const OUT = resolve(repoRoot, 'app/tiers.js');
+const OUT = resolve(repoRoot, 'matchdle/tiers.js');
 
 /* ------------------------------------------------------------------ *
  * Curated tiers. Each deck is tiered on the FACT being tested, not on
