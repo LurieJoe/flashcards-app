@@ -792,6 +792,14 @@
     });
     wrap.appendChild(chart);
 
+    wrap.appendChild(nextNode());
+
+    return wrap;
+  }
+
+  /* The ticker finds these by class, so the card and the dialog can both
+   * carry one and neither drifts. */
+  function nextNode() {
     const next = document.createElement('p');
     next.className = 'md-next';
     next.append('Next puzzle in ');
@@ -799,9 +807,7 @@
     value.className = 'md-next-value';
     value.textContent = countdownText(msUntilNextDay());
     next.appendChild(value);
-    wrap.appendChild(next);
-
-    return wrap;
+    return next;
   }
 
   function finish(won) {
@@ -848,6 +854,9 @@
       resultEl.appendChild(missed);
     }
 
+    const actions = document.createElement('div');
+    actions.className = 'md-actions';
+
     const share = document.createElement('button');
     share.className = 'md-btn';
     share.type = 'button';
@@ -859,7 +868,20 @@
         else { await navigator.clipboard.writeText(text); share.textContent = 'Copied'; }
       } catch { /* dismissed */ }
     });
-    resultEl.appendChild(share);
+    actions.appendChild(share);
+
+    /* Mapdle keeps the numbers behind a button and the result card short.
+     * The stats dialog is one tap away and shows exactly the same thing, so
+     * repeating it inline only pushed the fact and the drill link off the
+     * bottom of a phone screen. */
+    const seeStats = document.createElement('button');
+    seeStats.className = 'md-btn secondary';
+    seeStats.type = 'button';
+    seeStats.textContent = 'See stats';
+    seeStats.addEventListener('click', () => window.MDStats && window.MDStats.open());
+    actions.appendChild(seeStats);
+
+    resultEl.appendChild(actions);
 
     const cb = document.createElement('label');
     cb.className = 'md-note';
@@ -874,8 +896,13 @@
     cb.appendChild(document.createTextNode(' Colorblind-friendly squares'));
     resultEl.appendChild(cb);
 
-    resultEl.appendChild(statsNode(stats, won ? Math.min(state.rounds.length, 3) - 1 : 3));
-    startTicking();
+    /* A practice round isn't tied to tomorrow, so it gets the hand-off at the
+     * bottom of the card instead of a countdown -- the same either/or Mapdle
+     * makes for its sandbox rounds. */
+    if (!state.isPractice) {
+      resultEl.appendChild(nextNode());
+      startTicking();
+    }
 
     const fact = pickFact();
     if (fact) {

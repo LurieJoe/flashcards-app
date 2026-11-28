@@ -182,6 +182,28 @@ test('launch day is live: no preview note, and the puzzle is numbered 1', async 
   } finally { done(); }
 });
 
+test('the result card keeps the numbers behind a button, as Mapdle does', async () => {
+  const { w, done } = await boot({ date: '2027-03-04' });
+  try {
+    playOut(w);
+    const card = $(w, 'result');
+    assert.ok(shown(card));
+    assert.equal(card.querySelector('.md-dist'), null,
+      'the tries-needed chart is back on the result card');
+    assert.equal(card.querySelector('.md-stat-row'), null,
+      'the stats numbers are back on the result card');
+    const see = [...card.querySelectorAll('button')].find(b => b.textContent === 'See stats');
+    assert.ok(see, 'the result card has no See stats button');
+    assert.ok(card.querySelector('.md-next-value'), 'the next-puzzle countdown went missing');
+
+    /* and the numbers are still one tap away */
+    see.click();
+    const dialog = $(w, 'stats-modal');
+    assert.ok(dialog.querySelector('.md-dist'), 'the stats dialog lost the chart');
+    assert.ok(dialog.querySelector('.md-stat-row'), 'the stats dialog lost the numbers');
+  } finally { done(); }
+});
+
 test('a tester finishing a puzzle leaves no stats behind', async () => {
   const { w, done } = await boot({ date: '2026-12-11', search: '?preview' });
   try {
@@ -202,6 +224,8 @@ test('the practice round saves nothing at all and starts fresh', async () => {
     assert.ok(shown($(w, 'result')));
     assert.match($(w, 'result').textContent, /Practice round/);
     assert.match($(w, 'result').textContent, /none of it was saved/);
+    assert.equal($(w, 'result').querySelector('.md-next-value'), null,
+      'the practice card counts down to a puzzle it has nothing to do with');
     assert.deepEqual(Object.keys(w.localStorage).filter(k => k.startsWith('matchdle')), [],
       'the practice round wrote to storage');
   } finally { done(); }
