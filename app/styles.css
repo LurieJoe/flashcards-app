@@ -816,8 +816,10 @@ main {
   display: none;
   gap: 2px;
 }
-.deck-row.reordering .deck-reorder-btn { display: none; }
+/* The handle stays put when the row opens and becomes the close control --
+   hiding it left no way to put the row back. */
 .deck-row.reordering .deck-reorder-controls { display: flex; }
+.deck-row.reordering .deck-reorder-btn { color: var(--text); }
 .deck-move-btn {
   width: 30px;
   height: 36px;

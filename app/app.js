@@ -2,7 +2,7 @@
 
 /* App version — keep in sync with the service-worker CACHE name.
    Shown at the bottom of Settings so you can confirm which build is running. */
-const APP_VERSION = 'v70';
+const APP_VERSION = 'v71';
 
 /* ============================================================
    Storage model (multi-deck)
@@ -1048,6 +1048,11 @@ function wireBuiltinBrowser() {
   if (browser.open) loadBuiltinPacks();
 }
 
+/* Which deck currently has its reorder arrows open. moveDeck() re-renders the
+ * whole list, so without this the controls shut after every single move and
+ * shifting a deck three places meant reopening three times. */
+let reorderingDeckId = null;
+
 function renderDeckList() {
   const visibleDecks = state.decks.filter(d => !d.hidden);
   const hiddenDecks = state.decks.filter(d => d.hidden);
@@ -1065,6 +1070,7 @@ function renderDeckList() {
     const flagged = d.cards.filter(c => c.flagged).length;
     const li = document.createElement('li');
     li.className = 'deck-row';
+    if (reorderingDeckId === d.id) li.classList.add('reordering');
 
     // Actions revealed behind the row (swipe-left on touch, hover on desktop).
     const actions = document.createElement('div');
@@ -1111,6 +1117,8 @@ function renderDeckList() {
     reorderBtn.textContent = '☰';
     reorderBtn.title = `Reorder ${d.name}`;
     reorderBtn.setAttribute('aria-label', `Reorder ${d.name}`);
+    reorderBtn.setAttribute('aria-expanded', 'false');
+    reorderBtn.dataset.deckName = d.name;
 
     const reorderControls = document.createElement('span');
     reorderControls.className = 'deck-reorder-controls';
@@ -1148,6 +1156,11 @@ function renderDeckList() {
       const opening = !li.classList.contains('reordering');
       deckListEl.querySelectorAll('.deck-row.reordering').forEach(row => row.classList.remove('reordering'));
       li.classList.toggle('reordering', opening);
+      reorderingDeckId = opening ? d.id : null;
+      /* Only one row reorders at a time, so resync every handle rather than
+       * just this one -- the row that was open a moment ago needs its own
+       * glyph put back. */
+      syncReorderHandles(deckListEl);
     });
 
     const cb = document.createElement('input');
@@ -1190,10 +1203,27 @@ function renderDeckList() {
     deckListEl.appendChild(li);
   }
 
+  syncReorderHandles(deckListEl);
   renderHiddenDecks(hiddenDecks);
   updateFlaggedTotal();
   if (hasStudyModePicker) setStudyMode(studyMode);
   else updateLegacyMatchEligibility();
+}
+
+/* The handle doubles as the close control while a row is open, so its glyph,
+ * label, and aria-expanded all follow the row's state. */
+function syncReorderHandles(listEl) {
+  if (!listEl) return;
+  listEl.querySelectorAll('.deck-row').forEach(row => {
+    const btn = row.querySelector('.deck-reorder-btn');
+    if (!btn) return;
+    const open = row.classList.contains('reordering');
+    const name = btn.dataset.deckName || '';
+    btn.textContent = open ? '\u2715' : '\u2630';
+    btn.title = open ? `Done reordering ${name}` : `Reorder ${name}`;
+    btn.setAttribute('aria-label', btn.title);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
 }
 
 // Touch swipe-left reveals Edit, Share, and Hide; tapping a revealed row closes it.
@@ -3232,7 +3262,7 @@ const TIPS = [
   { ico: '🔄', view: 'study',
     title: 'Reverse mode',
     text: 'Choose Flashcards in the Study picker, then turn on “Reverse” to see the answer first and guess the question instead. Reverse does not apply to the game modes.' },
-  { ico: '🧩', view: 'study',
+  { ico: '🔗', view: 'study',
     title: 'Play Matching Pairs',
     text: 'Choose Matching pairs on the Study tab and select one deck. Questions appear on the left and shuffled answers on the right. At least five applicable cards are needed; tap one from each column to make a pair.' },
   { ico: '✅', view: 'study',
@@ -4565,7 +4595,7 @@ if ('serviceWorker' in navigator) {
     document.getElementById('update-ready-restart').addEventListener('click', () => {
       if (!waitingWorker) return;
       updateRequested = true;
-      waitingWorker.postMessage('activate-v70');
+      waitingWorker.postMessage('activate-v71');
     });
     document.getElementById('update-ready-later').addEventListener('click', hideUpdateReady);
   }
