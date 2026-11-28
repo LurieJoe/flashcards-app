@@ -13,6 +13,13 @@
 
 (function () {
   const TRIES = 3;
+  /* Day #1. The schedule starts earlier than this: the days in front of
+   * LAUNCH are the tester window, reachable only at ?preview. They carry no
+   * puzzle number and never touch stats. */
+  const LAUNCH = '2027-01-01';
+  /* The practice round always plays this entry -- a real, well-formed puzzle
+   * dated before launch, so it is never anybody's live puzzle. */
+  const PRACTICE_DATE = '2026-12-01';
   const SCHEDULE_URL = 'schedule.json';
   const FACTS_URL = 'facts.json';
   const FLAG_RE = /^\{\{flag:([A-Za-z]{2})\}\}$/;
@@ -20,6 +27,21 @@
   const $ = id => document.getElementById(id);
   const board = $('board'), subtitle = $('subtitle'), triesEl = $('tries');
   const submitBtn = $('submit'), clearBtn = $('clear'), resultEl = $('result');
+
+  /* Which puzzle number a date is. Counted from LAUNCH rather than from the
+   * top of the schedule, because the schedule also holds the tester days in
+   * front of it -- those come out zero or negative and are never shown. */
+  /* 2027-01-01 -> "January 1, 2027", in the reader's own locale. */
+  function prettyDate(date) {
+    const [y, m, d] = date.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(undefined,
+      { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
+  function dayNumberFor(date) {
+    const a = LAUNCH.split('-').map(Number), b = date.split('-').map(Number);
+    return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000) + 1;
+  }
 
   /* Local date, not UTC -- the puzzle should turn over at the player's midnight. */
   function todayKey() {
@@ -88,27 +110,48 @@
     write(d, v) { try { localStorage.setItem(this.key(d), JSON.stringify(v)); } catch { /* ignore */ } },
   };
 
+  /* The schedule is finite. Without this, a date past the last entry fell
+   * through to index 0 and quietly served puzzle #1 again, labelled a
+   * preview, with nobody's stats recording. */
+  function outOfPuzzles(lastDate) {
+    $('play').hidden = true;
+    $('soon-date').textContent = 'Matchdle is out of puzzles.';
+    $('soon-count').textContent = `The schedule runs through ${lastDate}.`;
+    $('soon').hidden = false;
+    document.title = 'Matchdle';
+  }
+
   const state = {
     puzzle: null, dayNumber: 0, left: [], right: [],
     pick: null, links: new Map(), locked: new Set(), rounds: [], over: false,
     tried: new Set(), revealed: false, firstMisses: null, facts: {}, isPreview: false,
+    isPractice: false,
   };
 
-  function init(puzzle, dayNumber, isPreview, dateKey) {
+  function init(puzzle, dayNumber, isPreview, dateKey, isPractice) {
     state.puzzle = puzzle; state.dayNumber = dayNumber; state.dateKey = dateKey;
-    state.isPreview = isPreview;
+    /* Practice is a kind of preview: every guard that keeps a preview out of
+     * storage and out of the stats has to cover it too. */
+    state.isPractice = !!isPractice;
+    state.isPreview = isPreview || !!isPractice;
     const rnd = seeded('matchdle-board:' + puzzle.date);
     state.left = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.q })), rnd);
     state.right = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.a })), rnd);
 
     subtitle.textContent = `${puzzle.deckLabel} · five pairs, three tries`;
-    if (isPreview) {
+    if (state.isPreview) {
       const note = $('preview-note');
+      const lead = document.createElement('strong');
+      lead.textContent = state.isPractice ? 'Practice round.' : 'Preview.';
+      note.replaceChildren(lead, document.createTextNode(state.isPractice
+        ? ' Nothing here counts toward your stats or streak.'
+        : ` Matchdle opens ${prettyDate(LAUNCH)}. Your streak and stats aren't saved yet.`));
       note.hidden = false;
-      note.textContent = `Preview: no puzzle is scheduled for today, so this is ${puzzle.date}.`;
     }
 
-    const saved = store.read(dateKey);
+    /* The practice round is played in memory and never written, so it always
+     * starts fresh -- it is a tutorial, not a puzzle you finish once. */
+    const saved = state.isPractice ? null : store.read(dateKey);
     if (saved && saved.over) {
       saved.locked.forEach(i => state.locked.add(i));
       state.rounds = saved.rounds; state.over = true;
@@ -118,8 +161,10 @@
     if (state.over) finish(state.locked.size === 5);
 
     /* First-timers get the rules before the board. Someone returning to a
-     * puzzle they already finished doesn't need them. */
-    if (window.MDHelp && !window.MDHelp.seen() && !state.over) window.MDHelp.open();
+     * puzzle they already finished doesn't need them -- and neither does
+     * someone who just clicked through to the practice round from the help
+     * dialog itself, which would reopen it on top of the board. */
+    if (window.MDHelp && !window.MDHelp.seen() && !state.over && !state.isPractice) window.MDHelp.open();
   }
 
   /* Pairs still needing assignment. Locked ones are done, so this shrinks as
@@ -266,7 +311,7 @@
       state.over = true;
       state.revealed = !won;
       state.links.clear();
-      store.write(state.dateKey, { over: true, locked: [...state.locked], rounds: state.rounds });
+      if (!state.isPractice) store.write(state.dateKey, { over: true, locked: [...state.locked], rounds: state.rounds });
       draw(); finish(won);
       /* The result sits below the board, and in landscape the board fills the
        * screen, so the card would otherwise land off-screen with no sign it
@@ -467,6 +512,13 @@
     helpModal.addEventListener('close', markSeen);
     helpModal.addEventListener('click', e => { if (e.target === helpModal) close(); });
 
+    /* A tester opening help from ?preview should come back to ?preview after
+     * the practice round, not to the countdown. */
+    const practiceLink = $('help-practice');
+    if (practiceLink && new URLSearchParams(location.search).has('preview')) {
+      practiceLink.href = '?preview&practice=1';
+    }
+
     window.MDHelp = { open, seen };
   }
 
@@ -503,9 +555,11 @@
    * result recognizable before anyone reads a word of it. */
   function shareText() {
     const score = state.locked.size === 5 ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
-    const title = state.isPreview
-      ? `\u{1F422} Matchdle preview  ${score}`
-      : `\u{1F422} Matchdle #${state.dayNumber}  ${score}`;
+    const title = state.isPractice
+      ? `\u{1F422} Matchdle practice  ${score}`
+      : state.isPreview
+        ? `\u{1F422} Matchdle preview  ${score}`
+        : `\u{1F422} Matchdle #${state.dayNumber}  ${score}`;
     return [title, state.puzzle.deckLabel, shareGrid(), 'flashcardflurry.com/matchdle'].join('\n');
   }
 
@@ -745,7 +799,10 @@
 
     const sub = document.createElement('p');
     sub.className = 'md-note';
-    sub.textContent = `${state.puzzle.deckLabel} · Matchdle #${state.dayNumber} · ${score}`;
+    const what = state.isPractice ? 'Practice round'
+      : state.isPreview ? 'Matchdle preview'
+      : `Matchdle #${state.dayNumber}`;
+    sub.textContent = `${state.puzzle.deckLabel} · ${what} · ${score}`;
     resultEl.appendChild(sub);
 
     const grid = document.createElement('div');
@@ -838,6 +895,20 @@
       });
       resultEl.appendChild(link);
     }
+
+    if (state.isPractice) {
+      const p = document.createElement('p');
+      p.className = 'md-note';
+      p.style.marginTop = '14px';
+      p.appendChild(document.createTextNode("That's the practice round, and none of it was saved. "));
+      const back = document.createElement('a');
+      /* Keep a tester inside the tester window; everyone else goes to the
+       * live page, which before launch is the countdown. */
+      back.href = new URLSearchParams(location.search).has('preview') ? './?preview' : './';
+      back.textContent = 'Play the real one';
+      p.appendChild(back);
+      resultEl.appendChild(p);
+    }
   }
 
   function maybeImport() {
@@ -854,16 +925,35 @@
   ])
     .then(([data, facts]) => {
       state.facts = facts || {};
-      const key = todayKey();
-      let idx = data.schedule.findIndex(p => p.date === key);
-      const isPreview = idx < 0;
-      const wantsPreview = new URLSearchParams(location.search).has('preview');
-      if (isPreview && !wantsPreview && countdown(data.schedule[0].date)) {
+      const params = new URLSearchParams(location.search);
+      const sched = data.schedule;
+
+      /* The practice round ignores today's date and always plays the same
+       * fixed puzzle, so the How to Play link behaves the same every time. */
+      if (params.has('practice')) {
+        const entry = sched.find(p => p.date === PRACTICE_DATE) || sched[0];
+        init(entry, 0, true, 'practice:' + entry.date, true);
         maybeImport();
         return;
       }
-      if (isPreview) idx = 0;
-      init(data.schedule[idx], idx + 1, isPreview, isPreview ? 'preview:' + data.schedule[idx].date : key);
+
+      const key = todayKey();
+      const beforeLaunch = key < LAUNCH;
+
+      /* Before launch the puzzle sits behind a countdown, so nobody stumbles
+       * onto day one early. ?preview is the tester link: it walks the same
+       * dated schedule, so testers get a different puzzle every day instead
+       * of day one over and over. */
+      if (beforeLaunch && !params.has('preview') && countdown(LAUNCH)) {
+        maybeImport();
+        return;
+      }
+
+      const entry = sched.find(p => p.date === key);
+      if (!entry) { outOfPuzzles(sched[sched.length - 1].date); maybeImport(); return; }
+
+      init(entry, dayNumberFor(entry.date), beforeLaunch,
+           beforeLaunch ? 'preview:' + entry.date : key);
       maybeImport();
     })
     .catch(() => { subtitle.textContent = "Couldn't load today's puzzle. Try again in a moment."; });
