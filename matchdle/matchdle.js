@@ -89,6 +89,15 @@
     return a;
   }
 
+  /* Deck text is authored for the study app, where a semicolon separates
+   * bullet items and '\\;' escapes a literal one. The schedule carries it
+   * unchanged -- the drill hand-off passes these strings back to that app,
+   * which expects the escape -- so Matchdle unescapes at render, the way
+   * app.js does, rather than at build time. */
+  function display(text) {
+    return String(text ?? '').replace(/\\;/g, ';');
+  }
+
   function renderSide(el, text) {
     const flag = FLAG_RE.exec(String(text).trim());
     if (flag) {
@@ -98,7 +107,7 @@
       img.alt = '';
       el.replaceChildren(img);
     } else {
-      el.textContent = text;
+      el.textContent = display(text);
     }
   }
 
@@ -816,7 +825,7 @@
       missed.className = 'md-note';
       missed.style.marginTop = '10px';
       const names = state.puzzle.pairs
-        .map((p, i) => (state.locked.has(i) ? null : `${p.a}`))
+        .map((p, i) => (state.locked.has(i) ? null : display(p.a)))
         .filter(Boolean);
       missed.textContent = `The ones that got away: ${names.join(', ')}.`;
       resultEl.appendChild(missed);

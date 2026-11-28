@@ -1,0 +1,184 @@
+/* Matchdle content checks.
+ *
+ *   node tools/check-matchdle.mjs
+ *
+ * No dependencies and no install: it reads the built files and asserts the
+ * things a bad rebuild would quietly break. Run it after every
+ * build-schedule.mjs run, before committing.
+ *
+ * It checks the DATA. The page's behaviour -- countdown, preview, practice,
+ * stats -- is tools/test-matchdle.mjs, which needs jsdom.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const read = p => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
+
+const data = read('matchdle/schedule.json');
+const sched = data.schedule;
+const facts = read('matchdle/facts.json');
+
+/* Day #1. Must match LAUNCH in matchdle/matchdle.js. */
+const LAUNCH = '2027-01-01';
+
+/* Must match the defaults in tools/build-schedule.mjs. Change them there and
+ * here together, or this suite will fail on a schedule that is actually fine. */
+const DECK_GAP = 2;
+const COOLDOWN = 18;
+const PAIR_COOLDOWN = 180;
+
+/* Comfortably above today's longest (51 and 32). A tile is 140x145px, so a
+ * runaway string doesn't wrap -- it overflows. This is a cheap proxy for the
+ * live DOM measurement the study app does, not a substitute for it. */
+const MAX_Q = 60;
+const MAX_A = 40;
+
+const dayAfter = iso => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d) + 86400000).toISOString().slice(0, 10);
+};
+
+test('the schedule is one unbroken run of days', () => {
+  assert.ok(sched.length > 0, 'schedule is empty');
+  assert.equal(sched.length, data.days, 'days in the header disagrees with the entries');
+  assert.equal(sched[0].date, data.start, 'start in the header disagrees with the first entry');
+  for (let i = 1; i < sched.length; i++) {
+    assert.equal(sched[i].date, dayAfter(sched[i - 1].date),
+      `gap or duplicate at ${sched[i].date} (previous ${sched[i - 1].date})`);
+  }
+});
+
+test('launch day is in there, with a tester window in front of it', () => {
+  const i = sched.findIndex(p => p.date === LAUNCH);
+  assert.notEqual(i, -1, `${LAUNCH} is not in the schedule`);
+  assert.ok(i >= 1, 'no pre-launch days: the ?preview tester link has nothing to show');
+  assert.ok(sched.length - i >= 365, `only ${sched.length - i} live days after launch`);
+});
+
+test('every puzzle is five distinct, well-formed pairs', () => {
+  for (const e of sched) {
+    assert.equal(e.pairs.length, 5, `${e.date}: ${e.pairs.length} pairs`);
+    const keys = new Set(e.pairs.map(p => p.key));
+    assert.equal(keys.size, 5, `${e.date}: a card appears twice`);
+    /* Two tiles reading the same thing make the puzzle unsolvable as posed:
+     * the player can be right and still be marked wrong. */
+    assert.equal(new Set(e.pairs.map(p => p.a)).size, 5, `${e.date}: two pairs share an answer`);
+    assert.equal(new Set(e.pairs.map(p => p.q)).size, 5, `${e.date}: two pairs share a question`);
+    for (const p of e.pairs) {
+      assert.ok(p.q && p.a, `${e.date}: empty side on ${p.key}`);
+      assert.ok(['common', 'medium', 'hard'].includes(p.tier), `${e.date}: odd tier ${p.tier}`);
+    }
+  }
+});
+
+test('each puzzle has one hard card against one medium', () => {
+  for (const e of sched) {
+    const tier = Object.fromEntries(e.pairs.map(p => [p.key, p.tier]));
+    assert.equal(e.contenders.length, 2, `${e.date}: ${e.contenders.length} contenders`);
+    for (const c of e.contenders) assert.ok(tier[c], `${e.date}: contender ${c} is not on the board`);
+    assert.equal(e.hard, e.contenders[0], `${e.date}: hard is not the first contender`);
+    assert.equal(tier[e.hard], 'hard', `${e.date}: the hard contender is tier ${tier[e.hard]}`);
+    assert.equal(tier[e.contenders[1]], 'medium', `${e.date}: the second contender is not medium`);
+  }
+});
+
+test('every scheduled hard card has a fact to reveal', () => {
+  const missing = [...new Set(sched.map(e => `${e.deck}:${e.hard}`))].filter(k => !facts[k]);
+  assert.deepEqual(missing, [], `facts.json is missing ${missing.length} keys`);
+  for (const [k, v] of Object.entries(facts)) {
+    if (k.startsWith('_')) continue;
+    const text = typeof v === 'string' ? v : v?.text;
+    assert.ok(text && text.trim(), `facts.json: ${k} has no text`);
+  }
+});
+
+test('tile text is display-ready, with no study-app markup left in it', () => {
+  /* Deck text is authored for the study app, which strips emphasis and
+   * resolves {{c:...}} tokens before display. Matchdle renders the schedule
+   * straight onto a tile, so anything left here reaches the player.
+   *
+   * Two things are deliberately allowed through: {{flag:XX}}, which is
+   * Matchdle's own and is resolved at render, and '\;', the study app's
+   * escape for a literal semicolon -- the drill hand-off passes these
+   * strings back to that app, so the escape has to survive the schedule.
+   * matchdle.js unescapes it at render; the next test holds it to that. */
+  const checks = [
+    [/\\(?!;)/, 'a backslash that is not the \\; escape'],
+    [/\*|__/, 'bold or italic markers'],
+    [/\{\{(?!flag:[A-Za-z]{2}\}\})/, 'an unresolved {{token}}'],
+  ];
+  for (const e of sched) {
+    for (const p of e.pairs) {
+      for (const [side, text] of [['q', p.q], ['a', p.a]]) {
+        for (const [re, what] of checks) {
+          assert.ok(!re.test(text), `${e.date} ${p.key} (${side}) contains ${what}: ${text}`);
+        }
+      }
+      assert.ok(p.q.length <= MAX_Q, `${e.date}: question is ${p.q.length} chars: ${p.q}`);
+      assert.ok(p.a.length <= MAX_A, `${e.date}: answer is ${p.a.length} chars: ${p.a}`);
+    }
+  }
+});
+
+test('matchdle.js unescapes before it draws a tile', () => {
+  /* Without this the two Mandarin cards that carry the escape reach a tile
+   * reading 'bù (不\; used to negate a verb)', backslash and all. */
+  const js = readFileSync(resolve(root, 'matchdle/matchdle.js'), 'utf8');
+  assert.match(js, /function display\(text\)[\s\S]{0,120}replace\(\/\\\\;\/g, ';'\)/,
+    'matchdle.js has no display() that unescapes \\;');
+  assert.match(js, /el\.textContent = display\(text\);/,
+    'renderSide draws raw text instead of display(text)');
+});
+
+test('every flag placeholder has an SVG behind it', () => {
+  const codes = new Set();
+  for (const e of sched) {
+    for (const p of e.pairs) {
+      for (const m of `${p.q} ${p.a}`.matchAll(/\{\{flag:([A-Za-z]{2})\}\}/g)) codes.add(m[1].toLowerCase());
+    }
+  }
+  const missing = [...codes].filter(c => !existsSync(resolve(root, `app/flags/${c}.svg`)));
+  assert.deepEqual(missing, [], `missing flag files: ${missing.join(', ')}`);
+});
+
+test('nothing repeats sooner than the generator promises', () => {
+  const deckLast = new Map(), cardLast = new Map(), pairLast = new Map();
+  sched.forEach((e, i) => {
+    if (deckLast.has(e.deck)) {
+      assert.ok(i - deckLast.get(e.deck) >= DECK_GAP,
+        `${e.date}: ${e.deck} repeats after ${i - deckLast.get(e.deck)} days`);
+    }
+    deckLast.set(e.deck, i);
+
+    for (const p of e.pairs) {
+      const k = `${e.deck}:${p.key}`;
+      if (cardLast.has(k)) {
+        assert.ok(i - cardLast.get(k) >= COOLDOWN,
+          `${e.date}: ${k} repeats after ${i - cardLast.get(k)} days`);
+      }
+      cardLast.set(k, i);
+    }
+
+    const pk = `${e.deck}:${[...e.contenders].sort().join('|')}`;
+    if (pairLast.has(pk)) {
+      assert.ok(i - pairLast.get(pk) >= PAIR_COOLDOWN,
+        `${e.date}: contender pair ${pk} repeats after ${i - pairLast.get(pk)} days`);
+    }
+    pairLast.set(pk, i);
+  });
+});
+
+test('the practice round points at a real pre-launch puzzle', () => {
+  const js = readFileSync(resolve(root, 'matchdle/matchdle.js'), 'utf8');
+  const launch = js.match(/const LAUNCH = '([\d-]+)'/)?.[1];
+  const practice = js.match(/const PRACTICE_DATE = '([\d-]+)'/)?.[1];
+  assert.equal(launch, LAUNCH, 'LAUNCH in matchdle.js disagrees with this suite');
+  const entry = sched.find(p => p.date === practice);
+  assert.ok(entry, `PRACTICE_DATE ${practice} is not in the schedule`);
+  assert.ok(practice < LAUNCH,
+    `PRACTICE_DATE ${practice} is a live day: practising it would spoil it`);
+});

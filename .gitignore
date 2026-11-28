@@ -3,3 +3,6 @@
 
 # Local helper scripts, not part of the site
 *.command
+
+# Node is only here for tools/; the site itself ships no dependencies
+node_modules/

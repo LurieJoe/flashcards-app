@@ -1,0 +1,15 @@
+{
+  "name": "flashcards-app",
+  "private": true,
+  "type": "module",
+  "description": "Static site. Node is only here for the build and test scripts in tools/.",
+  "scripts": {
+    "check": "node tools/check-matchdle.mjs",
+    "test": "node tools/check-matchdle.mjs && node tools/test-matchdle.mjs",
+    "schedule": "node tools/build-schedule.mjs",
+    "tiers": "node tools/build-tiers.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
