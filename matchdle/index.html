@@ -253,6 +253,59 @@
     word-break: break-all;
   }
   .md-import-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+
+  /* ---- About, and the site footer below it ---- */
+  .md-about {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 2px solid var(--surface-2);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .md-about h2 { margin: 0; font-size: calc(17px * var(--fscale)); }
+  .md-about p {
+    margin: 0;
+    color: var(--muted);
+    font-size: calc(13px * var(--fscale));
+    line-height: 1.55;
+  }
+  .md-about a { color: var(--primary-2); font-weight: 600; }
+
+  /* The site footer's own classes depend on the --cp-* palette, which this
+     page never loads -- site.css only uses those variables, the site pages
+     declare them. So the footer is rebuilt on the app palette instead. */
+  .md-footer {
+    margin-top: 28px;
+    padding: 18px 20px 28px;
+    border-top: 2px solid var(--surface-2);
+  }
+  .md-footer-shell {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    color: var(--muted);
+    font-size: calc(12px * var(--fscale));
+  }
+  .md-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .md-footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .md-footer-links a:hover,
+  .md-footer-links a:focus-visible {
+    color: var(--text);
+    text-decoration: underline;
+  }
 </style>
 </head>
 <body>
@@ -293,6 +346,21 @@
     </div>
 
     <section class="md-result" id="result" hidden></section>
+
+    <section class="md-about" aria-labelledby="about-matchdle">
+      <h2 id="about-matchdle">About Matchdle</h2>
+      <p>Matchdle is a free daily matching game. Every day there are five pairs:
+        a prompt on the left, its match on the right, and three tries to link
+        them all. Pairs you get right turn green and lock in; the rest come back
+        for another go.</p>
+      <p>Everyone gets the same puzzle each day, so you can compare results by
+        sharing your colored squares. Matchdle is part of
+        <a href="../">Flashcard Flurry</a>, where you can also
+        <a href="../app/">study flags, capitals, chemical elements, books and
+        authors, films and directors, and seven world languages</a>.
+        <span aria-hidden="true">·</span>
+        <a href="https://brainbenchapps.com/">Brain Bench Apps</a></p>
+    </section>
 
     <dialog class="md-modal" id="help-modal" aria-labelledby="help-title">
       <div class="md-modal-head">
@@ -389,6 +457,21 @@
       <div id="stats-body"></div>
     </dialog>
   </main>
+
+  <footer class="md-footer">
+    <div class="md-footer-shell">
+      <span>© 2026 Flashcard Flurry</span>
+      <nav class="md-footer-links" aria-label="Footer navigation">
+        <a href="https://brainbenchapps.com/">Brain Bench Apps</a>
+        <a href="../">Flashcard Flurry</a>
+        <a href="../app/">App</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </footer>
   <script src="matchdle.js"></script>
   <script>
     /* Scoped to /matchdle/ -- see sw.js for why it needs its own. */
