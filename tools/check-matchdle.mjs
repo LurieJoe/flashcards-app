@@ -172,6 +172,34 @@ test('nothing repeats sooner than the generator promises', () => {
   });
 });
 
+test('the install icons exist and the page points at them', () => {
+  /* Without an apple-touch-icon iOS invents a letter tile, and without a
+   * short_name it labels the Home Screen from <title>, which came out as
+   * "Matchdle-Fla...". Both are easy to break and invisible until someone
+   * installs it. */
+  const manifest = read('matchdle/manifest.webmanifest');
+  assert.ok(manifest.short_name && manifest.short_name.length <= 12,
+    `short_name "${manifest.short_name}" is missing or too long for a Home Screen label`);
+  for (const icon of manifest.icons) {
+    assert.ok(existsSync(resolve(root, 'matchdle', icon.src)), `manifest icon missing: ${icon.src}`);
+  }
+  assert.ok(manifest.icons.some(i => i.purpose === 'maskable'), 'no maskable icon');
+
+  const html = readFileSync(resolve(root, 'matchdle/index.html'), 'utf8');
+  const apple = html.match(/<link rel="apple-touch-icon" href="([^"]+)"/)?.[1];
+  assert.ok(apple, 'no apple-touch-icon on the page');
+  assert.ok(existsSync(resolve(root, 'matchdle', apple)), `apple-touch-icon missing: ${apple}`);
+  assert.match(html, /<link rel="manifest" href="manifest\.webmanifest"/, 'the page links no manifest');
+  assert.match(html, /<meta name="apple-mobile-web-app-title" content="Matchdle"/,
+    'no apple-mobile-web-app-title, so iOS will label the icon from <title>');
+
+  /* Everything the page needs on a cold install should be precached. */
+  const sw = readFileSync(resolve(root, 'matchdle/sw.js'), 'utf8');
+  for (const path of ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-180.png']) {
+    assert.ok(sw.includes(`'${path}'`), `sw.js does not precache ${path}`);
+  }
+});
+
 test('the practice round points at a real pre-launch puzzle', () => {
   const js = readFileSync(resolve(root, 'matchdle/matchdle.js'), 'utf8');
   const launch = js.match(/const LAUNCH = '([\d-]+)'/)?.[1];

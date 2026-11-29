@@ -6,7 +6,7 @@
   "scripts": {
     "check": "node tools/check-matchdle.mjs",
     "test": "node tools/check-matchdle.mjs && node tools/test-matchdle.mjs",
-    "schedule": "node tools/build-schedule.mjs",
+    "schedule": "node tools/build-schedule.mjs && python3 tools/build-og-matchdle.py",
     "tiers": "node tools/build-tiers.mjs"
   },
   "devDependencies": {

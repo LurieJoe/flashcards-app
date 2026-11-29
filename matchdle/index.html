@@ -10,7 +10,15 @@
 <script src="prefs.js"></script>
 <link rel="stylesheet" href="../site.css" />
 <link rel="stylesheet" href="../app/styles.css" />
-<link rel="icon" href="../app/icons/icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<!-- iOS labels a Home Screen icon from this, not from <title>, which is too
+     long and came out as "Matchdle-Fla...". -->
+<meta name="apple-mobile-web-app-title" content="Matchdle" />
 <style>
   .md-wrap { max-width: 640px; margin: 0 auto; padding: 16px 20px 40px; }
   .md-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }

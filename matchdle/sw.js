@@ -9,7 +9,7 @@
  * tombstone deletes every cache starting with it, and would wipe this one.
  */
 
-const CACHE = 'matchdle-v15';
+const CACHE = 'matchdle-v16';
 
 const ASSETS = [
   './',
@@ -18,10 +18,12 @@ const ASSETS = [
   './prefs.js',
   './schedule.json',
   './facts.json',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-180.png',
   /* Borrowed from the site and the app, so the page is styled offline too. */
   '../site.css',
   '../app/styles.css',
-  '../app/icons/icon-192.png',
 ];
 
 self.addEventListener('install', event => {
@@ -63,10 +65,10 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  /* The page borrows two stylesheets and an icon from outside its own folder;
-   * whichever worker controls the page handles its subresources, so this one
-   * has to take them. */
-  const BORROWED = ['/site.css', '/app/styles.css', '/app/icons/icon-192.png'];
+  /* The page borrows two stylesheets from outside its own folder; whichever
+   * worker controls the page handles its subresources, so this one has to
+   * take them. The icons are Matchdle's own now and live under /matchdle/. */
+  const BORROWED = ['/site.css', '/app/styles.css'];
   const scoped = url.pathname.startsWith('/matchdle/') || BORROWED.includes(url.pathname);
   const isFlag = url.pathname.startsWith('/app/flags/');
   if (!scoped && !isFlag) return;
