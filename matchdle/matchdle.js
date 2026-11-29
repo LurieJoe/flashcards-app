@@ -581,11 +581,15 @@
    * result recognizable before anyone reads a word of it. */
   function shareText() {
     const score = state.locked.size === 5 ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
+    /* The turtle trails the line rather than leading it. Every platform
+     * draws it facing left, so at the front of the line it faces away from
+     * its own title; at the end it faces back into it. Mapdle leads with a
+     * globe, which has no facing to get wrong. */
     const title = state.isPractice
-      ? `\u{1F422} Matchdle practice  ${score}`
+      ? `Matchdle practice  ${score} \u{1F422}`
       : state.isPreview
-        ? `\u{1F422} Matchdle preview  ${score}`
-        : `\u{1F422} Matchdle #${state.dayNumber}  ${score}`;
+        ? `Matchdle preview  ${score} \u{1F422}`
+        : `Matchdle #${state.dayNumber}  ${score} \u{1F422}`;
     return [title, state.puzzle.deckLabel, shareGrid(), 'flashcardflurry.com/matchdle'].join('\n');
   }
 

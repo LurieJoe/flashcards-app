@@ -46,6 +46,15 @@ async function boot({ date, search = '', seed = {} }) {
   }
   w.Date = Fixed;
 
+  /* jsdom has no navigator.share or clipboard; the page falls back to the
+   * clipboard, so this captures exactly what a share would put there. */
+  const copied = [];
+  Object.defineProperty(w.navigator, 'clipboard', {
+    configurable: true,
+    value: { writeText: t => { copied.push(t); return Promise.resolve(); } },
+  });
+  w.__copied = copied;
+
   w.fetch = url => Promise.resolve({
     json: () => Promise.resolve(JSON.parse(file(`matchdle/${url}`))),
   });
@@ -179,6 +188,35 @@ test('launch day is live: no preview note, and the puzzle is numbered 1', async 
     const keys = Object.keys(w.localStorage);
     assert.ok(keys.includes('matchdle:2027-01-01'), 'the finished game was not saved');
     assert.ok(keys.includes('matchdle:stats'), 'stats were not recorded on a live day');
+  } finally { done(); }
+});
+
+test('the shared text puts the turtle at the end of the title line', async () => {
+  /* It faces left on every platform, so leading the line it faces away from
+   * its own title. This also pins the share format itself, which is the most
+   * widely seen thing Matchdle produces. */
+  const { w, done } = await boot({ date: '2027-01-12' });
+  try {
+    playOut(w);
+    const share = [...$(w, 'result').querySelectorAll('button')]
+      .find(b => b.textContent === 'Share result');
+    assert.ok(share, 'no share button on the result card');
+    share.click();
+    await new Promise(r => setTimeout(r, 0));
+
+    assert.equal(w.__copied.length, 1, 'share copied nothing');
+    const lines = w.__copied[0].split('\n');
+    /* title, deck, one row per try, url -- the grid grows with the tries used */
+    assert.ok(lines.length >= 4, `share text has only ${lines.length} lines`);
+    assert.match(lines[0], /^Matchdle #12 {2}[0-3X]\/3 \u{1F422}$/u,
+      `title line is ${JSON.stringify(lines[0])}`);
+    assert.ok(!lines[0].startsWith('\u{1F422}'), 'the turtle is back at the front');
+    assert.ok(lines[1] && !/[\u{1F7E0}-\u{1F7EB}]/u.test(lines[1]), 'line 2 should be the deck');
+    for (const row of lines.slice(2, -1)) {
+      assert.match(row, /^[\u{1F7E9}\u{1F7E5}\u{1F7E6}\u{1F7E7}\u2B1C]{5}$/u,
+        `grid row is ${JSON.stringify(row)}`);
+    }
+    assert.equal(lines[lines.length - 1], 'flashcardflurry.com/matchdle');
   } finally { done(); }
 });
 
