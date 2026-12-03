@@ -119,6 +119,16 @@ const DECKS = {
     array: 'ELEMENTS',
     card: ([name, sym, z]) => ({ key: name, q: `Chemical symbol for ${name}?`, a: `${sym} (atomic number ${z})` }),
   },
+  landmarks: {
+    label: 'World landmarks',
+    packId: 'world-landmarks',
+    array: 'WORLD_LANDMARKS',
+    /* The fourth slot, not the definition. A definition never fits a tile,
+     * and it names its own subject anyway -- 'an iron lattice tower in Paris'
+     * gives the answer away. Landmark to country is short, and genuinely
+     * confusable once you leave the famous ones. */
+    card: ([term, , , short]) => ({ key: term, q: short[0], a: short[1] }),
+  },
   usPresidents: {
     label: 'US presidents',
     packId: 'us-presidents',

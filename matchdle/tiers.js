@@ -35,6 +35,11 @@
       hard: ["John Quincy Adams","James Monroe","Martin Van Buren","John Tyler","Millard Fillmore","Franklin Pierce","Andrew Johnson","Rutherford B. Hayes","Chester A. Arthur","Benjamin Harrison","Theodore Roosevelt","Warren G. Harding","Calvin Coolidge","Gerald Ford","George H. W. Bush"],
       ineligible: [],
     },
+    landmarks: {
+      common: ["Eiffel Tower","Great Wall of China","Colosseum","Taj Mahal","Statue of Liberty","Pyramids of Giza","Big Ben","Sydney Opera House","Christ the Redeemer","Golden Gate Bridge","Mount Rushmore","Stonehenge"],
+      hard: ["Petra","Angkor Wat","Borobudur","Moai of Easter Island","Nazca Lines","Milford Sound","Mont-Saint-Michel","Himeji Castle","Table Mountain","Cliffs of Moher","Hagia Sophia","Alhambra","Neuschwanstein Castle","Chichén Itzá","Terracotta Army"],
+      ineligible: [],
+    },
     booksAuthors: {
       common: ["Dracula","Frankenstein","1984","The Hobbit","Moby-Dick","Pride and Prejudice","Oliver Twist","The Raven","Little Women","Treasure Island","The Jungle Book","Peter Pan","Robinson Crusoe","The Odyssey","Romeo and Juliet","Don Quixote","The Great Gatsby","To Kill a Mockingbird","The Old Man and the Sea","Brave New World","The Catcher in the Rye","Lord of the Flies","The Grapes of Wrath","Fahrenheit 451","Inferno","Pippi Longstocking","All Quiet on the Western Front"],
       hard: ["The Magic Mountain","The Leopard","Dream of the Red Chamber","Gitanjali","Palace Walk","Hunger","Disgrace","The Cherry Orchard","The God of Small Things","King Solomon’s Mines","We","Naked Lunch","Nausea","The Second Sex","Swann’s Way","Dead Souls","Fathers and Sons","Their Eyes Were Watching God","Go Tell It on the Mountain","Native Son","The House of the Spirits","Ficciones","Hopscotch","Snow Country","Kokoro","The Tale of Genji","Germinal","The Red and the Black","Père Goriot","The Castle of Otranto","Antigone","Medea","Middlemarch","Tess of the d’Urbervilles","Heart of Darkness","The Sound and the Fury","Mrs Dalloway"],
@@ -859,6 +864,110 @@
       ],
       "Virginia": [
         "v-cluster"
+      ]
+    },
+    "landmarks": {
+      "Machu Picchu": [
+        "ancient-americas"
+      ],
+      "Chichén Itzá": [
+        "ancient-americas"
+      ],
+      "Nazca Lines": [
+        "ancient-americas"
+      ],
+      "Moai of Easter Island": [
+        "ancient-americas"
+      ],
+      "Pyramids of Giza": [
+        "ancient-near-east"
+      ],
+      "Great Sphinx": [
+        "ancient-near-east"
+      ],
+      "Petra": [
+        "ancient-near-east"
+      ],
+      "Great Wall of China": [
+        "east-asia"
+      ],
+      "Forbidden City": [
+        "east-asia"
+      ],
+      "Terracotta Army": [
+        "east-asia"
+      ],
+      "Mount Fuji": [
+        "east-asia"
+      ],
+      "Himeji Castle": [
+        "east-asia"
+      ],
+      "Angkor Wat": [
+        "south-east-asia"
+      ],
+      "Borobudur": [
+        "south-east-asia"
+      ],
+      "Petronas Towers": [
+        "south-east-asia"
+      ],
+      "Eiffel Tower": [
+        "france"
+      ],
+      "Louvre": [
+        "france"
+      ],
+      "Mont-Saint-Michel": [
+        "france"
+      ],
+      "Big Ben": [
+        "british-isles"
+      ],
+      "Tower Bridge": [
+        "british-isles"
+      ],
+      "Stonehenge": [
+        "british-isles"
+      ],
+      "Cliffs of Moher": [
+        "british-isles"
+      ],
+      "Alhambra": [
+        "iberia"
+      ],
+      "Sagrada Família": [
+        "iberia"
+      ],
+      "Neuschwanstein Castle": [
+        "germany"
+      ],
+      "Brandenburg Gate": [
+        "germany"
+      ],
+      "Hagia Sophia": [
+        "eastern-mediterranean"
+      ],
+      "St. Basil’s Cathedral": [
+        "eastern-mediterranean"
+      ],
+      "Acropolis of Athens": [
+        "eastern-mediterranean"
+      ],
+      "Sydney Opera House": [
+        "southern-hemisphere"
+      ],
+      "Uluru": [
+        "southern-hemisphere"
+      ],
+      "Milford Sound": [
+        "southern-hemisphere"
+      ],
+      "Table Mountain": [
+        "southern-hemisphere"
+      ],
+      "Christ the Redeemer": [
+        "southern-hemisphere"
       ]
     },
     "usPresidents": {

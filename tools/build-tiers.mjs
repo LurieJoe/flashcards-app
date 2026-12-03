@@ -99,6 +99,24 @@ const CURATED = {
     ],
   },
 
+  /* ---- World landmarks ----
+   * Landmark to country. Tier the pairing: everyone puts the Eiffel Tower in
+   * France, and the hard ones are the places people have heard of but
+   * routinely misplace -- Petra, Borobudur, the moai. */
+  landmarks: {
+    common: ['Eiffel Tower', 'Great Wall of China', 'Colosseum', 'Taj Mahal',
+      'Statue of Liberty', 'Pyramids of Giza', 'Big Ben', 'Sydney Opera House',
+      'Christ the Redeemer', 'Golden Gate Bridge', 'Mount Rushmore', 'Stonehenge'],
+    hard: ['Petra', 'Angkor Wat', 'Borobudur', 'Moai of Easter Island',
+      'Nazca Lines', 'Milford Sound', 'Mont-Saint-Michel', 'Himeji Castle',
+      'Table Mountain', 'Cliffs of Moher', 'Hagia Sophia', 'Alhambra',
+      /* The Sphinx sits beside the pyramids and Petronas carries Kuala
+       * Lumpur in its reputation, so both are medium -- and each was the
+       * only medium its family could have had. Neuschwanstein is hard: it
+       * is the castle people place in Austria or Switzerland. */
+      'Neuschwanstein Castle', 'Chich\u00e9n Itz\u00e1', 'Terracotta Army'],
+  },
+
   /* ---- US presidents ----
    * The card is an ordinal against a name and a term: "#26" -> "Theodore
    * Roosevelt (1901-1909)". The years on the answer tile are what make it
@@ -340,6 +358,28 @@ const FAMILIES = {
     'v-cluster': ['Vermont', 'Virginia'],
   },
 
+  /* Landmarks compete by region: a player who knows a site is "somewhere in
+   * South-East Asia" still has to choose between Cambodia and Indonesia.
+   *
+   * No Italian group and no tall-towers group. Every Italian landmark here is
+   * one almost nobody misplaces, and the towers are spread across continents,
+   * so neither could hold a hard card without pretending one was harder than
+   * it is. Those cards still play as anchors; they just never contend. */
+  landmarks: {
+    'ancient-americas': ['Machu Picchu', 'Chich\u00e9n Itz\u00e1', 'Nazca Lines', 'Moai of Easter Island'],
+    'ancient-near-east': ['Pyramids of Giza', 'Great Sphinx', 'Petra'],
+    'east-asia': ['Great Wall of China', 'Forbidden City', 'Terracotta Army',
+      'Mount Fuji', 'Himeji Castle'],
+    'south-east-asia': ['Angkor Wat', 'Borobudur', 'Petronas Towers'],
+    'france': ['Eiffel Tower', 'Louvre', 'Mont-Saint-Michel'],
+    'british-isles': ['Big Ben', 'Tower Bridge', 'Stonehenge', 'Cliffs of Moher'],
+    'iberia': ['Alhambra', 'Sagrada Fam\u00edlia'],
+    'germany': ['Neuschwanstein Castle', 'Brandenburg Gate'],
+    'eastern-mediterranean': ['Hagia Sophia', 'St. Basil\u2019s Cathedral', 'Acropolis of Athens'],
+    'southern-hemisphere': ['Sydney Opera House', 'Uluru', 'Milford Sound',
+      'Table Mountain', 'Christ the Redeemer'],
+  },
+
   /* Two ways a president competes with another: sharing a surname, or
    * sitting in the same stretch of years. Both are real -- a player who has
    * placed the Civil War still has to choose between Hayes, Garfield and
@@ -510,6 +550,7 @@ const MEASURED_INELIGIBLE = {
   elements: [],
   // measured 2026-12-03: every numbered president fits at 140px, font xl
   usPresidents: [],
+  landmarks: [],
   booksAuthors: [],
   filmsDirectors: [],
   spanish: [], french: [], german: [], italian: [], japanese: [], mandarin: [],
@@ -526,6 +567,7 @@ const SOURCES = {
   usStates:      { array: 'US_STATES',     keyIndex: 0 },
   elements:      { array: 'ELEMENTS',      keyIndex: 0 },
   usPresidents:  { array: 'PRESIDENTS',    keyIndex: 1 },
+  landmarks:     { array: 'WORLD_LANDMARKS', keyIndex: 0 },
   booksAuthors:  { array: 'BOOKS_AUTHORS', keyIndex: 0 },
   filmsDirectors:{ array: 'FILMS_DIRECTORS', keyIndex: 0 },
   /* All seven language decks are keyed by the shared English column. */

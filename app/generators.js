@@ -460,6 +460,55 @@
     'shì de (是的\\; “that’s right”)', 'bù (不\\; used to negate a verb)', 'dà (大)', 'xiǎo (小)', 'rè (热)', 'lěng (冷)', 'gāoxìng (高兴)', 'nánguò (难过)', 'jīntiān (今天)', 'míngtiān (明天)',
   ];
 
+  /* Also Matchdle's landmarks deck, which reads this array directly, so the
+   * site deck and the daily puzzle can never drift apart. The fourth slot
+   * is the short question and answer; see lessonQA. */
+  const WORLD_LANDMARKS = [
+    ['Great Wall of China', 'a network of historic fortifications across northern China', 'Which landmark includes historic walls and watchtowers across northern China?', ['In which country is the Great Wall of China?', 'China']],
+    ['Pyramids of Giza', 'ancient Egyptian monumental tombs near Cairo', 'Which landmark group includes the Great Pyramid near Cairo?', ['In which country are the Pyramids of Giza?', 'Egypt']],
+    ['Machu Picchu', 'an Inca site high in the Andes of Peru', 'Which Inca landmark has stone terraces above Peru’s Urubamba Valley?', ['In which country is Machu Picchu?', 'Peru']],
+    ['Taj Mahal', 'a white-marble mausoleum in Agra, India', 'Which white-marble landmark in Agra was built by Shah Jahan?', ['In which country is the Taj Mahal?', 'India']],
+    ['Colosseum', 'an ancient Roman amphitheater in Rome', 'At which Roman landmark were gladiatorial contests held?', ['In which country is the Colosseum?', 'Italy']],
+    ['Eiffel Tower', 'an iron lattice tower in Paris', 'Which Paris landmark was built for the 1889 exposition?', ['In which country is the Eiffel Tower?', 'France']],
+    ['Statue of Liberty', 'a monument in New York Harbor symbolizing liberty', 'Which copper monument in New York Harbor was gifted by France?', ['In which country is the Statue of Liberty?', 'United States']],
+    ['Sydney Opera House', 'a performing arts center with sail-like roofs in Sydney', 'Which Australian landmark has sail-like roofs beside Sydney Harbour?', ['In which country is the Sydney Opera House?', 'Australia']],
+    ['Christ the Redeemer', 'a large statue of Jesus overlooking Rio de Janeiro', 'Which landmark statue stands atop Corcovado above Rio de Janeiro?', ['In which country is Christ the Redeemer?', 'Brazil']],
+    ['Petra', 'an ancient city carved into rock in Jordan', 'Which Jordanian landmark includes the rock-cut Treasury facade?', ['In which country is Petra?', 'Jordan']],
+    ['Angkor Wat', 'a vast temple complex in Cambodia', 'Which Khmer temple complex appears on Cambodia’s flag?', ['In which country is Angkor Wat?', 'Cambodia']],
+    ['Chichén Itzá', 'a major Maya archaeological site in Mexico', 'Which Maya landmark in Mexico includes the El Castillo pyramid?', ['In which country is Chichén Itzá?', 'Mexico']],
+    ['Stonehenge', 'a prehistoric stone circle in southern England', 'Which prehistoric English landmark consists of large standing stones arranged in rings?', ['In which country is Stonehenge?', 'United Kingdom']],
+    ['Acropolis of Athens', 'an ancient citadel above Athens crowned by the Parthenon', 'Which Greek citadel is crowned by the Parthenon?', ['In which country is the Acropolis of Athens?', 'Greece']],
+    ['Alhambra', 'a Moorish palace and fortress complex in Granada', 'Which Moorish palace complex overlooks Granada?', ['In which country is the Alhambra?', 'Spain']],
+    ['Sagrada Família', 'an unfinished basilica in Barcelona designed by Gaudí', 'Which unfinished Barcelona basilica was designed by Antoni Gaudí?', ['In which country is the Sagrada Família?', 'Spain']],
+    ['Neuschwanstein Castle', 'a 19th-century hilltop castle in Bavaria', 'Which Bavarian hilltop castle was built for Ludwig II?', ['In which country is Neuschwanstein Castle?', 'Germany']],
+    ['Brandenburg Gate', 'a neoclassical gate at the heart of Berlin', 'Which Berlin gate stood beside the Wall until 1989?', ['In which country is the Brandenburg Gate?', 'Germany']],
+    ['Leaning Tower of Pisa', 'a freestanding bell tower that tilts to one side', 'Which Italian bell tower began tilting during construction?', ['In which country is the Leaning Tower of Pisa?', 'Italy']],
+    ['Pompeii', 'a Roman city buried by the eruption of Vesuvius', 'Which Roman city was buried by ash in AD 79?', ['In which country is Pompeii?', 'Italy']],
+    ['St. Basil’s Cathedral', 'a cathedral of coloured onion domes on Red Square', 'Which Moscow cathedral is famous for its coloured onion domes?', ['In which country is St. Basil’s Cathedral?', 'Russia']],
+    ['Hagia Sophia', 'a vast domed building in Istanbul, once a cathedral and a mosque', 'Which domed Istanbul landmark was built as a cathedral in 537?', ['In which country is Hagia Sophia?', 'Turkey']],
+    ['Mount Fuji', 'a symmetrical volcanic cone and the country’s highest peak', 'Which symmetrical volcano is Japan’s highest peak?', ['In which country is Mount Fuji?', 'Japan']],
+    ['Himeji Castle', 'a white hilltop castle known as the White Heron', 'Which white Japanese castle is nicknamed the White Heron?', ['In which country is Himeji Castle?', 'Japan']],
+    ['Forbidden City', 'a vast walled palace complex at the centre of Beijing', 'Which Beijing palace complex housed emperors for five centuries?', ['In which country is the Forbidden City?', 'China']],
+    ['Terracotta Army', 'thousands of life-size clay soldiers buried near Xi’an', 'Which army of clay soldiers guards a tomb near Xi’an?', ['In which country is the Terracotta Army?', 'China']],
+    ['Borobudur', 'a terraced Buddhist temple on the island of Java', 'Which terraced Buddhist temple stands on Java?', ['In which country is Borobudur?', 'Indonesia']],
+    ['Golden Gate Bridge', 'a red suspension bridge across the entrance to San Francisco Bay', 'Which red suspension bridge spans the entrance to San Francisco Bay?', ['In which country is the Golden Gate Bridge?', 'United States']],
+    ['Mount Rushmore', 'four presidents’ faces carved into a granite hillside', 'Which monument carves four presidents into a Black Hills cliff?', ['In which country is Mount Rushmore?', 'United States']],
+    ['Table Mountain', 'a flat-topped mountain overlooking Cape Town', 'Which flat-topped mountain rises above Cape Town?', ['In which country is Table Mountain?', 'South Africa']],
+    ['Moai of Easter Island', 'monumental carved stone heads and torsos on a remote island', 'Which monumental stone figures stand on Rapa Nui?', ['In which country are the Moai of Easter Island?', 'Chile']],
+    ['Uluru', 'a large sandstone monolith in the central desert', 'Which sandstone monolith rises from Australia’s central desert?', ['In which country is Uluru?', 'Australia']],
+    ['Milford Sound', 'a steep-walled fiord on the South Island', 'Which steep-walled fiord cuts into New Zealand’s South Island?', ['In which country is Milford Sound?', 'New Zealand']],
+    ['Big Ben', 'the great bell and clock tower at the Houses of Parliament', 'Which clock tower stands beside the Houses of Parliament?', ['In which country is Big Ben?', 'United Kingdom']],
+    ['Tower Bridge', 'a bascule bridge with twin towers over the Thames', 'Which twin-towered bascule bridge crosses the Thames?', ['In which country is Tower Bridge?', 'United Kingdom']],
+    ['Louvre', 'a former royal palace that became the world’s largest art museum', 'Which Paris museum holds the Mona Lisa behind a glass pyramid?', ['In which country is the Louvre?', 'France']],
+    ['Mont-Saint-Michel', 'an abbey on a tidal island off the Normandy coast', 'Which abbey sits on a tidal island off Normandy?', ['In which country is Mont-Saint-Michel?', 'France']],
+    ['Burj Khalifa', 'the tallest building in the world, in Dubai', 'Which Dubai tower is the tallest building in the world?', ['In which country is the Burj Khalifa?', 'United Arab Emirates']],
+    ['Petronas Towers', 'twin skyscrapers joined by a skybridge in Kuala Lumpur', 'Which twin towers are joined by a skybridge in Kuala Lumpur?', ['In which country are the Petronas Towers?', 'Malaysia']],
+    ['Nazca Lines', 'enormous figures drawn across a coastal desert plain', 'Which enormous desert figures are best seen from the air in Peru?', ['In which country are the Nazca Lines?', 'Peru']],
+    ['Great Sphinx', 'a limestone statue with a lion’s body and a human head', 'Which limestone lion with a human head guards the Giza plateau?', ['In which country is the Great Sphinx?', 'Egypt']],
+    ['CN Tower', 'a concrete communications tower above Toronto', 'Which concrete tower rises above Toronto’s waterfront?', ['In which country is the CN Tower?', 'Canada']],
+    ['Cliffs of Moher', 'sea cliffs rising sharply from the Atlantic in County Clare', 'Which Atlantic sea cliffs rise above County Clare?', ['In which country are the Cliffs of Moher?', 'Ireland']],
+  ];
+
   const LESSON_DECKS = {
     'geometry-measurement': ['Geometry & Measurement', [
       ['Point', 'an exact location with no size', 'Which geometry concept is represented by a labeled dot on a diagram?'],
@@ -776,21 +825,7 @@
       ['Valley', 'a low area between hills or mountains', 'What type of landform is a low area carved by a river between higher ground?'],
       ['Delta', 'sediment-built land at a river’s mouth', 'What type of landform is built from sediment at the mouth of the Nile?'],
     ]],
-    'world-landmarks': ['World Landmarks', [
-      ['Great Wall of China', 'a network of historic fortifications across northern China', 'Which landmark includes historic walls and watchtowers across northern China?'],
-      ['Pyramids of Giza', 'ancient Egyptian monumental tombs near Cairo', 'Which landmark group includes the Great Pyramid near Cairo?'],
-      ['Machu Picchu', 'an Inca site high in the Andes of Peru', 'Which Inca landmark has stone terraces above Peru’s Urubamba Valley?'],
-      ['Taj Mahal', 'a white-marble mausoleum in Agra, India', 'Which white-marble landmark in Agra was built by Shah Jahan?'],
-      ['Colosseum', 'an ancient Roman amphitheater in Rome', 'At which Roman landmark were gladiatorial contests held?'],
-      ['Eiffel Tower', 'an iron lattice tower in Paris', 'Which Paris landmark was built for the 1889 exposition?'],
-      ['Statue of Liberty', 'a monument in New York Harbor symbolizing liberty', 'Which copper monument in New York Harbor was gifted by France?'],
-      ['Sydney Opera House', 'a performing arts center with sail-like roofs in Sydney', 'Which Australian landmark has sail-like roofs beside Sydney Harbour?'],
-      ['Christ the Redeemer', 'a large statue of Jesus overlooking Rio de Janeiro', 'Which landmark statue stands atop Corcovado above Rio de Janeiro?'],
-      ['Petra', 'an ancient city carved into rock in Jordan', 'Which Jordanian landmark includes the rock-cut Treasury facade?'],
-      ['Angkor Wat', 'a vast temple complex in Cambodia', 'Which Khmer temple complex appears on Cambodia’s flag?'],
-      ['Chichén Itzá', 'a major Maya archaeological site in Mexico', 'Which Maya landmark in Mexico includes the El Castillo pyramid?'],
-      ['Stonehenge', 'a prehistoric stone circle in southern England', 'Which prehistoric English landmark consists of large standing stones arranged in rings?'],
-    ]],
+    'world-landmarks': ['World Landmarks', WORLD_LANDMARKS],
     'early-us-history': ['Early US History', [
       ['Jamestown', 'the first permanent English settlement in what became the United States', 'Which settlement was founded in Virginia in 1607 as the first permanent English settlement in what became the United States?'],
       ['Mayflower Compact', 'an agreement for self-government signed by Plymouth settlers', 'Which self-government agreement did Plymouth settlers sign in 1620?'],
@@ -910,6 +945,13 @@
   const flagQA = (data) => data.map(([code, country]) => ({ q: `{{flag:${code}}}`, a: country }));
 
   function lessonQA(data) {
+    /* A row may carry a fourth slot -- a short question and answer, such as
+     * ['In which country is the Taj Mahal?', 'India']. It is deliberately NOT
+     * made into a study card: a lesson deck requires every answer to be
+     * unique, because Multiple Choice draws its distractors from within the
+     * deck, and country answers repeat. Matchdle reads that slot directly,
+     * where repeated answers are fine and a definition would never fit a
+     * tile. */
     const conceptCards = data.flatMap(([term, definition, practiceQuestion]) => [
       { q: `Define “${term}”.`, a: definition },
       { q: `Which term is defined as “${definition}”?`, a: term },

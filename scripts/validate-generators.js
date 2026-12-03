@@ -88,6 +88,7 @@ const EXPECTED_PACKS_BY_CATEGORY = {
     ['scientific-method', 'Scientific Method'],
   ],
   'language-arts': [
+    ['books-authors', 'Books & Authors'],
     ['parts-speech', 'Parts of Speech'],
     ['grammar', 'Grammar Basics'],
     ['punctuation', 'Punctuation'],
@@ -106,6 +107,7 @@ const EXPECTED_PACKS_BY_CATEGORY = {
     ['world-landmarks', 'World Landmarks'],
   ],
   'history-arts-culture': [
+    ['films-directors', 'Films & Directors'],
     ['us-presidents', 'US Presidents'],
     ['early-us-history', 'Early US History'],
     ['modern-us-history', 'Modern US History'],
@@ -150,9 +152,10 @@ const priorExpansionPackIds = expectedPacks.map(pack => pack.id)
 assert(Array.isArray(categories), 'TOPIC_CATEGORIES must be an array.');
 assert(categories.length === 8, `Expected 8 categories; found ${categories.length}.`);
 assert(Array.isArray(packs), 'TOPIC_PACKS must be an array.');
-assert(packs.length === 65, `Expected 65 packs; found ${packs.length}.`);
+assert(packs.length === 67, `Expected 67 packs; found ${packs.length}.`);
 assert(ORIGINAL_PACK_IDS.length === 14, 'The pre-fc374eb pack list must contain 14 decks.');
-assert(priorExpansionPackIds.length === 43, 'The fc374eb expansion must contain 43 additional decks.');
+/* 43 at fc374eb, plus films-directors and books-authors added since. */
+assert(priorExpansionPackIds.length === 45, 'The expansion must contain 45 additional decks.');
 assert(MUSIC_PACK_IDS.length === 8, 'The music collection must contain 8 decks.');
 
 const categoryIds = new Set();
@@ -302,13 +305,19 @@ const structuredLessonIds = [
   'modern-us-history', 'ancient-civilizations', 'world-history',
   'inventors-inventions', 'art-music-terms',
 ];
+/* World Landmarks was widened to 43 entries, each with a short question and
+ * answer alongside the definition, so that Matchdle can use it -- a definition
+ * never fits a tile. It is deliberately no longer a 50-card deck. */
+const WIDENED_LESSON_ROWS = { 'world-landmarks': 43 };
 for (const id of structuredLessonIds) {
   const cards = getCards(id);
-  assert(cards.length === 50, `${id} should contain 50 focused lesson cards.`);
-  assert(cards.filter(card => normalize(card.q).startsWith('define “')).length === 13,
-    `${id} should contain 13 direct definition prompts.`);
-  assert(cards.filter(card => normalize(card.q).startsWith('which term is defined as “')).length === 13,
-    `${id} should contain 13 definition-to-term prompts.`);
+  const rows = WIDENED_LESSON_ROWS[id] || 13;
+  const expected = rows * 3 + 11;
+  assert(cards.length === expected, `${id} should contain ${expected} focused lesson cards.`);
+  assert(cards.filter(card => normalize(card.q).startsWith('define “')).length === rows,
+    `${id} should contain ${rows} direct definition prompts.`);
+  assert(cards.filter(card => normalize(card.q).startsWith('which term is defined as “')).length === rows,
+    `${id} should contain ${rows} definition-to-term prompts.`);
   assert(cards.filter(card => normalize(card.q).startsWith('match each term to its definition:')).length === 11,
     `${id} should contain 11 two-term review prompts.`);
   const practiceCards = cards.filter(card => {
@@ -317,8 +326,8 @@ for (const id of structuredLessonIds) {
       && !question.startsWith('which term is defined as “')
       && !question.startsWith('match each term to its definition:');
   });
-  assert(practiceCards.length === 13 && practiceCards.every(card => card.q.endsWith('?')),
-    `${id} should contain 13 deck-specific practice questions.`);
+  assert(practiceCards.length === rows && practiceCards.every(card => card.q.endsWith('?')),
+    `${id} should contain ${rows} deck-specific practice questions.`);
   assert(new Set(cards.map(card => normalize(card.a))).size === cards.length,
     `${id} should use unique visible answers so all 50 cards can be scheduled in Matching Pairs.`);
 }

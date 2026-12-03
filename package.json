@@ -1,7 +1,7 @@
 {
   "name": "flashcards-app",
   "private": true,
-  "type": "module",
+  "//": "No \"type\": \"module\" -- tools/ use .mjs, which node treats as ESM on its own, and setting it here breaks scripts/validate-generators.js, which is CommonJS.",
   "description": "Static site. Node is only here for the build and test scripts in tools/.",
   "scripts": {
     "check": "node tools/check-matchdle.mjs",
