@@ -30,6 +30,7 @@ const LAUNCH = '2027-01-01';
 const DECK_GAP = 2;
 const COOLDOWN = 18;
 const PAIR_COOLDOWN = 180;
+const CATEGORY_GAP = 3;
 
 /* Comfortably above today's longest (51 and 32). A tile is 140x145px, so a
  * runaway string doesn't wrap -- it overflows. This is a cheap proxy for the
@@ -198,6 +199,26 @@ test('the install icons exist and the page points at them', () => {
   for (const path of ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-180.png']) {
     assert.ok(sw.includes(`'${path}'`), `sw.js does not precache ${path}`);
   }
+});
+
+test('language days are spread out, not clustered', () => {
+  /* Seven of the fourteen decks are vocabulary, and nothing but this rule
+   * stops Japanese -> Portuguese -> French reading as three language days in
+   * a row. Live days only: the pre-launch tester days were generated before
+   * the rule existed and were frozen rather than reshuffled, so one pair of
+   * them sits a day apart. */
+  const live = sched.filter(e => e.date >= LAUNCH);
+  let last = -Infinity;
+  live.forEach((e, i) => {
+    if (!e.deckLabel.endsWith('vocabulary')) return;
+    assert.ok(i - last >= CATEGORY_GAP,
+      `${e.date}: a language day only ${i - last} day(s) after the last one`);
+    last = i;
+  });
+
+  /* and the spacing has to leave the languages a real share of the year */
+  const share = live.filter(e => e.deckLabel.endsWith('vocabulary')).length / live.length;
+  assert.ok(share > 0.15, `languages fell to ${Math.round(share * 100)}% of live days`);
 });
 
 test('the practice round points at a real pre-launch puzzle', () => {

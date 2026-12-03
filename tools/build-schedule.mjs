@@ -36,7 +36,18 @@ const COOLDOWN = Number(arg('cooldown', 18));        // days before a card may r
 const PAIR_COOLDOWN = Number(arg('paircooldown', 180)); // days before a contender pair may reappear
 const DECK_GAP = Number(arg('deckgap', 2));          // min days between appearances of the same deck
 const FLAVOR_GAP = Number(arg('flavorgap', 7));     // min days between the same *kind* of puzzle
+/* Seven of the fourteen decks are vocabulary. Deck spacing keeps Japanese off
+ * Japanese, but Japanese -> Portuguese -> French looks like three unrelated
+ * decks to it, and a quarter of all weeks ended up with three language days.
+ * This spaces the whole category, which clears the clustering while costing
+ * the language decks barely any ground. */
+const CATEGORY_GAP = Number(arg('categorygap', 3));
 const PRINT = Number(arg('print', 10));
+/* Days up to and including this date are copied from the existing schedule
+ * rather than rebuilt, and their cards, pairs and flavors prime the cooldowns
+ * so the seam honours every gap. Anything already played has to stay put:
+ * before launch that means today, and after launch it means every live day. */
+const FREEZE = arg('freeze', '');
 const dryRun = process.argv.includes('--dry-run');
 
 const GEN = resolve(repoRoot, 'app/generators.js');
@@ -128,6 +139,7 @@ const ENGLISH = extractArray(genSrc, 'SPANISH').map(r => r[0]);
 for (const [id, label, array, shape, overrides] of LANGUAGES) {
   DECKS[id] = {
     label: label + ' vocabulary',
+    category: 'language',
     packId: id,
     array,
     rows: () => {
@@ -255,15 +267,53 @@ const lastUsed = {};
 const deckLastUsed = {};
 const pairLastUsed = {};
 const flavorLastUsed = {};
+const categoryLastUsed = {};
 const schedule = [];
 const skipped = [];
 const start = new Date(START + 'T00:00:00Z');
 
+const categoryOf = deckId => pool[deckId].category || null;
+
+/* The days being kept, by date. Replaying them through the same bookkeeping
+ * is what lets the first rebuilt day honour the cooldowns across the seam. */
+const frozen = new Map();
+if (FREEZE) {
+  const existing = JSON.parse(readFileSync(OUT, 'utf8')).schedule;
+  for (const entry of existing) if (entry.date <= FREEZE) frozen.set(entry.date, entry);
+  if (!frozen.size) throw new Error(`--freeze=${FREEZE} matched no day in the existing schedule`);
+}
+
 for (let i = 0; i < DAYS; i++) {
   const date = new Date(start.getTime() + i * 86400000).toISOString().slice(0, 10);
+
+  const keep = frozen.get(date);
+  if (keep) {
+    if (keep.date !== date) throw new Error(`frozen day out of step at ${date}`);
+    const byKey = Object.fromEntries(pool[keep.deck].cards.map(c => [c.key, c]));
+    const contenders = keep.contenders.map(k => byKey[k]);
+    if (contenders.some(c => !c)) throw new Error(`${date}: a frozen contender is no longer in the deck`);
+    deckLastUsed[keep.deck] = i;
+    pairLastUsed[[...keep.contenders].sort().join('|')] = i;
+    flavorLastUsed[flavorOf(keep.deck, contenders)] = i;
+    const cat = categoryOf(keep.deck);
+    if (cat) categoryLastUsed[cat] = i;
+    for (const p of keep.pairs) lastUsed[p.key] = i;
+    schedule.push(keep);
+    continue;
+  }
+
   const rnd = mulberry32(seedFor('matchdle:' + date));
   let puzzle = null;
-  const available = Object.keys(pool).filter(d => !(d in deckLastUsed) || i - deckLastUsed[d] >= DECK_GAP);
+  let available = Object.keys(pool).filter(d => !(d in deckLastUsed) || i - deckLastUsed[d] >= DECK_GAP);
+  /* Hold a category back rather than rule it out: if every remaining deck is
+   * in it, a day with the category beats a day with no puzzle at all. */
+  if (CATEGORY_GAP) {
+    const rested = available.filter(d => {
+      const cat = categoryOf(d);
+      return !cat || !(cat in categoryLastUsed) || i - categoryLastUsed[cat] >= CATEGORY_GAP;
+    });
+    if (rested.length) available = rested;
+  }
   if (!available.length) { skipped.push({ date, why: `every deck used within ${DECK_GAP} days` }); continue; }
   for (const deckId of shuffled(available, rnd)) {
     puzzle = buildPuzzle(deckId, rnd, lastUsed, i, pairLastUsed, flavorLastUsed);
@@ -271,6 +321,8 @@ for (let i = 0; i < DAYS; i++) {
   }
   if (!puzzle) { skipped.push({ date, why: 'no deck could build a valid puzzle' }); continue; }
   deckLastUsed[puzzle.deck] = i;
+  const cat = categoryOf(puzzle.deck);
+  if (cat) categoryLastUsed[cat] = i;
 
   pairLastUsed[puzzle.pairId] = i;
   flavorLastUsed[puzzle.flavor] = i;
@@ -293,7 +345,7 @@ const byDeck = {};
 for (const p of schedule) byDeck[p.deck] = (byDeck[p.deck] || 0) + 1;
 const tierOnly = schedule.filter(p => p.mode === 'tier-only').length;
 
-console.log(`${schedule.length} of ${DAYS} days scheduled from ${START}  (deck gap ${DECK_GAP}, flavor gap ${FLAVOR_GAP})`);
+console.log(`${schedule.length} of ${DAYS} days scheduled from ${START}  (deck gap ${DECK_GAP}, flavor gap ${FLAVOR_GAP}, category gap ${CATEGORY_GAP}${FREEZE ? `, frozen through ${FREEZE}` : ''})`);
 if (skipped.length) {
   const why = {};
   for (const s of skipped) why[s.why] = (why[s.why] || 0) + 1;
