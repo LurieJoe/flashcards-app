@@ -45,7 +45,7 @@ const CATEGORY_GAP = Number(arg('categorygap', 3));
 const PRINT = Number(arg('print', 10));
 /* Days up to and including this date are copied from the existing schedule
  * rather than rebuilt, and their cards, pairs and flavors prime the cooldowns
- * so the seam honours every gap. Anything already played has to stay put:
+ * so the seam honors every gap. Anything already played has to stay put:
  * before launch that means today, and after launch it means every live day. */
 const FREEZE = arg('freeze', '');
 const dryRun = process.argv.includes('--dry-run');
@@ -127,6 +127,18 @@ const DECKS = {
      * and it names its own subject anyway -- 'an iron lattice tower in Paris'
      * gives the answer away. Landmark to country is short, and genuinely
      * confusable once you leave the famous ones. */
+    card: ([term, , , short]) => ({ key: term, q: short[0], a: short[1] }),
+  },
+  continents: {
+    label: 'Continents and landforms',
+    packId: 'continents-landforms',
+    array: 'CONTINENTS_LANDFORMS',
+    card: ([term, , , short]) => ({ key: term, q: short[0], a: short[1] }),
+  },
+  civilizations: {
+    label: 'Ancient civilizations',
+    packId: 'ancient-civilizations',
+    array: 'ANCIENT_CIVILIZATIONS',
     card: ([term, , , short]) => ({ key: term, q: short[0], a: short[1] }),
   },
   usPresidents: {
@@ -304,7 +316,7 @@ const start = new Date(START + 'T00:00:00Z');
 const categoryOf = deckId => pool[deckId].category || null;
 
 /* The days being kept, by date. Replaying them through the same bookkeeping
- * is what lets the first rebuilt day honour the cooldowns across the seam. */
+ * is what lets the first rebuilt day honor the cooldowns across the seam. */
 const frozen = new Map();
 if (FREEZE) {
   const existing = JSON.parse(readFileSync(OUT, 'utf8')).schedule;

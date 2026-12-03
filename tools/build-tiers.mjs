@@ -99,6 +99,31 @@ const CURATED = {
     ],
   },
 
+  /* ---- Continents, oceans and landforms ----
+   * A short clue against the term. The continents place themselves; the work
+   * is in the landform vocabulary, where isthmus, strait and peninsula all
+   * describe narrow things between larger things. */
+  continents: {
+    common: ['Asia', 'Africa', 'Europe', 'North America', 'South America',
+      'Australia', 'Antarctica', 'Pacific Ocean', 'Atlantic Ocean', 'Mountain',
+      'Valley', 'Glacier', 'Bay'],
+    hard: ['Isthmus', 'Estuary', 'Basin', 'Cape', 'Fjord', 'Tributary',
+      'Archipelago', 'Plateau', 'Southern Ocean', 'Black Sea', 'Reef'],
+  },
+
+  /* ---- Ancient civilizations ----
+   * Civilization to modern country. Egypt, Greece and Rome place themselves;
+   * the work is in the ones people have heard of but cannot site. Note that
+   * families here must pair cards with DIFFERENT answers -- four of these sat
+   * in Iraq, and two tiles reading Iraq can never share a board. */
+  civilizations: {
+    common: ['Ancient Egypt', 'Ancient Greece', 'Roman Empire', 'Roman Republic',
+      'Aztec Empire', 'Inca Empire', 'Shang dynasty', 'Mesopotamia', 'Babylon',
+      'Great Zimbabwe', 'Mali Empire'],
+    hard: ['Hittites', 'Minoans', 'Etruscans', 'Kingdom of Kush', 'Gupta Empire',
+      'Toltec', 'Zapotec', 'Moche', 'Nazca', 'Cahokia', 'J\u014dmon', 'Srivijaya'],
+  },
+
   /* ---- World landmarks ----
    * Landmark to country. Tier the pairing: everyone puts the Eiffel Tower in
    * France, and the hard ones are the places people have heard of but
@@ -124,7 +149,7 @@ const CURATED = {
    * War and FDR by the Second World War, then order the rest around them.
    *
    * Tier the pairing, not the fame. Both Bushes are household names and
-   * neither is hard to recognise; telling #41 from #43 is hard, so the one
+   * neither is hard to recognize; telling #41 from #43 is hard, so the one
    * that has to be told apart is tagged hard. The same goes for the
    * Roosevelts, the Adamses, the Harrisons and the Johnsons. */
   usPresidents: {
@@ -344,7 +369,7 @@ const FAMILIES = {
   },
 
   /* Abbreviations compete by first letter, not geography: MS/MO/MN/MT is the
-   * trap, and Maine sits in it while its neighbours do not. */
+   * trap, and Maine sits in it while its neighbors do not. */
   usStates: {
     'm-cluster': ['Maine', 'Maryland', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana'],
     'a-cluster': ['Alabama', 'Alaska', 'Arizona', 'Arkansas'],
@@ -356,6 +381,31 @@ const FAMILIES = {
     'o-cluster': ['Ohio', 'Oklahoma', 'Oregon'],
     's-cluster': ['South Carolina', 'South Dakota'],
     'v-cluster': ['Vermont', 'Virginia'],
+  },
+
+  /* The landform words are the whole point of this deck: a player who knows
+   * roughly what is being described still has to pick the right word for it. */
+  continents: {
+    'narrow-things': ['Isthmus', 'Strait', 'Peninsula', 'Cape'],
+    'low-ground': ['Valley', 'Basin', 'Canyon', 'Plain'],
+    'river-mouths': ['Delta', 'Estuary', 'Tributary'],
+    'coastal-water': ['Gulf', 'Bay', 'Fjord', 'Reef'],
+    'island-and-ice': ['Archipelago', 'Glacier', 'Dune', 'Plateau'],
+    'oceans': ['Southern Ocean', 'Arctic Ocean', 'Indian Ocean', 'Pacific Ocean'],
+    'seas': ['Black Sea', 'Red Sea', 'Caribbean Sea', 'Mediterranean Sea'],
+  },
+
+  /* Each pair here has to answer a different country, or conflictFree throws
+   * the board out before difficulty ever comes into it. */
+  civilizations: {
+    'near-east': ['Hittites', 'Phoenicians', 'Assyria'],
+    'mediterranean-bronze-age': ['Minoans', 'Etruscans', 'Phoenicians'],
+    'nile-and-horn': ['Kingdom of Kush', 'Kingdom of Aksum', 'Carthage'],
+    'south-asia': ['Gupta Empire', 'Indus Valley Civilization', 'Maurya Empire'],
+    'mesoamerica': ['Toltec', 'Zapotec', 'Olmec', 'Maya civilization'],
+    'pre-columbian-americas': ['Moche', 'Nazca', 'Cahokia', 'Ancestral Puebloans',
+      'Maya civilization'],
+    'maritime-asia': ['J\u014dmon', 'Srivijaya', 'Khmer Empire'],
   },
 
   /* Landmarks compete by region: a player who knows a site is "somewhere in
@@ -551,6 +601,8 @@ const MEASURED_INELIGIBLE = {
   // measured 2026-12-03: every numbered president fits at 140px, font xl
   usPresidents: [],
   landmarks: [],
+  civilizations: [],
+  continents: [],
   booksAuthors: [],
   filmsDirectors: [],
   spanish: [], french: [], german: [], italian: [], japanese: [], mandarin: [],
@@ -568,6 +620,8 @@ const SOURCES = {
   elements:      { array: 'ELEMENTS',      keyIndex: 0 },
   usPresidents:  { array: 'PRESIDENTS',    keyIndex: 1 },
   landmarks:     { array: 'WORLD_LANDMARKS', keyIndex: 0 },
+  civilizations: { array: 'ANCIENT_CIVILIZATIONS', keyIndex: 0 },
+  continents:    { array: 'CONTINENTS_LANDFORMS', keyIndex: 0 },
   booksAuthors:  { array: 'BOOKS_AUTHORS', keyIndex: 0 },
   filmsDirectors:{ array: 'FILMS_DIRECTORS', keyIndex: 0 },
   /* All seven language decks are keyed by the shared English column. */

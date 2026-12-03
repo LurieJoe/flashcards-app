@@ -6,7 +6,7 @@
  * things a bad rebuild would quietly break. Run it after every
  * build-schedule.mjs run, before committing.
  *
- * It checks the DATA. The page's behaviour -- countdown, preview, practice,
+ * It checks the DATA. The page's behavior -- countdown, preview, practice,
  * stats -- is tools/test-matchdle.mjs, which needs jsdom.
  */
 import { test } from 'node:test';
@@ -133,6 +133,40 @@ test('matchdle.js unescapes before it draws a tile', () => {
     'matchdle.js has no display() that unescapes \\;');
   assert.match(js, /el\.textContent = display\(text\);/,
     'renderSide draws raw text instead of display(text)');
+});
+
+test('player-facing text uses US spelling', () => {
+  /* The site and the app are written in US English. This only checks what a
+   * player actually reads -- tile text and the fun facts -- not code comments
+   * or aria attributes, where "labelledby" is the HTML spelling and correct. */
+  const BRITISH = [
+    'colour', 'centre', 'centred', 'metre', 'litre', 'theatre', 'defence',
+    'offence', 'organise', 'realise', 'recognise', 'analyse', 'catalogue',
+    'travelled', 'modelling', 'programme', 'behaviour', 'favourite', 'honour',
+    'humour', 'neighbour', 'flavour', 'armour', 'rumour', 'sceptic', 'storey',
+    'whilst', 'amongst', 'judgement', 'ageing', 'marvellous', 'fulfil',
+    'rivalled', 'labelled',
+  ];
+  /* Chemistry keeps the IUPAC spelling; it is the element's formal name. */
+  const ALLOWED = [/Aluminium/];
+
+  const offenders = [];
+  const look = (where, text) => {
+    const clean = ALLOWED.reduce((t, re) => t.replace(re, ''), String(text));
+    for (const word of BRITISH) {
+      if (new RegExp(`\\b${word}`, 'i').test(clean)) offenders.push(`${where}: ${word} -- ${text}`);
+    }
+  };
+  for (const entry of sched) {
+    for (const pair of entry.pairs) {
+      look(`${entry.date} ${pair.key} (q)`, pair.q);
+      look(`${entry.date} ${pair.key} (a)`, pair.a);
+    }
+  }
+  for (const [key, value] of Object.entries(facts)) {
+    if (!key.startsWith('_')) look(`facts ${key}`, typeof value === 'string' ? value : value?.text);
+  }
+  assert.deepEqual(offenders.slice(0, 5), [], `${offenders.length} British spellings in player-facing text`);
 });
 
 test('every flag placeholder has an SVG behind it', () => {

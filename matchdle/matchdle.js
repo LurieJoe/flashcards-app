@@ -140,7 +140,7 @@
   };
 
   /* The schedule is finite. Without this, a date past the last entry fell
-   * through to index 0 and quietly served puzzle #1 again, labelled a
+   * through to index 0 and quietly served puzzle #1 again, labeled a
    * preview, with nobody's stats recording. */
   function outOfPuzzles(lastDate) {
     $('play').hidden = true;
