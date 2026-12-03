@@ -308,7 +308,8 @@ const structuredLessonIds = [
 /* World Landmarks was widened to 43 entries, each with a short question and
  * answer alongside the definition, so that Matchdle can use it -- a definition
  * never fits a tile. It is deliberately no longer a 50-card deck. */
-const WIDENED_LESSON_ROWS = { 'world-landmarks': 43 };
+const WIDENED_LESSON_ROWS = { 'world-landmarks': 43, 'continents-landforms': 36,
+  'ancient-civilizations': 36 };
 for (const id of structuredLessonIds) {
   const cards = getCards(id);
   const rows = WIDENED_LESSON_ROWS[id] || 13;

@@ -40,6 +40,16 @@
       hard: ["Petra","Angkor Wat","Borobudur","Moai of Easter Island","Nazca Lines","Milford Sound","Mont-Saint-Michel","Himeji Castle","Table Mountain","Cliffs of Moher","Hagia Sophia","Alhambra","Neuschwanstein Castle","Chichén Itzá","Terracotta Army"],
       ineligible: [],
     },
+    civilizations: {
+      common: ["Ancient Egypt","Ancient Greece","Roman Empire","Roman Republic","Aztec Empire","Inca Empire","Shang dynasty","Mesopotamia","Babylon","Great Zimbabwe","Mali Empire"],
+      hard: ["Hittites","Minoans","Etruscans","Kingdom of Kush","Gupta Empire","Toltec","Zapotec","Moche","Nazca","Cahokia","Jōmon","Srivijaya"],
+      ineligible: [],
+    },
+    continents: {
+      common: ["Asia","Africa","Europe","North America","South America","Australia","Antarctica","Pacific Ocean","Atlantic Ocean","Mountain","Valley","Glacier","Bay"],
+      hard: ["Isthmus","Estuary","Basin","Cape","Fjord","Tributary","Archipelago","Plateau","Southern Ocean","Black Sea","Reef"],
+      ineligible: [],
+    },
     booksAuthors: {
       common: ["Dracula","Frankenstein","1984","The Hobbit","Moby-Dick","Pride and Prejudice","Oliver Twist","The Raven","Little Women","Treasure Island","The Jungle Book","Peter Pan","Robinson Crusoe","The Odyssey","Romeo and Juliet","Don Quixote","The Great Gatsby","To Kill a Mockingbird","The Old Man and the Sea","Brave New World","The Catcher in the Rye","Lord of the Flies","The Grapes of Wrath","Fahrenheit 451","Inferno","Pippi Longstocking","All Quiet on the Western Front"],
       hard: ["The Magic Mountain","The Leopard","Dream of the Red Chamber","Gitanjali","Palace Walk","Hunger","Disgrace","The Cherry Orchard","The God of Small Things","King Solomon’s Mines","We","Naked Lunch","Nausea","The Second Sex","Swann’s Way","Dead Souls","Fathers and Sons","Their Eyes Were Watching God","Go Tell It on the Mountain","Native Son","The House of the Spirits","Ficciones","Hopscotch","Snow Country","Kokoro","The Tale of Genji","Germinal","The Red and the Black","Père Goriot","The Castle of Otranto","Antigone","Medea","Middlemarch","Tess of the d’Urbervilles","Heart of Darkness","The Sound and the Fury","Mrs Dalloway"],
@@ -864,6 +874,159 @@
       ],
       "Virginia": [
         "v-cluster"
+      ]
+    },
+    "continents": {
+      "Isthmus": [
+        "narrow-things"
+      ],
+      "Strait": [
+        "narrow-things"
+      ],
+      "Peninsula": [
+        "narrow-things"
+      ],
+      "Cape": [
+        "narrow-things"
+      ],
+      "Valley": [
+        "low-ground"
+      ],
+      "Basin": [
+        "low-ground"
+      ],
+      "Canyon": [
+        "low-ground"
+      ],
+      "Plain": [
+        "low-ground"
+      ],
+      "Delta": [
+        "river-mouths"
+      ],
+      "Estuary": [
+        "river-mouths"
+      ],
+      "Tributary": [
+        "river-mouths"
+      ],
+      "Gulf": [
+        "coastal-water"
+      ],
+      "Bay": [
+        "coastal-water"
+      ],
+      "Fjord": [
+        "coastal-water"
+      ],
+      "Reef": [
+        "coastal-water"
+      ],
+      "Archipelago": [
+        "island-and-ice"
+      ],
+      "Glacier": [
+        "island-and-ice"
+      ],
+      "Dune": [
+        "island-and-ice"
+      ],
+      "Plateau": [
+        "island-and-ice"
+      ],
+      "Southern Ocean": [
+        "oceans"
+      ],
+      "Arctic Ocean": [
+        "oceans"
+      ],
+      "Indian Ocean": [
+        "oceans"
+      ],
+      "Pacific Ocean": [
+        "oceans"
+      ],
+      "Black Sea": [
+        "seas"
+      ],
+      "Red Sea": [
+        "seas"
+      ],
+      "Caribbean Sea": [
+        "seas"
+      ],
+      "Mediterranean Sea": [
+        "seas"
+      ]
+    },
+    "civilizations": {
+      "Hittites": [
+        "near-east"
+      ],
+      "Phoenicians": [
+        "near-east",
+        "mediterranean-bronze-age"
+      ],
+      "Assyria": [
+        "near-east"
+      ],
+      "Minoans": [
+        "mediterranean-bronze-age"
+      ],
+      "Etruscans": [
+        "mediterranean-bronze-age"
+      ],
+      "Kingdom of Kush": [
+        "nile-and-horn"
+      ],
+      "Kingdom of Aksum": [
+        "nile-and-horn"
+      ],
+      "Carthage": [
+        "nile-and-horn"
+      ],
+      "Gupta Empire": [
+        "south-asia"
+      ],
+      "Indus Valley Civilization": [
+        "south-asia"
+      ],
+      "Maurya Empire": [
+        "south-asia"
+      ],
+      "Toltec": [
+        "mesoamerica"
+      ],
+      "Zapotec": [
+        "mesoamerica"
+      ],
+      "Olmec": [
+        "mesoamerica"
+      ],
+      "Maya civilization": [
+        "mesoamerica",
+        "pre-columbian-americas"
+      ],
+      "Moche": [
+        "pre-columbian-americas"
+      ],
+      "Nazca": [
+        "pre-columbian-americas"
+      ],
+      "Cahokia": [
+        "pre-columbian-americas"
+      ],
+      "Ancestral Puebloans": [
+        "pre-columbian-americas"
+      ],
+      "Jōmon": [
+        "maritime-asia"
+      ],
+      "Srivijaya": [
+        "maritime-asia"
+      ],
+      "Khmer Empire": [
+        "maritime-asia"
       ]
     },
     "landmarks": {
