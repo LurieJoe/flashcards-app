@@ -98,6 +98,30 @@ function playOut(w) {
   }
 }
 
+const dayOf = date => {
+  const a = '2027-01-01'.split('-').map(Number), b = date.split('-').map(Number);
+  return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000) + 1;
+};
+
+/* Solves the board from the schedule, so a test can bank a win rather than
+ * hope playOut stumbles into one. */
+function winGame(w, date) {
+  const entry = schedule.find(e => e.date === date);
+  const un = v => String(v).replace(/\\;/g, ';');
+  const tiles = () => [...w.document.querySelectorAll('.match-tile')];
+  for (const pair of entry.pairs) {
+    const q = tiles().find(t => t.textContent.trim() === un(pair.q));
+    const a = tiles().find(t => t.textContent.trim() === un(pair.a));
+    assert.ok(q && a, `${date}: no tiles for ${pair.key}`);
+    q.click(); a.click();
+  }
+  assert.ok(!$(w, 'submit').disabled, `${date}: submit stayed disabled`);
+  $(w, 'submit').click();
+}
+
+const carry = w => Object.fromEntries(
+  Object.keys(w.localStorage).map(k => [k, w.localStorage.getItem(k)]));
+
 test('before launch and without the tester link, it counts down', async () => {
   const { w, done } = await boot({ date: '2026-12-10' });
   try {
@@ -115,7 +139,7 @@ test('the tester link plays the puzzle scheduled for that day', async () => {
     assert.equal(tiles(w).length, 10);
     assert.match($(w, 'subtitle').textContent, new RegExp(deckOn('2026-12-10')));
     assert.match(noteText(w), /Preview\./);
-    assert.match(noteText(w), /streak and stats aren't saved/);
+    assert.match(noteText(w), /rehearsal and won't carry over/);
   } finally { done(); }
 });
 
@@ -154,9 +178,12 @@ test('a stranger with no flag still sees the countdown', async () => {
 });
 
 test('the remembered flag is cleaned up once launch has passed', async () => {
-  const { w, done } = await boot({ date: '2027-01-02', seed: { 'matchdle:preview': '1' } });
+  const { w, done } = await boot({ date: '2027-01-02',
+    seed: { 'matchdle:preview': '1', 'matchdle:stats:preview': '{"played":9}' } });
   try {
     assert.equal(w.localStorage.getItem('matchdle:preview'), null, 'the flag outlived launch');
+    assert.equal(w.localStorage.getItem('matchdle:stats:preview'), null,
+      'the tester streak outlived launch');
     assert.equal(noteText(w), null, 'a live day was flagged as a preview');
     assert.equal(tiles(w).length, 10);
   } finally { done(); }
@@ -220,6 +247,90 @@ test('the shared text puts the turtle at the end of the title line', async () =>
   } finally { done(); }
 });
 
+test('badges are earned on the best streak and survive a broken one', async () => {
+  const chip = w => { const c = $(w, 'streak-chip'); return c.hidden ? null : c.textContent; };
+
+  /* Nothing yet: the chip explains what to aim at rather than sitting empty. */
+  let { w, done } = await boot({ date: '2027-03-04' });
+  try {
+    assert.match(chip(w), /Win 3 days in a row to earn Quick Study/);
+  } finally { done(); }
+
+  /* Three days banked, then the run breaks. The badge stays. */
+  const stats = best => JSON.stringify({ played: best, wins: best, streak: 0,
+    maxStreak: best, lastWonDay: 1, lastFinishedDay: 1, dist: [best, 0, 0, 0] });
+
+  ({ w, done } = await boot({ date: '2027-03-04', seed: { 'matchdle:stats': stats(3) } }));
+  try {
+    const text = chip(w);
+    assert.ok(!/day streak/.test(text), `a broken streak was still advertised: ${text}`);
+    assert.match(text, /Quick Study/, 'the earned badge vanished with the streak');
+    assert.match(text, /Next: Sharp Eye at 7 days/);
+  } finally { done(); }
+
+  /* Close to the next one, the copy turns into a countdown. */
+  ({ w, done } = await boot({ date: '2027-03-04',
+    seed: { 'matchdle:stats': JSON.stringify({ played: 5, wins: 5, streak: 5, maxStreak: 5,
+      lastWonDay: dayOf('2027-03-03'), lastFinishedDay: dayOf('2027-03-03'), dist: [5,0,0,0] }) } }));
+  try {
+    assert.match(chip(w), /2 more days to Sharp Eye/);
+  } finally { done(); }
+
+  /* And the dialog lists every rung, marking what is earned and what is next. */
+  ({ w, done } = await boot({ date: '2027-03-04', seed: { 'matchdle:stats': stats(30) } }));
+  try {
+    $(w, 'stats-btn').click();
+    const rows = [...$(w, 'stats-modal').querySelectorAll('.md-rank')];
+    assert.equal(rows.length, 6, 'the badge list is not six rungs');
+    assert.equal(rows.filter(r => r.classList.contains('is-earned')).length, 4,
+      'a 30-day best should have earned four badges');
+    const next = rows.find(r => r.classList.contains('is-next'));
+    assert.match(next.textContent, /Ace/, 'the next rung after 30 days should be Ace');
+    assert.match(next.textContent, /90 days/);
+    assert.match(next.textContent, /UP NEXT/);
+  } finally { done(); }
+});
+
+test('the practice round never shows a streak chip', async () => {
+  const { w, done } = await boot({ date: '2027-03-04', search: '?practice=1',
+    seed: { 'matchdle:stats': JSON.stringify({ played: 9, wins: 9, streak: 9, maxStreak: 9,
+      lastWonDay: 9, lastFinishedDay: 9, dist: [9,0,0,0] }) } });
+  try {
+    assert.ok($(w, 'streak-chip').hidden, 'practice advertised a streak');
+  } finally { done(); }
+});
+
+test('the result card offers a brag when a badge is newly crossed', async () => {
+  /* Two days banked and yesterday won, so today's win makes it three. */
+  const seed = { 'matchdle:stats': JSON.stringify({ played: 2, wins: 2, streak: 2, maxStreak: 2,
+    lastWonDay: dayOf('2027-03-03'), lastFinishedDay: dayOf('2027-03-03'), dist: [2,0,0,0] }) };
+  const { w, done } = await boot({ date: '2027-03-04', seed });
+  try {
+    winGame(w, '2027-03-04');
+    const card = $(w, 'result').textContent;
+    assert.match(card, /New badge/, 'crossing a threshold went unmentioned');
+    assert.match(card, /Quick Study/);
+    const brag = [...$(w, 'result').querySelectorAll('button')]
+      .find(b => b.textContent === 'Brag about it');
+    assert.ok(brag, 'no brag button');
+    brag.click();
+    await new Promise(r => setTimeout(r, 0));
+    assert.match(w.__copied[0], /Quick Study \u2014 Matchdle/u);
+    assert.match(w.__copied[0], /Picking this up fast/);
+  } finally { done(); }
+});
+
+test('standing above a threshold is not the same as crossing it', async () => {
+  const seed = { 'matchdle:stats': JSON.stringify({ played: 40, wins: 40, streak: 40, maxStreak: 40,
+    lastWonDay: dayOf('2027-03-03'), lastFinishedDay: dayOf('2027-03-03'), dist: [40,0,0,0] }) };
+  const { w, done } = await boot({ date: '2027-03-04', seed });
+  try {
+    winGame(w, '2027-03-04');
+    assert.ok(!/New badge/.test($(w, 'result').textContent),
+      'a badge earned long ago was announced again');
+  } finally { done(); }
+});
+
 test('the result card keeps the numbers behind a button, as Mapdle does', async () => {
   const { w, done } = await boot({ date: '2027-03-04' });
   try {
@@ -242,15 +353,99 @@ test('the result card keeps the numbers behind a button, as Mapdle does', async 
   } finally { done(); }
 });
 
-test('a tester finishing a puzzle leaves no stats behind', async () => {
+test('a tester keeps a streak, in a drawer of its own', async () => {
   const { w, done } = await boot({ date: '2026-12-11', search: '?preview' });
   try {
     playOut(w);
     assert.ok(shown($(w, 'result')));
     assert.match($(w, 'result').textContent, /Matchdle preview/);
-    assert.ok(!Object.keys(w.localStorage).includes('matchdle:stats'),
-      'a preview game wrote stats');
+    assert.ok(w.localStorage.getItem('matchdle:stats:preview'),
+      'a tester game recorded nothing');
+    assert.equal(w.localStorage.getItem('matchdle:stats'), null,
+      'a tester game touched the real stats');
   } finally { done(); }
+});
+
+test('a tester who already played gets those days counted, not lost', async () => {
+  /* Finished tester days were being written all along, one key per date.
+   * The streak is rebuilt from them the first time stats exist. */
+  const preLaunch = schedule.filter(e => e.date < '2027-01-01').map(e => e.date);
+  const [d1, d2, d3, d4] = preLaunch;
+  const seed = { 'matchdle:preview': '1' };
+  const won = { over: true, locked: [0, 1, 2, 3, 4], rounds: ['a'] };
+  const lost = { over: true, locked: [0, 1], rounds: ['a', 'b', 'c'] };
+  seed[`matchdle:preview:${d1}`] = JSON.stringify(won);
+  seed[`matchdle:preview:${d2}`] = JSON.stringify(won);
+  seed[`matchdle:preview:${d3}`] = JSON.stringify(lost);
+  seed[`matchdle:preview:${d4}`] = JSON.stringify(won);
+
+  const { w, done } = await boot({ date: '2026-12-20', search: '?preview', seed });
+  try {
+    const s = JSON.parse(w.localStorage.getItem('matchdle:stats:preview'));
+    assert.equal(s.played, 4, 'played did not count the days already on disk');
+    assert.equal(s.wins, 3, 'wins miscounted');
+    assert.equal(s.maxStreak, 2, 'the two-day run before the loss was lost');
+    assert.equal(s.streak, 1, 'the run after the loss should be 1');
+    assert.deepEqual(s.dist, [3, 0, 0, 1], 'the distribution does not match what was played');
+    assert.equal(w.localStorage.getItem('matchdle:stats'), null,
+      'the backfill touched the real stats');
+  } finally { done(); }
+});
+
+test('the backfill runs once and never doubles a day', async () => {
+  const d1 = schedule[0].date;
+  const seed = {
+    'matchdle:preview': '1',
+    [`matchdle:preview:${d1}`]: JSON.stringify({ over: true, locked: [0,1,2,3,4], rounds: ['a'] }),
+    'matchdle:stats:preview': JSON.stringify({ played: 1, wins: 1, streak: 1, maxStreak: 1,
+                                               lastWonDay: 1, lastFinishedDay: 1, dist: [1,0,0,0] }),
+  };
+  const { w, done } = await boot({ date: '2026-12-20', search: '?preview', seed });
+  try {
+    assert.equal(JSON.parse(w.localStorage.getItem('matchdle:stats:preview')).played, 1,
+      'an existing tester record was replayed on top of itself');
+  } finally { done(); }
+});
+
+test('a streak builds day over day and resets on a day missed', async () => {
+  /* The mechanic the whole game turns on, and the one nobody can exercise
+   * before launch: finish three days running, skip the fourth, come back. */
+  let storage = {};
+  const play = async date => {
+    const { w, done } = await boot({ date, seed: storage });
+    try {
+      winGame(w, date);
+      assert.ok(shown($(w, 'result')), `${date}: no result card`);
+      storage = carry(w);
+      return JSON.parse(w.localStorage.getItem('matchdle:stats'));
+    } finally { done(); }
+  };
+
+  let s1 = await play('2027-01-01');
+  assert.deepEqual([s1.played, s1.wins, s1.streak, s1.maxStreak], [1, 1, 1, 1]);
+
+  const s2 = await play('2027-01-02');
+  assert.deepEqual([s2.played, s2.streak, s2.maxStreak], [2, 2, 2]);
+
+  const s3 = await play('2027-01-03');
+  assert.deepEqual([s3.played, s3.streak, s3.maxStreak], [3, 3, 3]);
+
+  /* 2027-01-04 goes unplayed. Before the next game is finished the stored
+   * streak is still 3 -- it is the read that decays it, not a write. */
+  const { w, done } = await boot({ date: '2027-01-05', seed: storage });
+  try {
+    assert.equal(JSON.parse(w.localStorage.getItem('matchdle:stats')).streak, 3,
+      'the stored streak was rewritten by a mere visit');
+    $(w, 'stats-btn').click();
+    const shownStreak = [...$(w, 'stats-modal').querySelectorAll('.md-stat')]
+      .find(n => n.textContent.includes('Streak'));
+    assert.match(shownStreak.textContent, /^0/, 'a missed day still showed a live streak');
+  } finally { done(); }
+
+  const s5 = await play('2027-01-05');
+  assert.deepEqual([s5.played, s5.wins, s5.streak], [4, 4, 1], 'the streak did not reset');
+  assert.equal(s5.maxStreak, 3, 'the best streak was lost');
+  assert.deepEqual(s5.dist, [4, 0, 0, 0], 'four first-try wins were not recorded as such');
 });
 
 test('the practice round saves nothing at all and starts fresh', async () => {

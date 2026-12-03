@@ -20,6 +20,7 @@
   /* The practice round always plays this entry -- a real, well-formed puzzle
    * dated before launch, so it is never anybody's live puzzle. */
   const PRACTICE_DATE = '2026-12-01';
+  const SHARE_HOST = 'flashcardflurry.com/matchdle';
   const SCHEDULE_URL = 'schedule.json';
   const FACTS_URL = 'facts.json';
   const FLAG_RE = /^\{\{flag:([A-Za-z]{2})\}\}$/;
@@ -173,7 +174,7 @@
       lead.textContent = state.isPractice ? 'Practice round.' : 'Preview.';
       note.replaceChildren(lead, document.createTextNode(state.isPractice
         ? ' Nothing here counts toward your stats or streak.'
-        : ` Matchdle opens ${prettyDate(LAUNCH)}. Your streak and stats aren't saved yet.`));
+        : ` Matchdle opens ${prettyDate(LAUNCH)}. Your streak here is a rehearsal and won't carry over.`));
       note.hidden = false;
     }
 
@@ -193,6 +194,7 @@
      * someone who just clicked through to the practice round from the help
      * dialog itself, which would reopen it on top of the board. */
     if (window.MDHelp && !window.MDHelp.seen() && !state.over && !state.isPractice) window.MDHelp.open();
+    paintChip();
   }
 
   /* Pairs still needing assignment. Locked ones are done, so this shrinks as
@@ -502,7 +504,7 @@
       close();
       /* Repaint whatever is already on screen with the new numbers. */
       const body = $('stats-body');
-      if (body && body.firstChild) body.replaceChildren(statsNode(statsStore.read()));
+      if (body && body.firstChild) body.replaceChildren(statsNode(statsFor().read()));
     }, { once: true });
     $('import-no')?.addEventListener('click', close, { once: true });
 
@@ -555,7 +557,7 @@
     const openStats = () => {
       if (statsModal.open) return;
       const body = $('stats-body');
-      body.replaceChildren(statsNode(statsStore.read()));
+      body.replaceChildren(statsNode(statsFor().read()));
       if (typeof statsModal.showModal === 'function') statsModal.showModal();
       else statsModal.setAttribute('open', '');
       startTicking();
@@ -567,6 +569,8 @@
     $('stats-btn')?.addEventListener('click', openStats);
     $('stats-close')?.addEventListener('click', closeStats);
     statsModal.addEventListener('click', e => { if (e.target === statsModal) closeStats(); });
+
+    $('streak-chip')?.addEventListener('click', openStats);
 
     window.MDStats = { open: openStats };
   }
@@ -590,7 +594,7 @@
       : state.isPreview
         ? `Matchdle preview  ${score} \u{1F422}`
         : `Matchdle #${state.dayNumber}  ${score} \u{1F422}`;
-    return [title, state.puzzle.deckLabel, shareGrid(), 'flashcardflurry.com/matchdle'].join('\n');
+    return [title, state.puzzle.deckLabel, shareGrid(), SHARE_HOST].join('\n');
   }
 
   /* Prefer a fact about something they actually got wrong on the first try --
@@ -625,6 +629,11 @@
    * both games: the stored streak is only ever extended or reset on a finish,
    * and it is decayed at *read* time by currentStreak(). That way a streak
    * doesn't silently die just because the player hasn't opened the page. */
+  /* Testers play a real streak for the month before launch, but into their
+   * own drawer. Nobody should arrive on day one with a head start, so this
+   * key is deleted the first time the live game loads. */
+  const PREVIEW_STATS_KEY = 'matchdle:stats:preview';
+
   const statsStore = {
     KEY: 'matchdle:stats',
     empty: () => ({ played: 0, wins: 0, streak: 0, maxStreak: 0,
@@ -644,9 +653,88 @@
     write(v) { try { localStorage.setItem(this.KEY, JSON.stringify(v)); } catch { /* ignore */ } },
   };
 
+  /* Same shape, different drawer. Practice gets neither. */
+  const previewStats = { ...statsStore, KEY: PREVIEW_STATS_KEY };
+  const statsFor = () => (state.isPreview ? previewStats : statsStore);
+
+  /* Tester stats arrived late. Every finished tester day was already written
+   * to its own matchdle:preview:<date> key, so the streak can be rebuilt from
+   * what was actually played rather than starting from today. Runs once, on
+   * the first load after this shipped -- after that the key exists. */
+  function backfillPreviewStats(preLaunch) {
+    try {
+      if (localStorage.getItem(PREVIEW_STATS_KEY) !== null) return;
+    } catch { return; }
+    let stats = previewStats.empty();
+    preLaunch.forEach((entry, i) => {
+      const saved = store.read('preview:' + entry.date);
+      if (!saved || !saved.over) return;
+      const locked = Array.isArray(saved.locked) ? saved.locked.length : 0;
+      const rounds = Array.isArray(saved.rounds) ? saved.rounds.length : TRIES;
+      stats = applyFinish(stats, i + 1, locked === 5, rounds);
+    });
+    previewStats.write(stats);
+  }
+
+  /* Earned on the BEST streak, not the current one, so a badge is permanent:
+   * break a thirty-day run and you keep Know-It-All. */
+  const BADGES = [
+    { id: 'quick-study', name: 'Quick Study', days: 3,
+      brag: 'Three days in. Picking this up fast.' },
+    { id: 'sharp-eye', name: 'Sharp Eye', days: 7,
+      brag: 'A week straight. I see the pairs now.' },
+    { id: 'smarty-pants', name: 'Smarty-Pants', days: 14,
+      brag: "Two weeks without missing one. Yes, I'm insufferable." },
+    { id: 'know-it-all', name: 'Know-It-All', days: 30,
+      brag: 'A full month. Ask me anything.' },
+    { id: 'ace', name: 'Ace', days: 90,
+      brag: 'Ninety days, ninety puzzles, no misses.' },
+    { id: 'walking-encyclopedia', name: 'Walking Encyclopedia', days: 180,
+      brag: 'Six months, 180 puzzles, zero days missed.' },
+  ];
+
+  const earnedBadges = best => BADGES.filter(b => best >= b.days);
+  const nextBadge = best => BADGES.find(b => best < b.days) || null;
+
+  /* The flame is the streak you are on; the medal is the best you have ever
+   * had. After a break those disagree, and that is right -- the badge is
+   * permanent, the streak is not. */
+  function chipText(stats, streakNow) {
+    const parts = [];
+    if (streakNow > 0) parts.push(`\u{1F525} ${streakNow}-day streak`);
+    const top = earnedBadges(stats.maxStreak).slice(-1)[0];
+    if (top) parts.push(`\u{1F3C5} ${top.name}`);
+    const next = nextBadge(stats.maxStreak);
+    if (next) {
+      const toGo = next.days - streakNow;
+      if (streakNow < 1 && !top) parts.push(`Win ${next.days} days in a row to earn ${next.name}`);
+      else if (toGo > 0 && toGo <= 3) parts.push(toGo === 1 ? `1 more day to ${next.name}` : `${toGo} more days to ${next.name}`);
+      else parts.push(`Next: ${next.name} at ${next.days} days`);
+    }
+    return parts.join(' \u00b7 ');
+  }
+
+  function paintChip() {
+    const chip = $('streak-chip');
+    if (!chip) return;
+    /* The practice round has no streak of its own and must not advertise one. */
+    if (state.isPractice) { chip.hidden = true; return; }
+    const stats = statsFor().read();
+    const text = chipText(stats, currentStreak(stats, state.dayNumber));
+    chip.textContent = text;
+    chip.hidden = !text;
+  }
+
   /* dist slots: 0,1,2 = won on try 1/2/3; 3 = ran out. */
   function recordFinished(stats, day, won, tries) {
-    if (state.isPreview || day < 1 || day <= stats.lastFinishedDay) return stats;
+    /* The practice round is a tutorial and never counts. A preview day does
+     * count, into the preview drawer, and is numbered from the first tester
+     * day so the streak arithmetic sees 1, 2, 3 like any other run. */
+    if (state.isPractice || day < 1 || day <= stats.lastFinishedDay) return stats;
+    return applyFinish(stats, day, won, tries);
+  }
+
+  function applyFinish(stats, day, won, tries) {
     const next = { ...stats, dist: [...stats.dist],
                    played: stats.played + 1, lastFinishedDay: day };
     if (won) {
@@ -796,6 +884,34 @@
     });
     wrap.appendChild(chart);
 
+    const badgeHead = document.createElement('p');
+    badgeHead.className = 'md-stats-head';
+    badgeHead.textContent = 'Badges';
+    wrap.appendChild(badgeHead);
+
+    const list = document.createElement('div');
+    list.className = 'md-ranks';
+    const up = nextBadge(stats.maxStreak);
+    for (const badge of BADGES) {
+      const row = document.createElement('div');
+      row.className = 'md-rank';
+      if (stats.maxStreak >= badge.days) row.classList.add('is-earned');
+      else if (badge === up) row.classList.add('is-next');
+
+      const dot = document.createElement('span');
+      dot.className = 'md-rank-dot';
+      const name = document.createElement('span');
+      name.className = 'md-rank-name';
+      name.textContent = badge.name;
+      const when = document.createElement('span');
+      when.className = 'md-rank-when';
+      when.textContent = badge === up ? `${badge.days} days \u00b7 UP NEXT` : `${badge.days} days`;
+
+      row.append(dot, name, when);
+      list.appendChild(row);
+    }
+    wrap.appendChild(list);
+
     wrap.appendChild(nextNode());
 
     return wrap;
@@ -822,11 +938,16 @@
     /* Record before rendering, so the card shows the game just played.
      * recordFinished is guarded on lastFinishedDay, so replaying this on a
      * refresh of a finished puzzle counts nothing twice. */
-    const before = statsStore.read();
+    const store = statsFor();
+    const before = store.read();
     const stats = recordFinished(before, state.dayNumber, won, state.rounds.length);
     /* Only touch storage when something actually changed, so a preview game or
      * a refresh of a finished puzzle leaves no trace. */
-    if (stats !== before) statsStore.write(stats);
+    if (stats !== before) store.write(stats);
+
+    /* Crossed a threshold with this game, rather than merely standing above
+     * one: compare the best streak before and after. */
+    const gained = BADGES.find(b => before.maxStreak < b.days && stats.maxStreak >= b.days);
 
     const HEADINGS = { 1: 'You got all greens!', 2: 'Nice recovery!', 3: 'Phew!' };
     const h = document.createElement('h2');
@@ -856,6 +977,36 @@
         .filter(Boolean);
       missed.textContent = `The ones that got away: ${names.join(', ')}.`;
       resultEl.appendChild(missed);
+    }
+
+    if (gained) {
+      const won = document.createElement('div');
+      won.className = 'md-fact';
+      const label = document.createElement('span');
+      label.className = 'md-fact-label';
+      label.textContent = 'New badge';
+      const title = document.createElement('strong');
+      title.className = 'md-fact-subject';
+      title.textContent = `\u{1F3C5} ${gained.name}`;
+      const line = document.createElement('p');
+      line.className = 'md-fact-body';
+      line.textContent = `${gained.days} days in a row.`;
+      won.append(label, title, line);
+
+      const brag = document.createElement('button');
+      brag.className = 'md-btn secondary';
+      brag.type = 'button';
+      brag.style.marginTop = '10px';
+      brag.textContent = 'Brag about it';
+      brag.addEventListener('click', async () => {
+        const text = [`\u{1F3C5} ${gained.name} \u2014 Matchdle`, gained.brag, SHARE_HOST].join('\n');
+        try {
+          if (navigator.share) await navigator.share({ text });
+          else { await navigator.clipboard.writeText(text); brag.textContent = 'Copied'; }
+        } catch { /* dismissed */ }
+      });
+      won.appendChild(brag);
+      resultEl.appendChild(won);
     }
 
     const actions = document.createElement('div');
@@ -953,6 +1104,8 @@
       resultEl.appendChild(link);
     }
 
+    paintChip();
+
     if (state.isPractice) {
       const p = document.createElement('p');
       p.className = 'md-note';
@@ -997,7 +1150,12 @@
       const key = todayKey();
       const beforeLaunch = key < LAUNCH;
       /* Nothing to remember once the real puzzles start. */
-      if (!beforeLaunch) { try { localStorage.removeItem(PREVIEW_KEY); } catch { /* ignore */ } }
+      if (!beforeLaunch) {
+        try {
+          localStorage.removeItem(PREVIEW_KEY);
+          localStorage.removeItem(PREVIEW_STATS_KEY);
+        } catch { /* ignore */ }
+      }
 
       /* Before launch the puzzle sits behind a countdown, so nobody stumbles
        * onto day one early. ?preview is the tester link: it walks the same
@@ -1011,8 +1169,9 @@
       const entry = sched.find(p => p.date === key);
       if (!entry) { outOfPuzzles(sched[sched.length - 1].date); maybeImport(); return; }
 
-      init(entry, dayNumberFor(entry.date), beforeLaunch,
-           beforeLaunch ? 'preview:' + entry.date : key);
+      if (beforeLaunch) backfillPreviewStats(sched.filter(p => p.date < LAUNCH));
+      const number = beforeLaunch ? sched.indexOf(entry) + 1 : dayNumberFor(entry.date);
+      init(entry, number, beforeLaunch, beforeLaunch ? 'preview:' + entry.date : key);
       maybeImport();
     })
     .catch(() => { subtitle.textContent = "Couldn't load today's puzzle. Try again in a moment."; });
