@@ -119,7 +119,26 @@ const DECKS = {
     array: 'ELEMENTS',
     card: ([name, sym, z]) => ({ key: name, q: `Chemical symbol for ${name}?`, a: `${sym} (atomic number ${z})` }),
   },
+  usPresidents: {
+    label: 'US presidents',
+    packId: 'us-presidents',
+    array: 'PRESIDENTS',
+    /* One card per president, not per term: Cleveland and Trump each appear
+     * twice in the source, and two tiles differing only by their years would
+     * be a coin flip rather than a question. The first term wins. */
+    rows: () => {
+      const seen = new Set();
+      return extractArray(genSrc, 'PRESIDENTS')
+        .filter(([, name]) => !seen.has(name) && seen.add(name))
+        .map(([n, name, years]) => ({
+          key: name,
+          q: `Who was U.S. President #${n}?`,
+          a: `${name} (${years})`,
+        }));
+    },
+  },
 };
+
 
 /* The language decks all key off SPANISH's English column. Three store
  * [english, translation] pairs; four are flat translation lists that

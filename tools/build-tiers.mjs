@@ -99,6 +99,27 @@ const CURATED = {
     ],
   },
 
+  /* ---- US presidents ----
+   * The card is an ordinal against a name and a term: "#26" -> "Theodore
+   * Roosevelt (1901-1909)". The years on the answer tile are what make it
+   * solvable by reasoning rather than rote -- you place Lincoln by the Civil
+   * War and FDR by the Second World War, then order the rest around them.
+   *
+   * Tier the pairing, not the fame. Both Bushes are household names and
+   * neither is hard to recognise; telling #41 from #43 is hard, so the one
+   * that has to be told apart is tagged hard. The same goes for the
+   * Roosevelts, the Adamses, the Harrisons and the Johnsons. */
+  usPresidents: {
+    common: ['George Washington', 'Thomas Jefferson', 'Abraham Lincoln',
+      'John F. Kennedy', 'Ronald Reagan', 'Bill Clinton', 'Barack Obama',
+      'Donald Trump', 'Joe Biden'],
+    hard: ['John Quincy Adams', 'James Monroe', 'Martin Van Buren', 'John Tyler',
+      'Millard Fillmore', 'Franklin Pierce', 'Andrew Johnson',
+      'Rutherford B. Hayes', 'Chester A. Arthur', 'Benjamin Harrison',
+      'Theodore Roosevelt', 'Warren G. Harding', 'Calvin Coolidge',
+      'Gerald Ford', 'George H. W. Bush'],
+  },
+
   /* ---- Language decks ----
    * All seven share one English key list (SPANISH's first column); the flat
    * decks are index-aligned to it by translatedCards(). Tiering is per
@@ -319,6 +340,27 @@ const FAMILIES = {
     'v-cluster': ['Vermont', 'Virginia'],
   },
 
+  /* Two ways a president competes with another: sharing a surname, or
+   * sitting in the same stretch of years. Both are real -- a player who has
+   * placed the Civil War still has to choose between Hayes, Garfield and
+   * Arthur. Every family carries at least one hard card and one medium. */
+  usPresidents: {
+    'adams': ['John Adams', 'John Quincy Adams'],
+    'harrison': ['William Henry Harrison', 'Benjamin Harrison'],
+    'johnson': ['Andrew Johnson', 'Lyndon B. Johnson'],
+    'roosevelt': ['Theodore Roosevelt', 'Franklin D. Roosevelt'],
+    'bush': ['George H. W. Bush', 'George W. Bush'],
+    'early-republic': ['James Madison', 'James Monroe'],
+    'jacksonian': ['Martin Van Buren', 'John Tyler', 'James K. Polk', 'Zachary Taylor'],
+    'antebellum': ['Millard Fillmore', 'Franklin Pierce', 'James Buchanan'],
+    'reconstruction': ['Andrew Johnson', 'Ulysses S. Grant'],
+    'gilded-age': ['Rutherford B. Hayes', 'James A. Garfield', 'Chester A. Arthur',
+      'Grover Cleveland', 'William McKinley', 'Benjamin Harrison'],
+    'progressive-era': ['Theodore Roosevelt', 'William Howard Taft', 'Woodrow Wilson'],
+    'roaring-twenties': ['Warren G. Harding', 'Calvin Coolidge', 'Herbert Hoover'],
+    'seventies': ['Gerald Ford', 'Richard Nixon', 'Jimmy Carter'],
+  },
+
   /* Hard cards are the symbols you cannot derive; the clusters are where
    * several elements compete for the same opening letters. */
   filmsDirectors: {
@@ -466,6 +508,8 @@ const MEASURED_INELIGIBLE = {
   // wraps past the tile at this bar. The answers are fine; the prompts aren't.
   usStates: ['Massachusetts', 'Pennsylvania'],
   elements: [],
+  // measured 2026-12-03: every numbered president fits at 140px, font xl
+  usPresidents: [],
   booksAuthors: [],
   filmsDirectors: [],
   spanish: [], french: [], german: [], italian: [], japanese: [], mandarin: [],
@@ -481,6 +525,7 @@ const SOURCES = {
   usCapitals:    { array: 'US_CAPITALS',   keyIndex: 0 },
   usStates:      { array: 'US_STATES',     keyIndex: 0 },
   elements:      { array: 'ELEMENTS',      keyIndex: 0 },
+  usPresidents:  { array: 'PRESIDENTS',    keyIndex: 1 },
   booksAuthors:  { array: 'BOOKS_AUTHORS', keyIndex: 0 },
   filmsDirectors:{ array: 'FILMS_DIRECTORS', keyIndex: 0 },
   /* All seven language decks are keyed by the shared English column. */

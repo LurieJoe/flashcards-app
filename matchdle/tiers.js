@@ -30,6 +30,11 @@
       hard: ["Sodium","Potassium","Iron","Copper","Silver","Gold","Tin","Antimony","Tungsten","Lead","Mercury"],
       ineligible: [],
     },
+    usPresidents: {
+      common: ["George Washington","Thomas Jefferson","Abraham Lincoln","John F. Kennedy","Ronald Reagan","Bill Clinton","Barack Obama","Donald Trump","Joe Biden"],
+      hard: ["John Quincy Adams","James Monroe","Martin Van Buren","John Tyler","Millard Fillmore","Franklin Pierce","Andrew Johnson","Rutherford B. Hayes","Chester A. Arthur","Benjamin Harrison","Theodore Roosevelt","Warren G. Harding","Calvin Coolidge","Gerald Ford","George H. W. Bush"],
+      ineligible: [],
+    },
     booksAuthors: {
       common: ["Dracula","Frankenstein","1984","The Hobbit","Moby-Dick","Pride and Prejudice","Oliver Twist","The Raven","Little Women","Treasure Island","The Jungle Book","Peter Pan","Robinson Crusoe","The Odyssey","Romeo and Juliet","Don Quixote","The Great Gatsby","To Kill a Mockingbird","The Old Man and the Sea","Brave New World","The Catcher in the Rye","Lord of the Flies","The Grapes of Wrath","Fahrenheit 451","Inferno","Pippi Longstocking","All Quiet on the Western Front"],
       hard: ["The Magic Mountain","The Leopard","Dream of the Red Chamber","Gitanjali","Palace Walk","Hunger","Disgrace","The Cherry Orchard","The God of Small Things","King Solomon’s Mines","We","Naked Lunch","Nausea","The Second Sex","Swann’s Way","Dead Souls","Fathers and Sons","Their Eyes Were Watching God","Go Tell It on the Mountain","Native Son","The House of the Spirits","Ficciones","Hopscotch","Snow Country","Kokoro","The Tale of Genji","Germinal","The Red and the Black","Père Goriot","The Castle of Otranto","Antigone","Medea","Middlemarch","Tess of the d’Urbervilles","Heart of Darkness","The Sound and the Fury","Mrs Dalloway"],
@@ -854,6 +859,110 @@
       ],
       "Virginia": [
         "v-cluster"
+      ]
+    },
+    "usPresidents": {
+      "John Adams": [
+        "adams"
+      ],
+      "John Quincy Adams": [
+        "adams"
+      ],
+      "William Henry Harrison": [
+        "harrison"
+      ],
+      "Benjamin Harrison": [
+        "harrison",
+        "gilded-age"
+      ],
+      "Andrew Johnson": [
+        "johnson",
+        "reconstruction"
+      ],
+      "Lyndon B. Johnson": [
+        "johnson"
+      ],
+      "Theodore Roosevelt": [
+        "roosevelt",
+        "progressive-era"
+      ],
+      "Franklin D. Roosevelt": [
+        "roosevelt"
+      ],
+      "George H. W. Bush": [
+        "bush"
+      ],
+      "George W. Bush": [
+        "bush"
+      ],
+      "James Madison": [
+        "early-republic"
+      ],
+      "James Monroe": [
+        "early-republic"
+      ],
+      "Martin Van Buren": [
+        "jacksonian"
+      ],
+      "John Tyler": [
+        "jacksonian"
+      ],
+      "James K. Polk": [
+        "jacksonian"
+      ],
+      "Zachary Taylor": [
+        "jacksonian"
+      ],
+      "Millard Fillmore": [
+        "antebellum"
+      ],
+      "Franklin Pierce": [
+        "antebellum"
+      ],
+      "James Buchanan": [
+        "antebellum"
+      ],
+      "Ulysses S. Grant": [
+        "reconstruction"
+      ],
+      "Rutherford B. Hayes": [
+        "gilded-age"
+      ],
+      "James A. Garfield": [
+        "gilded-age"
+      ],
+      "Chester A. Arthur": [
+        "gilded-age"
+      ],
+      "Grover Cleveland": [
+        "gilded-age"
+      ],
+      "William McKinley": [
+        "gilded-age"
+      ],
+      "William Howard Taft": [
+        "progressive-era"
+      ],
+      "Woodrow Wilson": [
+        "progressive-era"
+      ],
+      "Warren G. Harding": [
+        "roaring-twenties"
+      ],
+      "Calvin Coolidge": [
+        "roaring-twenties"
+      ],
+      "Herbert Hoover": [
+        "roaring-twenties"
+      ],
+      "Gerald Ford": [
+        "seventies"
+      ],
+      "Richard Nixon": [
+        "seventies"
+      ],
+      "Jimmy Carter": [
+        "seventies"
       ]
     },
     "filmsDirectors": {
