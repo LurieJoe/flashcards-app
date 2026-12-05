@@ -23,7 +23,24 @@
   .md-wrap { max-width: 640px; margin: 0 auto; padding: 16px 20px 40px; }
   .md-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
   .md-title { font-size: calc(22px * var(--fscale)); font-weight: 800; margin: 0; }
-  .md-sub { color: var(--muted); font-size: calc(13px * var(--fscale)); margin: 0 0 14px; }
+  /* Today's deck, styled to match Mapdle's subject card: the deck is the
+   * premise of the game, so it gets a filled card rather than a grey line
+   * lost between the header and the streak chip. On the error path the card
+   * drops back to plain muted text -- an accent panel reading "Today's deck"
+   * over a failure message would be worse than no card at all. */
+  .md-subject {
+    display: grid; gap: 2px;
+    margin: 0 0 14px; padding: 12px 16px; border-radius: 12px;
+    background: var(--accent, #4f46e5); color: #fff;
+  }
+  .md-subject > span {
+    font-size: calc(11px * var(--fscale)); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .08em; opacity: .85;
+  }
+  .md-subject > strong { font-size: calc(21px * var(--fscale)); font-weight: 800; line-height: 1.2; }
+  .md-subject.is-error { background: none; color: var(--muted); padding: 0; }
+  .md-subject.is-error > span { display: none; }
+  .md-subject.is-error > strong { font-size: calc(13px * var(--fscale)); font-weight: 400; }
 
   /* Streak and badge, under the title and tappable straight into the stats.
      The list in the stats dialog is .md-rank, not .md-badge -- that one is
@@ -103,7 +120,8 @@
   @media (orientation: landscape) and (max-height: 560px) {
     .md-wrap { max-width: none; padding: 8px 14px 16px; }
     .md-title { font-size: calc(17px * var(--fscale)); }
-    .md-sub { margin-bottom: 8px; }
+    .md-subject { display: flex; align-items: baseline; gap: 10px; padding: 6px 14px; margin-bottom: 8px; }
+    .md-subject > strong { font-size: calc(16px * var(--fscale)); }
     .match-board {
       grid-auto-flow: column;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -368,7 +386,10 @@
                 aria-label="How to play">?</button>
       </div>
     </div>
-    <p class="md-sub" id="subtitle">Loading today's puzzle…</p>
+    <section class="md-subject" id="subject" aria-label="Today’s deck">
+      <span>Today’s deck</span>
+      <strong id="subtitle">Loading today's puzzle…</strong>
+    </section>
     <button class="md-chip" id="streak-chip" type="button" hidden></button>
 
 

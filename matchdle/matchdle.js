@@ -45,7 +45,8 @@
       return v !== null && !off;
     }
   })();
-  const board = $('board'), subtitle = $('subtitle'), triesEl = $('tries');
+  const board = $('board'), subtitle = $('subtitle'), triesEl = $('tries')
+  const subjectCard = $('subject');
   const submitBtn = $('submit'), clearBtn = $('clear'), resultEl = $('result');
 
   /* Which puzzle number a date is. Counted from LAUNCH rather than from the
@@ -167,7 +168,9 @@
     state.left = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.q })), rnd);
     state.right = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.a })), rnd);
 
-    subtitle.textContent = `${puzzle.deckLabel} · five pairs, three tries`;
+    // The rules live in How to Play; the card carries the deck alone.
+    subtitle.textContent = puzzle.deckLabel;
+    subjectCard.classList.remove('is-error');
     if (state.isPreview) {
       const note = $('preview-note');
       const lead = document.createElement('strong');
@@ -1174,5 +1177,8 @@
       init(entry, number, beforeLaunch, beforeLaunch ? 'preview:' + entry.date : key);
       maybeImport();
     })
-    .catch(() => { subtitle.textContent = "Couldn't load today's puzzle. Try again in a moment."; });
+    .catch(() => {
+      subjectCard.classList.add('is-error');
+      subtitle.textContent = "Couldn't load today's puzzle. Try again in a moment.";
+    });
 })();
