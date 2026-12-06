@@ -297,13 +297,6 @@
 
   .md-move { margin-top: 4px; padding-top: 16px; border-top: 2px solid var(--surface-2); }
   .md-move-btn { width: 100%; margin-top: 8px; }
-  .md-move-text {
-    margin-top: 8px;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: calc(12px * var(--fscale));
-    resize: vertical;
-    word-break: break-all;
-  }
   .md-import-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 
   /* ---- About, and the site footer below it ---- */
@@ -484,13 +477,14 @@
 
       <div class="md-set md-move">
         <span class="md-set-label">New phone or browser?</span>
-        <button class="md-btn secondary md-move-btn" id="move-streak" type="button">Move my streak</button>
-        <div id="move-out" hidden>
-          <p class="md-set-note">Open this link on the other device. Your streak
-            travels in the link itself — nothing is uploaded anywhere.</p>
-          <textarea class="md-set-control md-move-text" id="move-link" rows="3" readonly></textarea>
-          <button class="md-btn secondary md-move-btn" id="move-copy" type="button">Copy link</button>
-        </div>
+        <button class="md-btn secondary md-move-btn" id="move-save" type="button">Save my stats to a file</button>
+        <button class="md-btn secondary md-move-btn" id="move-load" type="button">Load stats from a file</button>
+        <input id="move-file" type="file" accept="application/json,.json" hidden />
+        <p class="md-set-note" id="move-note" role="status" hidden></p>
+        <p class="md-set-note">Save the file, get it to the other device however
+          you like — AirDrop, mail, a cloud folder — then load it there.
+          Nothing is uploaded anywhere.</p>
+      </div>
       </div>
 
       <button class="md-btn md-modal-go" id="settings-done" type="button">Done</button>
@@ -502,7 +496,7 @@
       </div>
       <p class="md-set-note" id="import-compare"></p>
       <div class="md-import-actions">
-        <button class="md-btn" id="import-yes" type="button">Use it</button>
+        <button class="md-btn" id="import-yes" type="button">Use the file</button>
         <button class="md-btn secondary" id="import-no" type="button">Keep this device’s</button>
       </div>
     </dialog>

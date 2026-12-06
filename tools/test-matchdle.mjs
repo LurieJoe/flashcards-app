@@ -541,3 +541,153 @@ test('a tile never shows the study app\'s semicolon escape', async () => {
     assert.ok(!text.includes('\\'), `a backslash reached a tile: ${text}`);
   } finally { done(); }
 });
+
+/* ---- Moving stats between devices, as a file ----
+ *
+ * The transfer lives inside the page's IIFE and is reached through
+ * window.MDTransfer. Mapdle's equivalent is covered by
+ * scripts/check-transfer.mts in Geography Gym; these mirror it.
+ */
+const LIVE = playableRun(1)[0];
+
+const SAMPLE = { played: 9, wins: 8, streak: 4, maxStreak: 6,
+                 lastWonDay: 9, lastFinishedDay: 9, dist: [3, 3, 2, 1] };
+
+async function transfer(date = LIVE, search = '') {
+  const { w, done } = await boot({ date, search });
+  /* Objects built inside jsdom carry that window's prototypes, so strict
+   * deepEqual sees two unrelated realms. Compare the values, not the realm. */
+  const plain = v => JSON.parse(JSON.stringify(v));
+  return { T: w.MDTransfer, w, plain, done };
+}
+
+test('a saved file reads back as exactly the stats that went in', async () => {
+  const { T, plain, done } = await transfer();
+  try {
+    const text = T.statsFileJSON(SAMPLE, 'live');
+    const back = T.parseStatsFile(text);
+    assert.ok(back, 'our own file was rejected');
+    assert.deepEqual(plain(back.stats), SAMPLE);
+    assert.equal(back.drawer, 'live');
+    /* Readable by a human who opens it, not a wall of base64. */
+    assert.match(text, /"app": "matchdle"/);
+    assert.match(text, /\n/);
+  } finally { done(); }
+});
+
+test('the file is named for the app and the day it was saved', async () => {
+  const { T, done } = await transfer();
+  try {
+    assert.equal(T.statsFilename(new Date('2027-03-04T12:00:00Z')),
+                 'Matchdle-Stats-2027-03-04.json');
+  } finally { done(); }
+});
+
+test('a bare stats object is accepted, since people paste the inner part', async () => {
+  const { T, plain, done } = await transfer();
+  try {
+    const back = T.parseStatsFile(JSON.stringify(SAMPLE));
+    assert.ok(back);
+    assert.deepEqual(plain(back.stats), SAMPLE);
+    assert.equal(back.drawer, 'live', 'an unlabeled file should not claim preview');
+  } finally { done(); }
+});
+
+test('nonsense and impossible files are refused rather than half-trusted', async () => {
+  const { T, done } = await transfer();
+  try {
+    const bad = {
+      'not json': 'hello',
+      'empty': '',
+      'an array': '[1,2,3]',
+      'null': 'null',
+      "another app's file": JSON.stringify({ app: 'mapdle', version: 1, stats: SAMPLE }),
+      'a future version': JSON.stringify({ app: 'matchdle', version: 99, stats: SAMPLE }),
+      'no distribution': JSON.stringify({ ...SAMPLE, dist: undefined }),
+      "Mapdle's five slots": JSON.stringify({ ...SAMPLE, dist: [1, 1, 1, 1, 1] }),
+      'a negative count': JSON.stringify({ ...SAMPLE, played: -1 }),
+      'text where a number goes': JSON.stringify({ ...SAMPLE, streak: 'lots' }),
+      'more wins than games': JSON.stringify({ ...SAMPLE, wins: 99 }),
+      'a streak longer than the best': JSON.stringify({ ...SAMPLE, streak: 99 }),
+      'a win after the last game played': JSON.stringify({ ...SAMPLE, lastWonDay: 99 }),
+      'a distribution bigger than the games': JSON.stringify({ ...SAMPLE, dist: [99, 0, 0, 0] }),
+    };
+    for (const [why, text] of Object.entries(bad)) {
+      assert.equal(T.parseStatsFile(text), null, `accepted ${why}`);
+    }
+  } finally { done(); }
+});
+
+/* Hands the file input a file and lets the change handler run, which is the
+ * only way to exercise the drawer guard -- the rule that matters most here. */
+async function pickFile(w, text) {
+  const input = $(w, 'move-file');
+  const file = { name: 'Matchdle-Stats.json', text: () => Promise.resolve(text) };
+  Object.defineProperty(input, 'files', { configurable: true, value: [file] });
+  input.dispatchEvent(new w.Event('change'));
+  await new Promise(r => setTimeout(r, 0));
+  await new Promise(r => setTimeout(r, 0));
+  return $(w, 'move-note').textContent;
+}
+
+test('a preview file will not load into the live game', async () => {
+  /* The rehearsal must not become a head start on day one. */
+  const { T, w, done } = await transfer(LIVE);
+  try {
+    const said = await pickFile(w, T.statsFileJSON(SAMPLE, 'preview'));
+    assert.match(said, /rehearsal/i, `it said: ${said}`);
+    assert.ok(!$(w, 'import-modal').open, 'it offered to import a preview file');
+    assert.equal(w.localStorage.getItem('matchdle:stats'), null, 'it wrote them anyway');
+  } finally { done(); }
+});
+
+test('a live file will not load into the preview either', async () => {
+  const { T, w, done } = await transfer(schedule[0].date, '?preview');
+  try {
+    const said = await pickFile(w, T.statsFileJSON(SAMPLE, 'live'));
+    assert.match(said, /live game/i, `it said: ${said}`);
+    assert.ok(!$(w, 'import-modal').open);
+  } finally { done(); }
+});
+
+test('a file from the same drawer is offered, not refused', async () => {
+  const { T, w, done } = await transfer(LIVE);
+  try {
+    const said = await pickFile(w, T.statsFileJSON(SAMPLE, 'live'));
+    assert.equal(said, '', `it complained: ${said}`);
+    assert.ok($(w, 'import-modal').open, 'it never asked');
+    /* Asking is not doing: nothing is written until the player says yes. */
+    assert.equal(w.localStorage.getItem('matchdle:stats'), null);
+    $(w, 'import-yes').click();
+    assert.equal(JSON.parse(w.localStorage.getItem('matchdle:stats')).maxStreak, 6);
+  } finally { done(); }
+});
+
+test('a junk file says so and changes nothing', async () => {
+  const { w, done } = await transfer(LIVE);
+  try {
+    const said = await pickFile(w, 'hello');
+    assert.match(said, /doesn't look like/i, `it said: ${said}`);
+    assert.ok(!$(w, 'import-modal').open);
+    assert.equal(w.localStorage.getItem('matchdle:stats'), null);
+  } finally { done(); }
+});
+
+test('what the player saves carries the drawer they are playing in', async () => {
+  const { T, done } = await transfer(schedule[0].date, '?preview');
+  try {
+    assert.equal(JSON.parse(T.statsFileJSON(SAMPLE, 'preview')).drawer, 'preview');
+    assert.equal(JSON.parse(T.statsFileJSON(SAMPLE, 'live')).drawer, 'live');
+  } finally { done(); }
+});
+
+test('the settings panel offers a file, not a link', async () => {
+  const { w, done } = await transfer();
+  try {
+    assert.ok($(w, 'move-save'), 'no save button');
+    assert.ok($(w, 'move-load'), 'no load button');
+    assert.equal($(w, 'move-file').type, 'file');
+    assert.equal($(w, 'move-link'), null, 'the old share link is still there');
+    assert.match(w.document.body.textContent, /Nothing is uploaded anywhere/);
+  } finally { done(); }
+});

@@ -458,24 +458,33 @@
     $('settings-done')?.addEventListener('click', closeSettings);
     settingsModal.addEventListener('click', e => { if (e.target === settingsModal) closeSettings(); });
 
-    /* Hand the streak to another device as a link. */
-    const moveOut = $('move-out');
-    $('move-streak')?.addEventListener('click', () => {
-      $('move-link').value = transferLink();
-      moveOut.hidden = false;
-      $('move-link').select();
+    /* Hand the stats to another device as a file. */
+    const moveNote = $('move-note');
+    const say = msg => { if (moveNote) { moveNote.textContent = msg; moveNote.hidden = !msg; } };
+
+    $('move-save')?.addEventListener('click', () => {
+      say('');
+      downloadStats(statsFor().read(), drawerNow());
     });
-    $('move-copy')?.addEventListener('click', async () => {
-      const btn = $('move-copy');
-      try {
-        await navigator.clipboard.writeText($('move-link').value);
-        btn.textContent = 'Copied';
-      } catch {
-        /* Clipboard access can be refused; the text is selectable either way. */
-        $('move-link').select();
-        btn.textContent = 'Select and copy';
+    $('move-load')?.addEventListener('click', () => { say(''); $('move-file')?.click(); });
+
+    $('move-file')?.addEventListener('change', async event => {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      /* Clear it either way, so picking the same file twice still fires. */
+      input.value = '';
+      if (!file) return;
+      const found = parseStatsFile(await file.text());
+      if (!found) { say("That file doesn't look like a Matchdle stats file."); return; }
+      /* A rehearsal streak must not become a head start on day one. */
+      if (found.drawer !== drawerNow()) {
+        say(found.drawer === 'preview'
+          ? 'Those are preview stats, and the preview is a rehearsal. Everyone starts fresh on January 1.'
+          : "That file is from the live game, and this is the preview.");
+        return;
       }
-      setTimeout(() => { btn.textContent = 'Copy link'; }, 2000);
+      closeSettings();
+      offerImport(found.stats);
     });
 
     window.MDSettings = { open: openSettings };
@@ -485,29 +494,26 @@
    * silently overwrite a streak the player is standing on. */
   function offerImport(incoming) {
     const modal = $('import-modal');
-    const here = statsStore.read();
-    const strip = () => history.replaceState(null, '', location.pathname);
+    const store = statsFor();
+    const here = store.read();
+    if (!modal) return;
 
-    if (!modal) { strip(); return; }
-
-    const describe = st => st.played
-      ? `${st.played} played, best streak ${st.maxStreak}`
-      : 'nothing yet';
     $('import-compare').textContent =
-      `That link carries ${describe(incoming)}. This device has ${describe(here)}. ` +
-      `Using the link replaces what's here.`;
+      `That file carries ${describeStats(incoming)}. This device has ` +
+      `${describeStats(here)}. Using the file replaces what's here, and it ` +
+      `can't be undone.`;
 
     const close = () => {
-      strip();
       if (typeof modal.close === 'function') modal.close();
       else modal.removeAttribute('open');
     };
     $('import-yes')?.addEventListener('click', () => {
-      statsStore.write(incoming);
+      store.write(incoming);
       close();
       /* Repaint whatever is already on screen with the new numbers. */
       const body = $('stats-body');
       if (body && body.firstChild) body.replaceChildren(statsNode(statsFor().read()));
+      paintChip();
     }, { once: true });
     $('import-no')?.addEventListener('click', close, { once: true });
 
@@ -786,52 +792,97 @@
 
   /* `mine` highlights the row for the game just finished, the way Wordle
    * marks your score in its distribution. The stats dialog passes none. */
-  /* ---- Moving a streak between devices ----
+  /* ---- Moving stats between devices ----
    *
    * Flashcard Flurry has no accounts and no server, and a streak isn't worth
-   * giving that up for. Instead the whole stats blob -- a handful of numbers --
-   * packs into a link you send yourself. Nothing leaves the device except the
-   * text the player copies.
+   * giving that up for. The whole stats blob -- a handful of numbers -- saves
+   * to a file the player keeps: AirDrop it, mail it, drop it in a cloud
+   * folder. Nothing is ever uploaded anywhere.
    *
-   * Yes, a determined person could hand-craft a 900-day streak. There is no
-   * leaderboard, so there is nothing to win by lying to yourself. */
-  const TRANSFER_V = 1;
+   * A file rather than a link, matching Mapdle: a link has to survive being
+   * pasted through a chat client that may helpfully "fix" it, and it leaves
+   * the stats sitting in the address bar.
+   *
+   * The file records which drawer it came from. Preview stats are a rehearsal
+   * and are deleted at launch, so a preview file must not become a way to
+   * walk into day one with a streak already running.
+   *
+   * Yes, a determined person could hand-edit a 900-day streak into the file.
+   * There is no leaderboard, so there is nothing to win by lying to yourself. */
+  const FILE_VERSION = 1;
+  const APP = 'matchdle';
+  /* Scores are 1, 2, 3, or X -- four of five pairs is impossible. */
+  const SLOTS = 4;
 
-  function encodeStats(st) {
-    const packed = [TRANSFER_V, st.played, st.wins, st.streak, st.maxStreak,
-                    st.lastWonDay, st.lastFinishedDay, ...st.dist];
-    /* base64url so it survives being pasted into a chat, a mail client, or an
-     * address bar without anything re-encoding it. */
-    return btoa(JSON.stringify(packed))
-      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const drawerNow = () => (state.isPreview ? 'preview' : 'live');
+
+  function statsFilename(now = new Date()) {
+    return `Matchdle-Stats-${now.toISOString().slice(0, 10)}.json`;
   }
 
-  function decodeStats(text) {
+  function statsFileJSON(stats, drawer, now = new Date()) {
+    return JSON.stringify({
+      app: APP,
+      version: FILE_VERSION,
+      drawer,
+      exported: now.toISOString().slice(0, 10),
+      stats,
+    }, null, 2);
+  }
+
+  /* Reads a saved file back. Returns null rather than throwing or
+   * half-trusting it; on success, { stats, drawer }. */
+  function parseStatsFile(text) {
     try {
-      const raw = String(text).trim();
-      /* Accept a whole link or the bare code, since people paste both. */
-      const token = raw.includes('s=') ? raw.split('s=').pop().split(/[&#\s]/)[0] : raw;
-      const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
-      const packed = JSON.parse(atob(b64));
-      if (!Array.isArray(packed) || packed[0] !== TRANSFER_V || packed.length !== 11) return null;
-      const n = packed.map(Number);
-      if (n.some(v => !Number.isFinite(v) || v < 0)) return null;
-      const st = {
-        played: n[1], wins: n[2], streak: n[3], maxStreak: n[4],
-        lastWonDay: n[5], lastFinishedDay: n[6], dist: n.slice(7, 11),
+      const parsed = JSON.parse(String(text));
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+      if (parsed.app !== undefined && parsed.app !== APP) return null;
+      if (parsed.version !== undefined && parsed.version !== FILE_VERSION) return null;
+      /* Accept the file we write, and also a bare stats object, since someone
+       * will eventually paste just the inner part. */
+      const raw = parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : parsed;
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+
+      const dist = Array.isArray(raw.dist) ? raw.dist.map(Number) : null;
+      if (!dist || dist.length !== SLOTS) return null;
+
+      const stats = {
+        played: Number(raw.played), wins: Number(raw.wins),
+        streak: Number(raw.streak), maxStreak: Number(raw.maxStreak),
+        lastWonDay: Number(raw.lastWonDay), lastFinishedDay: Number(raw.lastFinishedDay),
+        dist,
       };
-      /* Reject anything internally impossible rather than storing nonsense. */
-      if (st.wins > st.played) return null;
-      if (st.streak > st.maxStreak) return null;
-      if (st.dist.reduce((a, b) => a + b, 0) > st.played) return null;
-      return st;
+      const numbers = [stats.played, stats.wins, stats.streak, stats.maxStreak,
+                       stats.lastWonDay, stats.lastFinishedDay, ...dist];
+      if (numbers.some(v => !Number.isFinite(v) || v < 0)) return null;
+
+      /* Refuse what is internally impossible rather than storing nonsense. */
+      if (stats.wins > stats.played) return null;
+      if (stats.streak > stats.maxStreak) return null;
+      if (stats.lastWonDay > stats.lastFinishedDay) return null;
+      if (dist.reduce((a, b) => a + b, 0) > stats.played) return null;
+
+      return { stats, drawer: parsed.drawer === 'preview' ? 'preview' : 'live' };
     } catch { return null; }
   }
 
-  function transferLink() {
-    const base = location.origin + location.pathname;
-    return `${base}?s=${encodeStats(statsStore.read())}`;
+  /* Saves the file to wherever the browser puts downloads. */
+  function downloadStats(stats, drawer) {
+    const blob = new Blob([statsFileJSON(stats, drawer)], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = statsFilename();
+    link.click();
+    URL.revokeObjectURL(link.href);
   }
+
+  const describeStats = st => (st.played
+    ? `${st.played} played, best streak ${st.maxStreak}`
+    : 'nothing yet');
+
+  /* Everything here lives inside the page's IIFE, so the tests have no other
+   * way in. Reading these is safe; they hold no state. */
+  window.MDTransfer = { statsFilename, statsFileJSON, parseStatsFile, describeStats };
 
   function statsNode(stats, mine) {
     const wrap = document.createElement('div');
@@ -1124,13 +1175,6 @@
     }
   }
 
-  function maybeImport() {
-    const token = new URLSearchParams(location.search).get('s');
-    if (!token) return;
-    const incoming = decodeStats(token);
-    if (!incoming) { history.replaceState(null, '', location.pathname); return; }
-    offerImport(incoming);
-  }
 
   Promise.all([
     fetch(SCHEDULE_URL).then(r => r.json()),
@@ -1146,7 +1190,6 @@
       if (params.has('practice')) {
         const entry = sched.find(p => p.date === PRACTICE_DATE) || sched[0];
         init(entry, 0, true, 'practice:' + entry.date, true);
-        maybeImport();
         return;
       }
 
@@ -1164,18 +1207,14 @@
        * onto day one early. ?preview is the tester link: it walks the same
        * dated schedule, so testers get a different puzzle every day instead
        * of day one over and over. */
-      if (beforeLaunch && !previewing && countdown(LAUNCH)) {
-        maybeImport();
-        return;
-      }
+      if (beforeLaunch && !previewing && countdown(LAUNCH)) return;
 
       const entry = sched.find(p => p.date === key);
-      if (!entry) { outOfPuzzles(sched[sched.length - 1].date); maybeImport(); return; }
+      if (!entry) { outOfPuzzles(sched[sched.length - 1].date); return; }
 
       if (beforeLaunch) backfillPreviewStats(sched.filter(p => p.date < LAUNCH));
       const number = beforeLaunch ? sched.indexOf(entry) + 1 : dayNumberFor(entry.date);
       init(entry, number, beforeLaunch, beforeLaunch ? 'preview:' + entry.date : key);
-      maybeImport();
     })
     .catch(() => {
       subjectCard.classList.add('is-error');
