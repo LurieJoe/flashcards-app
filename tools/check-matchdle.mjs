@@ -265,3 +265,40 @@ test('the practice round points at a real pre-launch puzzle', () => {
   assert.ok(practice < LAUNCH,
     `PRACTICE_DATE ${practice} is a live day: practising it would spoil it`);
 });
+
+test('everything a player reads scales with the text-size setting', () => {
+  /* A tester reported the tile numbers were too small to see, and turning
+   * text size up did not help: .md-badge was a fixed 11px while the tiles
+   * around it grew by up to 45%, so the number got relatively smaller. Any
+   * font-size a player reads has to be written as calc(Npx * var(--fscale)).
+   *
+   * Scoped to the rules that style text on a tile, which is where it bit. */
+  const html = readFileSync(resolve(root, 'matchdle/index.html'), 'utf8');
+  const css = html.slice(html.indexOf('<style'), html.indexOf('</style>'))
+    .replace(/\/\*[\s\S]*?\*\//g, '');   // so a comment above a rule is not read as its selector
+
+  const offenders = [];
+  for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = selector.trim();
+    if (!/\.(md-badge|match-tile)/.test(sel)) continue;
+    for (const [, size] of body.matchAll(/font-size:\s*([^;]+)/g)) {
+      if (!size.includes('--fscale')) offenders.push(`${sel} -> font-size: ${size.trim()}`);
+    }
+  }
+  assert.deepEqual(offenders, [],
+    `a tile font-size ignores the text-size setting:\n  ${offenders.join('\n  ')}`);
+});
+
+test('a linked pair is marked by more than a thin line', () => {
+  /* With all five pairs linked -- every turn, just before submitting -- a
+   * 2px border recolored from gray to accent was the only difference, and on
+   * a phone that reads as no difference at all. The tile fill and a filled
+   * number chip both carry it now; either alone would be a regression. */
+  const html = readFileSync(resolve(root, 'matchdle/index.html'), 'utf8');
+  const linked = html.match(/\.match-tile\.md-linked \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(linked, /background:/, '.md-linked no longer tints the tile');
+
+  const chip = html.match(/\.match-tile\.md-linked \.md-badge \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(chip, /background:/, 'the in-play number lost its chip');
+  assert.match(chip, /color:\s*#fff/, 'the number is no longer white on the chip');
+});

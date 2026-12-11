@@ -72,7 +72,11 @@
   .md-pip.live { background: var(--accent, #4f46e5); border-color: var(--accent, #4f46e5); }
   .md-pip.spent { background: transparent; }
   .match-tile.md-picked { outline: 3px solid var(--accent, #4f46e5); outline-offset: -3px; }
-  .match-tile.md-linked { border-color: var(--accent, #4f46e5); }
+  /* A linked pair gets the tile, not just its edge: at the moment that
+     matters -- five pairs down, about to submit -- a 2px line is the only
+     thing distinguishing them, and on a phone it disappears. */
+  .match-tile.md-linked { border-color: var(--accent, #4f46e5); border-width: 3px;
+    background: color-mix(in srgb, var(--accent, #4f46e5) 18%, var(--surface)); }
   /* Solved reads as green, not as grayed-out-and-gone. */
   .match-tile.md-locked { pointer-events: none;
     background: color-mix(in srgb, #22c55e 16%, var(--surface));
@@ -83,9 +87,25 @@
      (a colorblind-safe palette), which is why they beat .md-locked's green
      without needing an override. Correctness moves to a tick on the badge. */
   .match-tile.md-reviewed { pointer-events: none; }
-  .match-tile.md-reviewed .md-badge { font-size: 13px; white-space: nowrap; }
+  .match-tile.md-reviewed .md-badge { font-size: calc(14px * var(--fscale)); white-space: nowrap; }
   @keyframes md-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-  .md-badge { position: absolute; top: 3px; right: 5px; font-size: 11px; font-weight: 800; color: var(--accent, #4f46e5); }
+  /* Every size here scales with the text-size setting. The badge used to be
+     a fixed 11px, so turning text size up grew the tiles around it and left
+     the number behind -- which is the one thing on a tile a player has to
+     read mid-game. */
+  .md-badge { position: absolute; top: 3px; right: 5px;
+    font-size: calc(12px * var(--fscale)); font-weight: 800; color: var(--accent, #4f46e5); }
+  /* In play the number is the only thing saying which tile pairs with which,
+     so it gets a filled chip. White on solid accent clears contrast in both
+     themes; thin accent text on a dark tile never did. Scoped to .md-linked
+     so the end-of-game reveal keeps its own per-pair badge color. */
+  .match-tile.md-linked .md-badge {
+    top: 4px; right: 4px; box-sizing: border-box;
+    min-width: calc(20px * var(--fscale)); height: calc(20px * var(--fscale));
+    padding: 0 calc(5px * var(--fscale)); border-radius: 999px;
+    background: var(--accent, #4f46e5); color: #fff;
+    font-size: calc(13px * var(--fscale)); line-height: calc(20px * var(--fscale));
+    text-align: center; }
   .match-tile { position: relative; }
   .md-actions { margin-top: 16px; display: flex; gap: 10px; }
   .md-btn { flex: 1; padding: 13px; border-radius: 12px; border: 0; font: inherit; font-weight: 700;
