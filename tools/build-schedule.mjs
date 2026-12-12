@@ -34,7 +34,13 @@ const DAYS = Number(arg('days', 365));   // a full year; the pool supports ~1,09
 const START = arg('start', '2027-01-01');
 const COOLDOWN = Number(arg('cooldown', 18));        // days before a card may reappear
 const PAIR_COOLDOWN = Number(arg('paircooldown', 180)); // days before a contender pair may reappear
-const DECK_GAP = Number(arg('deckgap', 2));          // min days between appearances of the same deck
+const DECK_GAP = Number(arg('deckgap', 9));          // min days between appearances of the same deck
+/* 9, not the 2 this shipped with. Cards are on an 18-day cooldown, so a
+ * deck returning after 2 days never repeated a question -- but a tester
+ * still got Chemical elements three times in fifteen days and said the game
+ * felt short of material. The deck is the thing a player notices, and at 9
+ * every one of the 765 days still schedules with nothing skipped. 13 is
+ * where days start going unfilled. */
 const FLAVOR_GAP = Number(arg('flavorgap', 7));     // min days between the same *kind* of puzzle
 /* Seven of the fourteen decks are vocabulary. Deck spacing keeps Japanese off
  * Japanese, but Japanese -> Portuguese -> French looks like three unrelated

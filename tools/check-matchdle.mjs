@@ -27,7 +27,14 @@ const LAUNCH = '2027-01-01';
 
 /* Must match the defaults in tools/build-schedule.mjs. Change them there and
  * here together, or this suite will fail on a schedule that is actually fine. */
-const DECK_GAP = 2;
+const DECK_GAP = 9;
+/* The tester days up to here were generated when DECK_GAP was 2 and were
+ * frozen rather than reshuffled -- moving a day someone has already played
+ * would rewrite their history. Everything from the day after this was built
+ * under the current rule, and the freeze primes the cooldowns across the
+ * seam, so a day just past it is still held 9 days clear of the frozen day
+ * before it. */
+const GENERATED_FROM = '2026-12-13';
 const COOLDOWN = 18;
 const PAIR_COOLDOWN = 180;
 const CATEGORY_GAP = 3;
@@ -183,7 +190,7 @@ test('every flag placeholder has an SVG behind it', () => {
 test('nothing repeats sooner than the generator promises', () => {
   const deckLast = new Map(), cardLast = new Map(), pairLast = new Map();
   sched.forEach((e, i) => {
-    if (deckLast.has(e.deck)) {
+    if (deckLast.has(e.deck) && e.date >= GENERATED_FROM) {
       assert.ok(i - deckLast.get(e.deck) >= DECK_GAP,
         `${e.date}: ${e.deck} repeats after ${i - deckLast.get(e.deck)} days`);
     }
