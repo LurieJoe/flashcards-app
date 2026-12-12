@@ -691,3 +691,33 @@ test('the settings panel offers a file, not a link', async () => {
     assert.match(w.document.body.textContent, /Nothing is uploaded anywhere/);
   } finally { done(); }
 });
+
+test('the fun fact comes before anything you can press', async () => {
+  /* It used to be appended last, under Share result, the colorblind toggle
+   * and the countdown, and testers reported never seeing it. Mapdle puts its
+   * fact directly under the answer; position is the whole fix, so position is
+   * what this pins. */
+  const { w, done } = await boot({ date: LIVE });
+  try {
+    playOut(w);
+    const kids = [...$(w, 'result').children];
+    const fact = kids.findIndex(n => n.classList.contains('md-funfact'));
+    assert.ok(fact >= 0, 'the result card has no fun fact at all');
+
+    const pressable = kids.findIndex(n =>
+      n.tagName === 'BUTTON' || n.tagName === 'A' || n.querySelector('button, a'));
+    assert.ok(pressable === -1 || fact < pressable,
+      'the fun fact sits below something tappable, which is where it got missed');
+  } finally { done(); }
+});
+
+test('the new-badge block does not dress up as the fun fact', async () => {
+  /* Both use .md-fact. Only the fact gets the tint, so two boxes competing
+   * for the same attention never appear. */
+  const html = file('matchdle/index.html');
+  assert.match(html, /\.md-funfact \{[^}]*background:/,
+    'the fun fact lost its own styling');
+  const js = file('matchdle/matchdle.js');
+  const badge = js.slice(js.indexOf('const gained ='), js.indexOf('const actions ='));
+  assert.ok(!badge.includes('md-funfact'), 'the badge block borrowed the fact styling');
+});

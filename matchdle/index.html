@@ -114,7 +114,7 @@
   .md-btn.secondary { background: var(--surface-2); color: var(--text); }
   .md-result { margin-top: 20px; padding: 16px; border-radius: 14px; background: var(--surface); border: 2px solid var(--surface-2); }
   .md-result h2 { margin: 0 0 6px; font-size: calc(18px * var(--fscale)); }
-  .md-grid { font-size: 20px; letter-spacing: 2px; line-height: 1.5; margin: 10px 0; }
+  .md-grid { font-size: calc(20px * var(--fscale)); letter-spacing: 2px; line-height: 1.5; margin: 10px 0; }
   .md-note { color: var(--muted); font-size: calc(13px * var(--fscale)); }
   .md-fact { margin-top: 14px; padding: 12px 14px; border-radius: 11px;
     background: var(--surface-2); font-size: calc(13px * var(--fscale)); line-height: 1.45; }
@@ -123,6 +123,15 @@
     color: var(--muted); }
   .md-fact-subject { display: block; margin-top: 5px; color: var(--accent, #6366f1); }
   .md-fact-body { margin: 3px 0 0; }
+  /* The fun fact is the part of the card worth reading twice, so it is tinted
+     rather than grey and set a size up from the surrounding notes. The plain
+     .md-fact box stays as it is for the new-badge block, which should not
+     compete with it. */
+  .md-funfact { background: color-mix(in srgb, var(--accent, #4f46e5) 14%, var(--surface));
+    border: 2px solid color-mix(in srgb, var(--accent, #4f46e5) 36%, var(--surface));
+    font-size: calc(14.5px * var(--fscale)); line-height: 1.5; }
+  .md-funfact .md-fact-label { color: var(--accent, #4f46e5); }
+  .md-funfact .md-fact-subject { color: var(--text); font-size: calc(15px * var(--fscale)); }
   .md-help { margin: -6px 0 14px; color: var(--muted); font-size: calc(13px * var(--fscale)); }
   .md-help summary { cursor: pointer; font-weight: 700; color: var(--text); }
   .md-help p { margin: 8px 0; line-height: 1.5; }

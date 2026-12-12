@@ -984,6 +984,34 @@
     return next;
   }
 
+  /* The fun fact, as its own node so finish() can place it high in the card.
+   * It used to be appended last, below Share result, the colorblind toggle
+   * and the countdown -- two taps that leave the page came first, and testers
+   * reported never seeing it. Mapdle puts its fact directly under the answer,
+   * before anything you can press, and that is where this goes now. */
+  function factNode() {
+    const fact = pickFact();
+    if (!fact) return null;
+
+    const box = document.createElement('div');
+    box.className = 'md-fact md-funfact';
+
+    const label = document.createElement('span');
+    label.className = 'md-fact-label';
+    label.textContent = 'Fun fact';
+
+    const subject = document.createElement('strong');
+    subject.className = 'md-fact-subject';
+    subject.textContent = fact.subject;
+
+    const body = document.createElement('p');
+    body.className = 'md-fact-body';
+    body.textContent = fact.text;
+
+    box.append(label, subject, body);
+    return box;
+  }
+
   function finish(won) {
     const score = won ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
     resultEl.hidden = false;
@@ -1016,12 +1044,9 @@
     sub.textContent = `${state.puzzle.deckLabel} · ${what} · ${score}`;
     resultEl.appendChild(sub);
 
-    const grid = document.createElement('div');
-    grid.className = 'md-grid';
-    grid.textContent = shareGrid();
-    grid.style.whiteSpace = 'pre';
-    resultEl.appendChild(grid);
-
+    /* Answer first, then the fact, then the squares -- the order Mapdle uses.
+     * What you got wrong and what there is to learn both read as part of the
+     * result; the share grid is the souvenir and can wait. */
     if (!won) {
       const missed = document.createElement('p');
       missed.className = 'md-note';
@@ -1032,6 +1057,15 @@
       missed.textContent = `The ones that got away: ${names.join(', ')}.`;
       resultEl.appendChild(missed);
     }
+
+    const fact = factNode();
+    if (fact) resultEl.appendChild(fact);
+
+    const grid = document.createElement('div');
+    grid.className = 'md-grid';
+    grid.textContent = shareGrid();
+    grid.style.whiteSpace = 'pre';
+    resultEl.appendChild(grid);
 
     if (gained) {
       const won = document.createElement('div');
@@ -1111,27 +1145,6 @@
     if (!state.isPractice) {
       resultEl.appendChild(nextNode());
       startTicking();
-    }
-
-    const fact = pickFact();
-    if (fact) {
-      const box = document.createElement('div');
-      box.className = 'md-fact';
-
-      const label = document.createElement('span');
-      label.className = 'md-fact-label';
-      label.textContent = 'Fun fact';
-
-      const subject = document.createElement('strong');
-      subject.className = 'md-fact-subject';
-      subject.textContent = fact.subject;
-
-      const body = document.createElement('p');
-      body.className = 'md-fact-body';
-      body.textContent = fact.text;
-
-      box.append(label, subject, body);
-      resultEl.appendChild(box);
     }
 
     /* Hand off to the study app's Matching Pairs, loaded with the cards that
