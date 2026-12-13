@@ -115,9 +115,11 @@
   .match-board[hidden], .md-actions[hidden], .md-chip[hidden] { display: none; }
 
   /* ---- Stack rounds ---- */
-  .md-stack-note { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px;
-    background: color-mix(in srgb, var(--accent, #4f46e5) 16%, var(--surface));
-    font-size: calc(13.5px * var(--fscale)); font-weight: 600; }
+  .md-between { padding: 26px 18px 20px; border-radius: 14px; text-align: center;
+    background: color-mix(in srgb, var(--accent, #4f46e5) 14%, var(--surface));
+    border: 2px solid color-mix(in srgb, var(--accent, #4f46e5) 36%, var(--surface)); }
+  .md-between-title { margin: 0; font-size: calc(19px * var(--fscale)); font-weight: 800; line-height: 1.3; }
+  .md-between-sub { margin: 6px 0 18px; color: var(--muted); font-size: calc(14px * var(--fscale)); }
   .md-stack-count { margin: 0 0 8px; color: var(--muted);
     font-size: calc(12px * var(--fscale)); font-weight: 700; letter-spacing: .04em; }
   /* The pile is drawn with the ghosts in flow and the front card lifted over

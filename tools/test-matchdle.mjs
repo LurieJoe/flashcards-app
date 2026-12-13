@@ -90,6 +90,8 @@ async function playStack(w, win = false) {
   w.MDStack.hurry();
   for (let tap = 0; tap < 40; tap++) {
     if (shown($(w, 'result'))) return;
+    const between = w.document.querySelector('.md-between button');
+    if (between) { between.click(); await new Promise(r => setTimeout(r, 0)); continue; }
     const answer = w.MDStack.answer();
     if (answer === null) return;
     const rows = [...w.document.querySelectorAll('.md-row')];
@@ -818,7 +820,12 @@ test('the ones you got wrong come back, and finishing them scores 2 of 3', async
     await tap(w, rowTexts(w).find(t => t !== first));   // miss the first card
     for (let n = 0; n < 4; n++) await tap(w, w.MDStack.answer());
     assert.ok(!shown($(w, 'result')), 'it ended the game instead of replaying the miss');
-    assert.match($(w, 'stack').textContent, /try the one you got wrong/i);
+    /* The beat comes before the retry, and waits to be tapped through. */
+    assert.match($(w, 'stack').textContent, /go back to the ones you missed/i);
+    assert.match($(w, 'stack').textContent, /One to go/);
+    assert.equal(w.document.querySelectorAll('.md-row').length, 0, 'it dealt a card over the beat');
+    w.document.querySelector('.md-between button').click();
+    await new Promise(r => setTimeout(r, 0));
     assert.match($(w, 'stack').textContent, /Card 1 of 1/);
     await tap(w, w.MDStack.answer());
     assert.ok(shown($(w, 'result')));
@@ -885,4 +892,25 @@ test('a finished stack day comes back as its review, not as a fresh deal', async
     assert.equal(again.w.document.querySelectorAll('.md-row').length, 0, 'it dealt the cards again');
     assert.match($(again.w, 'result').textContent, /1\/3/);
   } finally { again.done(); }
+});
+
+test('the beat comes once, not before every retry', async () => {
+  /* After the first pass it marks finishing the five. By the third pass the
+   * player knows how this works and another panel is just a tap in the way. */
+  const { w, done } = await stackBoot();
+  try {
+    const miss = async () => {
+      const right = w.MDStack.answer();
+      await tap(w, rowTexts(w).find(t => t !== right));
+    };
+    for (let n = 0; n < 5; n++) await miss();          // pass one, all wrong
+    assert.ok(w.document.querySelector('.md-between'), 'no beat after the first pass');
+    w.document.querySelector('.md-between button').click();
+    await new Promise(r => setTimeout(r, 0));
+
+    for (let n = 0; n < 5; n++) await miss();          // pass two, all wrong
+    assert.equal(w.document.querySelector('.md-between'), null,
+      'the beat came back on the second retry');
+    assert.match($(w, 'stack').textContent, /Card 1 of 5/, 'it did not deal the third pass');
+  } finally { done(); }
 });

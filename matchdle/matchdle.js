@@ -1038,17 +1038,10 @@
     actionsEl.hidden = true;
   }
 
-  function drawStack(note) {
+  function drawStack() {
     const wrap = $('stack');
     wrap.hidden = false;
     wrap.replaceChildren();
-
-    if (note) {
-      const p = document.createElement('p');
-      p.className = 'md-stack-note';
-      p.textContent = note;
-      wrap.appendChild(p);
-    }
 
     const count = document.createElement('p');
     count.className = 'md-stack-count';
@@ -1083,6 +1076,45 @@
     }
     wrap.appendChild(rows);
     drawTries();
+  }
+
+  /* A beat between the first pass and the retry, so finishing the five reads
+   * as finishing something rather than the pile quietly refilling. Only after
+   * the first pass: by the third, the player knows what is happening and a
+   * second announcement is just a tap in the way.
+   *
+   * It waits for a tap rather than clearing itself. A timed message is read
+   * by whoever happens to be looking, which is the same way the fun fact went
+   * unseen for a fortnight. */
+  const COUNTS = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
+
+  function drawBetween() {
+    const wrap = $('stack');
+    wrap.hidden = false;
+    wrap.replaceChildren();
+
+    const box = document.createElement('div');
+    box.className = 'md-between';
+
+    const title = document.createElement('p');
+    title.className = 'md-between-title';
+    title.textContent = "Let's go back to the ones you missed.";
+
+    const sub = document.createElement('p');
+    sub.className = 'md-between-sub';
+    const n = stack.queue.length;
+    sub.textContent = `${COUNTS[n] || n} to go.`;
+
+    const go = document.createElement('button');
+    go.className = 'md-btn';
+    go.type = 'button';
+    go.textContent = 'Keep going';
+    go.addEventListener('click', drawStack, { once: true });
+
+    box.append(title, sub, go);
+    wrap.appendChild(box);
+    drawTries();
+    try { go.focus({ preventScroll: true }); } catch { go.focus(); }
   }
 
   function tapRow(row, el) {
@@ -1139,7 +1171,7 @@
     stack.queue = stack.missed.slice();
     stack.missed = [];
     stack.at = 0;
-    drawStack(`Let's try the ${stack.queue.length === 1 ? 'one' : 'ones'} you got wrong.`);
+    if (state.rounds.length === 1) drawBetween(); else drawStack();
   }
 
   /* The end of a stack round, as question beside answer. On a board the pairs
