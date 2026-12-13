@@ -759,7 +759,17 @@
     "New Mexico",
     "North Dakota"
    ],
-   "hard": "New Mexico"
+   "hard": "New Mexico",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Georgia",
+    "Maine",
+    "Alaska",
+    "Connecticut",
+    "Washington",
+    "Nebraska"
+   ]
   },
   {
    "date": "2026-12-15",
@@ -847,7 +857,17 @@
     "yellow",
     "black"
    ],
-   "hard": "yellow"
+   "hard": "yellow",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "libro",
+    "triste",
+    "luna",
+    "felice",
+    "città",
+    "sei"
+   ]
   },
   {
    "date": "2026-12-17",
@@ -979,7 +999,17 @@
     "boy",
     "man"
    ],
-   "hard": "boy"
+   "hard": "boy",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "yes",
+    "small",
+    "cold",
+    "today",
+    "red",
+    "black"
+   ]
   },
   {
    "date": "2026-12-20",
@@ -1155,7 +1185,17 @@
     "Palau",
     "Laos"
    ],
-   "hard": "Palau"
+   "hard": "Palau",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Bhutan",
+    "Grenada",
+    "Malta",
+    "Senegal",
+    "Djibouti",
+    "Brunei"
+   ]
   },
   {
    "date": "2026-12-24",
@@ -1375,7 +1415,17 @@
     "Benjamin Harrison",
     "Grover Cleveland"
    ],
-   "hard": "Benjamin Harrison"
+   "hard": "Benjamin Harrison",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "John Quincy Adams (1825–1829)",
+    "Ulysses S. Grant (1869–1877)",
+    "Gerald Ford (1974–1977)",
+    "Franklin Pierce (1853–1857)",
+    "Zachary Taylor (1849–1850)",
+    "Ronald Reagan (1981–1989)"
+   ]
   },
   {
    "date": "2026-12-29",
@@ -1507,7 +1557,17 @@
     "Lead",
     "Platinum"
    ],
-   "hard": "Lead"
+   "hard": "Lead",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Phosphorus",
+    "Vanadium",
+    "Neon",
+    "Sulfur",
+    "Nickel",
+    "Flerovium"
+   ]
   },
   {
    "date": "2027-01-01",
