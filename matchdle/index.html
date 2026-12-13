@@ -107,6 +107,54 @@
     font-size: calc(13px * var(--fscale)); line-height: calc(20px * var(--fscale));
     text-align: center; }
   .match-tile { position: relative; }
+  /* On a stack day the board and the Clear/Submit row are hidden, and both
+     carry a display that beats the hidden attribute on its own. */
+  /* `hidden` is only display:none at the weakest possible strength, so any
+     rule that sets a display of its own beats it. The streak chip has been
+     holding an empty bar on the practice round since it was added. */
+  .match-board[hidden], .md-actions[hidden], .md-chip[hidden] { display: none; }
+
+  /* ---- Stack rounds ---- */
+  .md-stack-note { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--accent, #4f46e5) 16%, var(--surface));
+    font-size: calc(13.5px * var(--fscale)); font-weight: 600; }
+  .md-stack-count { margin: 0 0 8px; color: var(--muted);
+    font-size: calc(12px * var(--fscale)); font-weight: 700; letter-spacing: .04em; }
+  /* The pile is drawn with the ghosts in flow and the front card lifted over
+     them, so the block keeps a predictable height whatever is on the card. */
+  .md-pile { position: relative; height: 150px; margin-bottom: 16px; }
+  .md-pile-card { position: absolute; left: 50%; transform: translateX(-50%);
+    border: 2px solid var(--surface-2); border-radius: 14px; background: var(--surface); }
+  .md-pile-back2 { width: 250px; height: 110px; top: 0; opacity: .45; }
+  .md-pile-back1 { width: 275px; height: 118px; top: 7px; opacity: .7; }
+  .md-pile-front { width: 300px; height: 126px; top: 16px; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: calc(19px * var(--fscale)); font-weight: 700; line-height: 1.25; }
+  .md-pile-front .md-tile-flag { max-height: 92px; }
+  /* One column, not two. Matchdle's answers run far longer than the single
+     words this mode was borrowed from -- presidents average 27 characters --
+     and in two columns every row wraps to three lines. */
+  .md-rows { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .md-row { border: 2px solid var(--surface-2); background: var(--surface); color: var(--text);
+    border-radius: 12px; padding: 13px 12px; font: inherit;
+    font-size: calc(15px * var(--fscale)); font-weight: 600; text-align: center; cursor: pointer; }
+  .md-row:hover, .md-row:focus-visible { border-color: var(--accent, #4f46e5); }
+  .md-row.is-right { border-color: #4ade80;
+    background: color-mix(in srgb, #22c55e 20%, var(--surface)); }
+  .md-row.is-wrong { border-color: #f87171;
+    background: color-mix(in srgb, #ef4444 20%, var(--surface)); animation: md-shake .3s; }
+  /* Question beside answer, which is what a pair actually is. */
+  .md-review { display: grid; gap: 8px; }
+  .md-review-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+  .md-review-q, .md-review-a { display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 11px 10px; border-radius: 11px; border: 2px solid var(--surface-2);
+    background: var(--surface); font-size: calc(14px * var(--fscale)); font-weight: 600; }
+  .md-review-row.is-right .md-review-q, .md-review-row.is-right .md-review-a {
+    border-color: #4ade80; background: color-mix(in srgb, #22c55e 16%, var(--surface)); }
+  .md-review-row.is-wrong .md-review-q, .md-review-row.is-wrong .md-review-a {
+    border-color: #f87171; background: color-mix(in srgb, #ef4444 16%, var(--surface)); }
+  .md-review-q .md-tile-flag { max-height: 34px; }
+
   .md-actions { margin-top: 16px; display: flex; gap: 10px; }
   .md-btn { flex: 1; padding: 13px; border-radius: 12px; border: 0; font: inherit; font-weight: 700;
     background: var(--accent, #4f46e5); color: #fff; cursor: pointer; }
@@ -415,9 +463,11 @@
     <button class="md-chip" id="streak-chip" type="button" hidden></button>
 
 
+    <div class="md-stack" id="stack" hidden></div>
+
     <div class="match-board" id="board"></div>
 
-    <div class="md-actions">
+    <div class="md-actions" id="actions">
       <button class="md-btn secondary" id="clear" type="button">Clear</button>
       <button class="md-btn" id="submit" type="button" disabled>Submit</button>
     </div>
@@ -461,6 +511,12 @@
         tile goes with which.</p>
 
       <p class="md-modal-note">A new puzzle, and a new theme, every day.</p>
+
+      <p class="md-modal-note">Some days come as a <strong>stack</strong>
+        instead: one card at a time with six answers underneath, and tapping
+        one commits it — no submit, no undo. Clear an answer and another takes
+        its place, so there are always six. Whatever you miss comes back, and
+        you still get three tries.</p>
 
       <p class="md-modal-note"><a id="help-practice" href="?practice=1">Try a practice round <span aria-hidden="true">&rarr;</span></a></p>
 

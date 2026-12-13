@@ -47,6 +47,7 @@
   })();
   const board = $('board'), subtitle = $('subtitle'), triesEl = $('tries')
   const subjectCard = $('subject');
+  const actionsEl = $('actions');
   const submitBtn = $('submit'), clearBtn = $('clear'), resultEl = $('result');
 
   /* Which puzzle number a date is. Counted from LAUNCH rather than from the
@@ -167,6 +168,7 @@
     const rnd = seeded('matchdle-board:' + puzzle.date);
     state.left = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.q })), rnd);
     state.right = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.a })), rnd);
+    if (puzzle.play === 'stack') startStack(seeded('matchdle-stack:' + puzzle.date));
 
     // The rules live in How to Play; the card carries the deck alone.
     subtitle.textContent = puzzle.deckLabel;
@@ -189,7 +191,13 @@
       state.rounds = saved.rounds; state.over = true;
       state.revealed = state.locked.size !== 5;
     }
-    draw();
+    if (stack.on) {
+      /* A finished stack day restores straight to its review; only a fresh
+       * one starts dealing cards. */
+      if (state.over) drawReview(); else drawStack();
+    } else {
+      draw();
+    }
     if (state.over) finish(state.locked.size === 5);
 
     /* First-timers get the rules before the board. Someone returning to a
@@ -982,6 +990,190 @@
     value.textContent = countdownText(msUntilNextDay());
     next.appendChild(value);
     return next;
+  }
+
+
+  /* ---------- stack rounds ----------
+   *
+   * Some days are played as a stack rather than a board: one card face up,
+   * six answers underneath, and tapping one commits it. No submit, no undo.
+   *
+   * The point is what it takes away. On a board you can see all five answers
+   * at once, so knowing four hands you the fifth; testers said as much, that
+   * most days were too easy. Here a cleared answer is replaced by a decoy, so
+   * the rows never shrink and elimination never pays. The cards themselves
+   * stay exactly as easy as they were.
+   *
+   * It shares the board's bookkeeping on purpose. A pass over the cards is a
+   * try, so state.rounds, state.locked, the pips, the share grid, the score
+   * and the stats all work unchanged, and a stack day sits in the same
+   * distribution as any other. */
+  const FLASH = { right: 240, wrong: 420 };
+
+  const stack = {
+    on: false, reversed: false, rnd: null,
+    queue: [], at: 0, rows: [], reserve: [], missed: [], busy: false, nextId: 0,
+  };
+
+  const stackFace = i => (stack.reversed ? state.puzzle.pairs[i].a : state.puzzle.pairs[i].q);
+  const stackAnswer = i => (stack.reversed ? state.puzzle.pairs[i].key : state.puzzle.pairs[i].a);
+  const stackCard = () => stack.queue[stack.at];
+
+  function startStack(rnd) {
+    stack.on = true;
+    stack.rnd = rnd;
+    stack.reversed = !!state.puzzle.reversed;
+    const idx = state.puzzle.pairs.map((_, i) => i);
+    stack.queue = shuffle(idx, rnd);
+    stack.at = 0;
+    const decoys = Array.isArray(state.puzzle.decoys) ? state.puzzle.decoys.slice() : [];
+    /* Rows carry an id rather than being matched on their text: the decoys
+     * are deduped at build time, but identity should not rest on that. */
+    const row = text => ({ id: stack.nextId++, text });
+    stack.rows = shuffle(idx.map(i => row(stackAnswer(i))).concat(decoys.slice(0, 1).map(row)), rnd);
+    stack.reserve = decoys.slice(1).map(row);
+    stack.missed = [];
+    stack.busy = false;
+    board.hidden = true;
+    actionsEl.hidden = true;
+  }
+
+  function drawStack(note) {
+    const wrap = $('stack');
+    wrap.hidden = false;
+    wrap.replaceChildren();
+
+    if (note) {
+      const p = document.createElement('p');
+      p.className = 'md-stack-note';
+      p.textContent = note;
+      wrap.appendChild(p);
+    }
+
+    const count = document.createElement('p');
+    count.className = 'md-stack-count';
+    count.textContent = `Card ${stack.at + 1} of ${stack.queue.length}`;
+    wrap.appendChild(count);
+
+    /* Two ghosts behind the front card, so the pile reads as a pile without
+     * claiming an exact number -- the count line says that. */
+    const pile = document.createElement('div');
+    pile.className = 'md-pile';
+    const behind = Math.min(2, stack.queue.length - stack.at - 1);
+    for (let d = behind; d >= 1; d--) {
+      const ghost = document.createElement('div');
+      ghost.className = `md-pile-card md-pile-back${d}`;
+      pile.appendChild(ghost);
+    }
+    const front = document.createElement('div');
+    front.className = 'md-pile-card md-pile-front';
+    renderSide(front, stackFace(stackCard()));
+    pile.appendChild(front);
+    wrap.appendChild(pile);
+
+    const rows = document.createElement('div');
+    rows.className = 'md-rows';
+    for (const r of stack.rows) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'md-row';
+      renderSide(b, r.text);
+      b.addEventListener('click', () => tapRow(r, b));
+      rows.appendChild(b);
+    }
+    wrap.appendChild(rows);
+    drawTries();
+  }
+
+  function tapRow(row, el) {
+    if (state.over || stack.busy) return;
+    stack.busy = true;
+    const i = stackCard();
+    const right = row.text === stackAnswer(i);
+
+    if (right) {
+      state.locked.add(i);
+      /* Replace in place rather than removing and reshuffling: the rows a
+       * player has already read should not jump around under their thumb. */
+      const at = stack.rows.indexOf(row);
+      if (stack.reserve.length) stack.rows.splice(at, 1, stack.reserve.shift());
+      else stack.rows.splice(at, 1);
+      el.classList.add('is-right');
+    } else {
+      /* The card comes back next pass; the row stays, since it may well be
+       * another card's answer. */
+      stack.missed.push(i);
+      el.classList.add('is-wrong');
+    }
+
+    /* Long enough to see the row go green or red before the next card, and
+     * named so the tests can take it to zero rather than waiting it out. */
+    setTimeout(() => {
+      stack.busy = false;
+      stack.at++;
+      if (stack.at < stack.queue.length) drawStack();
+      else endPass();
+    }, right ? FLASH.right : FLASH.wrong);
+  }
+
+  function endPass() {
+    if (!state.rounds.length) state.firstMisses = stack.missed.slice();
+    state.rounds.push(state.locked.size);
+    const won = state.locked.size === 5;
+
+    if (won || state.rounds.length >= TRIES) {
+      state.over = true;
+      state.revealed = !won;
+      if (!state.isPractice) {
+        store.write(state.dateKey, { over: true, locked: [...state.locked], rounds: state.rounds });
+      }
+      drawReview();
+      finish(won);
+      try {
+        const motion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        resultEl.scrollIntoView({ behavior: motion ? 'auto' : 'smooth', block: 'start' });
+      } catch { /* scrolling is a nicety */ }
+      return;
+    }
+
+    stack.queue = stack.missed.slice();
+    stack.missed = [];
+    stack.at = 0;
+    drawStack(`Let's try the ${stack.queue.length === 1 ? 'one' : 'ones'} you got wrong.`);
+  }
+
+  /* The end of a stack round, as question beside answer. On a board the pairs
+   * are scattered and need color and a number to tie them together; here they
+   * can simply sit next to each other, which needs no decoding at all. */
+  /* Exposed for tools/test-matchdle.mjs, which otherwise has no way to know
+   * which row is the right one. Reading these changes nothing. */
+  window.MDStack = {
+    on: () => stack.on,
+    answer: () => (stack.on && !state.over ? stackAnswer(stackCard()) : null),
+    hurry: () => { FLASH.right = 0; FLASH.wrong = 0; },
+  };
+
+  function drawReview() {
+    const wrap = $('stack');
+    wrap.hidden = false;
+    wrap.replaceChildren();
+    const list = document.createElement('div');
+    list.className = 'md-review';
+    for (let i = 0; i < state.puzzle.pairs.length; i++) {
+      const got = state.locked.has(i);
+      const r = document.createElement('div');
+      r.className = 'md-review-row ' + (got ? 'is-right' : 'is-wrong');
+      const q = document.createElement('span');
+      q.className = 'md-review-q';
+      renderSide(q, stackFace(i));
+      const a = document.createElement('span');
+      a.className = 'md-review-a';
+      a.textContent = display(stackAnswer(i));
+      r.append(q, a);
+      list.appendChild(r);
+    }
+    wrap.appendChild(list);
+    drawTries();
   }
 
   /* The fun fact, as its own node so finish() can place it high in the card.

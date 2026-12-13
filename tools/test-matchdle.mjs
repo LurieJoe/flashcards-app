@@ -83,7 +83,25 @@ const tiles = w => [...w.document.querySelectorAll('.match-tile')];
 /* Links every free tile and submits, rotating the pairing each round so the
  * "already tried" guard doesn't block the next attempt. Three wrong rounds
  * end the game, so this always reaches the result card. */
-function playOut(w) {
+/* Drives a stack day to the end by always tapping a row that is not the
+ * answer, which is what playOut does to a board: reach the result card,
+ * having lost. Pass true to clear it instead. */
+async function playStack(w, win = false) {
+  w.MDStack.hurry();
+  for (let tap = 0; tap < 40; tap++) {
+    if (shown($(w, 'result'))) return;
+    const answer = w.MDStack.answer();
+    if (answer === null) return;
+    const rows = [...w.document.querySelectorAll('.md-row')];
+    if (!rows.length) return;
+    const hit = rows.find(r => (r.textContent === answer) === win) || rows[0];
+    hit.click();
+    await new Promise(r => setTimeout(r, 0));
+  }
+}
+
+async function playOut(w) {
+  if (w.MDStack && w.MDStack.on()) return playStack(w);
   for (let attempt = 0; attempt < 4; attempt++) {
     if (shown($(w, 'result'))) return;
     const free = tiles(w)
@@ -231,7 +249,7 @@ test('launch day is live: no preview note, and the puzzle is numbered 1', async 
   try {
     assert.ok(!shown($(w, 'soon')), 'the countdown ran on launch day');
     assert.equal(noteText(w), null, 'launch day is flagged as a preview');
-    playOut(w);
+    await playOut(w);
     assert.ok(shown($(w, 'result')), 'the game never finished');
     assert.match($(w, 'result').textContent, /Matchdle #1\b/);
     const keys = Object.keys(w.localStorage);
@@ -246,7 +264,7 @@ test('the shared text puts the turtle at the end of the title line', async () =>
    * widely seen thing Matchdle produces. */
   const { w, done } = await boot({ date: '2027-01-12' });
   try {
-    playOut(w);
+    await playOut(w);
     const share = [...$(w, 'result').querySelectorAll('button')]
       .find(b => b.textContent === 'Share result');
     assert.ok(share, 'no share button on the result card');
@@ -356,7 +374,7 @@ test('standing above a threshold is not the same as crossing it', async () => {
 test('the result card keeps the numbers behind a button, as Mapdle does', async () => {
   const { w, done } = await boot({ date: BADGE_DAY });
   try {
-    playOut(w);
+    await playOut(w);
     const card = $(w, 'result');
     assert.ok(shown(card));
     assert.equal(card.querySelector('.md-dist'), null,
@@ -378,7 +396,7 @@ test('the result card keeps the numbers behind a button, as Mapdle does', async 
 test('a tester keeps a streak, in a drawer of its own', async () => {
   const { w, done } = await boot({ date: '2026-12-11', search: '?preview' });
   try {
-    playOut(w);
+    await playOut(w);
     assert.ok(shown($(w, 'result')));
     assert.match($(w, 'result').textContent, /Matchdle preview/);
     assert.ok(w.localStorage.getItem('matchdle:stats:preview'),
@@ -477,7 +495,7 @@ test('the practice round saves nothing at all and starts fresh', async () => {
   try {
     assert.match(noteText(w), /Practice round\./);
     assert.match(noteText(w), /Nothing here counts/);
-    playOut(w);
+    await playOut(w);
     assert.ok(shown($(w, 'result')));
     assert.match($(w, 'result').textContent, /Practice round/);
     assert.match($(w, 'result').textContent, /none of it was saved/);
@@ -699,7 +717,7 @@ test('the fun fact comes before anything you can press', async () => {
    * what this pins. */
   const { w, done } = await boot({ date: LIVE });
   try {
-    playOut(w);
+    await playOut(w);
     const kids = [...$(w, 'result').children];
     const fact = kids.findIndex(n => n.classList.contains('md-funfact'));
     assert.ok(fact >= 0, 'the result card has no fun fact at all');
@@ -720,4 +738,151 @@ test('the new-badge block does not dress up as the fun fact', async () => {
   const js = file('matchdle/matchdle.js');
   const badge = js.slice(js.indexOf('const gained ='), js.indexOf('const actions ='));
   assert.ok(!badge.includes('md-funfact'), 'the badge block borrowed the fact styling');
+});
+
+/* ---- Stack rounds ----
+ *
+ * A second way to play the same five cards: one at a time, six rows, tap to
+ * commit. The thing worth pinning hardest is that it keeps the board's
+ * bookkeeping -- a pass is a try -- so a stack day lands in the same stats
+ * and the same share grid as any other day.
+ */
+const STACK_DATE = schedule.find(e => e.play === 'stack')?.date;
+
+async function stackBoot(extra = {}) {
+  assert.ok(STACK_DATE, 'no stack day in the schedule to test against');
+  const { w, done } = await boot({ date: STACK_DATE, search: '?preview', ...extra });
+  w.MDStack.hurry();
+  return { w, done };
+}
+
+const rowTexts = w => [...w.document.querySelectorAll('.md-row')].map(r => r.textContent);
+
+async function tap(w, text) {
+  [...w.document.querySelectorAll('.md-row')].find(r => r.textContent === text).click();
+  await new Promise(r => setTimeout(r, 0));
+}
+
+test('a stack day deals one card and six rows, not a board', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    assert.equal(w.document.querySelectorAll('.md-pile-front').length, 1);
+    assert.equal(rowTexts(w).length, 6, 'a stack round should open with six rows');
+    assert.ok($(w, 'board').hidden, 'the matching board is still there');
+    assert.ok($(w, 'actions').hidden, 'Clear and Submit are still there');
+    assert.match($(w, 'stack').textContent, /Card 1 of 5/);
+  } finally { done(); }
+});
+
+test('a right answer leaves and a decoy takes its place, so it stays six', async () => {
+  /* This is the whole mode: the rows never shrink, so knowing four cards
+   * never hands you the fifth. On a board it does. */
+  const { w, done } = await stackBoot();
+  try {
+    const before = rowTexts(w);
+    const answer = w.MDStack.answer();
+    await tap(w, answer);
+    const after = rowTexts(w);
+    assert.equal(after.length, 6, 'the rows shrank, so the last card would be a giveaway');
+    assert.ok(!after.includes(answer), 'the answer just used is still on screen');
+    assert.equal(after.filter(t => !before.includes(t)).length, 1, 'no decoy arrived');
+  } finally { done(); }
+});
+
+test('a wrong answer costs the card, not the row', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    const answer = w.MDStack.answer();
+    const wrong = rowTexts(w).find(t => t !== answer);
+    await tap(w, wrong);
+    assert.equal(rowTexts(w).length, 6, 'a wrong tap should not change the rows');
+    assert.ok(rowTexts(w).includes(wrong), 'the row you got wrong vanished');
+    assert.match($(w, 'stack').textContent, /Card 2 of 5/, 'it did not move on');
+  } finally { done(); }
+});
+
+test('clearing all five on the first pass scores 1 of 3', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    for (let n = 0; n < 5; n++) await tap(w, w.MDStack.answer());
+    assert.ok(shown($(w, 'result')));
+    assert.match($(w, 'result').textContent, /1\/3/);
+    assert.ok(!/X\/3/.test($(w, 'result').textContent));
+  } finally { done(); }
+});
+
+test('the ones you got wrong come back, and finishing them scores 2 of 3', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    const first = w.MDStack.answer();
+    await tap(w, rowTexts(w).find(t => t !== first));   // miss the first card
+    for (let n = 0; n < 4; n++) await tap(w, w.MDStack.answer());
+    assert.ok(!shown($(w, 'result')), 'it ended the game instead of replaying the miss');
+    assert.match($(w, 'stack').textContent, /try the one you got wrong/i);
+    assert.match($(w, 'stack').textContent, /Card 1 of 1/);
+    await tap(w, w.MDStack.answer());
+    assert.ok(shown($(w, 'result')));
+    assert.match($(w, 'result').textContent, /2\/3/);
+  } finally { done(); }
+});
+
+test('three passes of misses ends it, and the review shows them red', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    await playStack(w);
+    assert.ok(shown($(w, 'result')));
+    assert.match($(w, 'result').textContent, /X\/3/);
+    const rows = [...w.document.querySelectorAll('.md-review-row')];
+    assert.equal(rows.length, 5, 'the review should list every pair');
+    assert.ok(rows.some(r => r.classList.contains('is-wrong')), 'nothing was marked wrong');
+  } finally { done(); }
+});
+
+test('the review puts each question beside its own answer', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    for (let n = 0; n < 5; n++) await tap(w, w.MDStack.answer());
+    const entry = schedule.find(e => e.date === STACK_DATE);
+    const rows = [...w.document.querySelectorAll('.md-review-row')];
+    assert.equal(rows.length, 5);
+    for (const r of rows) {
+      const q = r.querySelector('.md-review-q').textContent;
+      const a = r.querySelector('.md-review-a').textContent;
+      const pair = entry.pairs.find(p => (entry.reversed ? p.a : p.q) === q);
+      assert.ok(pair, `the review shows a question the puzzle does not have: ${q}`);
+      assert.equal(a, entry.reversed ? pair.key : pair.a, `${q} is shown against the wrong answer`);
+    }
+  } finally { done(); }
+});
+
+test('a stack day shares exactly like a board day', async () => {
+  /* Same grid, same score line, same host -- so the two kinds of day sit in
+   * one distribution and one streak without anything special. */
+  const { w, done } = await stackBoot();
+  try {
+    for (let n = 0; n < 5; n++) await tap(w, w.MDStack.answer());
+    $(w, 'result').querySelector('button').click();
+    await new Promise(r => setTimeout(r, 0));
+    const text = w.__copied.join('\n');
+    assert.match(text, /Matchdle preview {2}1\/3 \u{1F422}/u);
+    assert.match(text, /flashcardflurry\.com\/matchdle/);
+    assert.equal(text.split('\n').filter(l => /[\u{1F7E9}\u{1F7E7}\u{1F7E6}]/u.test(l)).length, 1,
+      'one pass should be one grid row');
+  } finally { done(); }
+});
+
+test('a finished stack day comes back as its review, not as a fresh deal', async () => {
+  const { w, done } = await stackBoot();
+  let seed;
+  try {
+    for (let n = 0; n < 5; n++) await tap(w, w.MDStack.answer());
+    seed = { ...w.localStorage };
+  } finally { done(); }
+
+  const again = await boot({ date: STACK_DATE, search: '?preview', seed });
+  try {
+    assert.equal(again.w.document.querySelectorAll('.md-review-row').length, 5);
+    assert.equal(again.w.document.querySelectorAll('.md-row').length, 0, 'it dealt the cards again');
+    assert.match($(again.w, 'result').textContent, /1\/3/);
+  } finally { again.done(); }
 });
