@@ -1,7 +1,7 @@
 {
  "start": "2026-11-28",
  "days": 765,
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "schedule": [
   {
    "date": "2026-11-28",
@@ -177,7 +177,17 @@
     "Kazakhstan",
     "Iraq"
    ],
-   "hard": "Kazakhstan"
+   "hard": "Kazakhstan",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Helsinki",
+    "Dhaka",
+    "Brasília",
+    "Pyongyang",
+    "Jakarta",
+    "Paris"
+   ]
   },
   {
    "date": "2026-12-02",

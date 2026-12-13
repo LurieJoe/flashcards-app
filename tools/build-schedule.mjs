@@ -54,6 +54,10 @@ const PRINT = Number(arg('print', 10));
  * so the seam honors every gap. Anything already played has to stay put:
  * before launch that means today, and after launch it means every live day. */
 const FREEZE = arg('freeze', '');
+/* Dates to play as a stack round instead of a matching board, comma
+ * separated. An explicit list while the mode is being tried out; a rate and
+ * a minimum gap can replace it once it has earned a place in the rotation. */
+const STACK_DAYS = new Set(arg('stack', '').split(',').map(d => d.trim()).filter(Boolean));
 const dryRun = process.argv.includes('--dry-run');
 
 const GEN = resolve(repoRoot, 'app/generators.js');
@@ -219,6 +223,76 @@ for (const [id, def] of Object.entries(DECKS)) {
   if (!def.families) warnings.push(`${id}: no confusability families tagged -- contenders fall back to tier only`);
 }
 
+/* ---------- stack rounds ----------
+ *
+ * A stack day shows one card at a time with six answers underneath, so it
+ * needs something a matching board never did: wrong answers. Five of the six
+ * rows are the day's own answers and the sixth is a decoy; each time one is
+ * cleared another decoy takes its place, so there are always six and the
+ * last card is one right answer among five wrong ones. That is the point of
+ * the mode -- on a board you can take the fifth pair by elimination, and
+ * here you cannot.
+ *
+ * Most decks read better reversed: the card shows the answer and the rows
+ * are bare terms, so six rows of "Lead, Boron, Platinum" rather than six of
+ * "Xx (atomic number NN)". Reversing is a property of the deck, not a
+ * choice, and three things rule it out. */
+const norm = s => String(s).toLowerCase().replace(/\\;/g, ';').trim();
+
+function reversible(deckId) {
+  const cards = pool[deckId].cards;
+  /* The question is a picture, so reversed there is nothing to put on a row. */
+  if (cards.some(c => String(c.q).startsWith('{{flag:'))) return false;
+  /* The term sits inside its own answer, so reversed the card hands over the
+   * row: "Bill Clinton (1993-2001)" -> "Bill Clinton" is the whole deck, but
+   * one "Mexico City" -> "Mexico" is enough to spoil a day, and a free answer
+   * is exactly what this mode exists to remove. So: not one card may do it. */
+  if (cards.some(c => norm(c.a).includes(norm(c.key)))) return false;
+  /* Several terms share an answer, so reversed one card would have more than
+   * one right row on screen: four civilizations all answer Iraq. */
+  const back = new Map();
+  for (const c of cards) {
+    const k = norm(c.a);
+    if (!back.has(k)) back.set(k, new Set());
+    back.get(k).add(norm(c.key));
+  }
+  return ![...back.values()].some(set => set.size > 1);
+}
+
+const DECOYS = 6;   // five to refill the rows as they clear, one to start with
+
+/* Asked for but not possible: say so rather than quietly serving a board. */
+function stackFor(date, deckId, cards) {
+  const round = stackRound(deckId, cards);
+  if (!round) { warnings.push(`${date}: ${pool[deckId].label} could not spare ${DECOYS} decoys, so it stays a matching board`); return {}; }
+  return round;
+}
+
+/* Seeded on its own string so adding or removing a stack day cannot shift
+ * which deck any other day gets. */
+function stackRound(deckId, cards) {
+  const rev = reversible(deckId);
+  const face = c => (rev ? c.a : c.q);
+  const pick = c => (rev ? c.key : c.a);
+  /* A decoy must not read as any row the day already has, nor as anything on
+   * a card face -- tapping your own question back is nonsense. Compared on
+   * normalized text, not on card identity: two different cards can carry the
+   * same words. */
+  const taken = new Set();
+  for (const c of cards) { taken.add(norm(pick(c))); taken.add(norm(face(c))); }
+  const rnd = mulberry32(seedFor('matchdle-stack:' + deckId + ':' + cards.map(c => c.key).join('|')));
+  const decoys = [];
+  for (const c of shuffled(pool[deckId].cards, rnd)) {
+    const t = pick(c);
+    if (taken.has(norm(t))) continue;
+    taken.add(norm(t));
+    decoys.push(t);
+    if (decoys.length === DECOYS) break;
+  }
+  if (decoys.length < DECOYS) return null;
+  return { play: 'stack', reversed: rev, decoys };
+}
+
 /* No two cards in a puzzle may share a visible question or answer, mirroring
  * pickConflictFreeGroup() in app.js. */
 function conflictFree(cards) {
@@ -345,7 +419,12 @@ for (let i = 0; i < DAYS; i++) {
     const cat = categoryOf(keep.deck);
     if (cat) categoryLastUsed[cat] = i;
     for (const p of keep.pairs) lastUsed[p.key] = i;
-    schedule.push(keep);
+    /* A frozen day keeps its cards, but whether it is played as a stack is
+     * not part of what was played -- the practice round is a frozen day and
+     * is where this mode gets tried first. */
+    const { play, reversed, decoys, ...rest } = keep;
+    schedule.push({ ...rest,
+      ...(STACK_DAYS.has(date) ? stackFor(date, keep.deck, keep.pairs.map(pp => byKey[pp.key])) : {}) });
     continue;
   }
 
@@ -383,6 +462,7 @@ for (let i = 0; i < DAYS; i++) {
     pairs: puzzle.cards.map(c => ({ key: c.key, q: c.q, a: c.a, tier: c.tier })),
     contenders: puzzle.contenders.map(c => c.key),
     hard: puzzle.contenders[0].key,
+    ...(STACK_DAYS.has(date) ? stackFor(date, puzzle.deck, puzzle.cards) : {}),
   });
 }
 

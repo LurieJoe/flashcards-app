@@ -309,3 +309,86 @@ test('a linked pair is marked by more than a thin line', () => {
   assert.match(chip, /background:/, 'the in-play number lost its chip');
   assert.match(chip, /color:\s*#fff/, 'the number is no longer white on the chip');
 });
+
+test('a stack day carries decoys that can never be right', () => {
+  /* A decoy is a wrong answer sitting among the real ones. If one reads the
+   * same as an answer the day actually wants, tapping it is scored wrong
+   * while looking right -- and the player has no way to tell. Four ancient
+   * civilizations answer "Iraq", so this is a real collision, not a
+   * theoretical one. Compared on text, because text is all a player sees. */
+  const norm = s => String(s).toLowerCase().replace(/\\;/g, ';').trim();
+  const days = sched.filter(e => e.play === 'stack');
+  for (const e of days) {
+    const face = p => (e.reversed ? p.a : p.q);
+    const pick = p => (e.reversed ? p.key : p.a);
+    assert.ok(Array.isArray(e.decoys) && e.decoys.length === 6,
+      `${e.date}: a stack day needs six decoys, has ${e.decoys?.length}`);
+
+    const answers = new Set(e.pairs.map(p => norm(pick(p))));
+    const faces = new Set(e.pairs.map(p => norm(face(p))));
+    const seen = new Set();
+    for (const d of e.decoys) {
+      assert.ok(!answers.has(norm(d)), `${e.date}: decoy "${d}" is also a right answer`);
+      assert.ok(!faces.has(norm(d)), `${e.date}: decoy "${d}" is also one of the cards`);
+      assert.ok(!seen.has(norm(d)), `${e.date}: decoy "${d}" appears twice`);
+      seen.add(norm(d));
+    }
+  }
+});
+
+test('a reversed day is one the deck can actually be read backwards', () => {
+  /* Reversed, the card shows the answer and the rows are the bare terms.
+   * That only works where the term is not already inside its own answer
+   * ("Bill Clinton (1993-2001)" -> "Bill Clinton") and where no two terms
+   * share an answer. Checked against the whole deck as scheduled, not just
+   * the five cards of the day, because the decoys are drawn from the deck. */
+  const norm = s => String(s).toLowerCase().replace(/\\;/g, ';').trim();
+  const deckCards = {};
+  for (const e of sched) {
+    (deckCards[e.deck] ||= []).push(...e.pairs);
+  }
+  for (const e of sched.filter(d => d.reversed)) {
+    const cards = deckCards[e.deck];
+    const back = new Map();
+    for (const c of cards) {
+      assert.ok(!norm(c.a).includes(norm(c.key)),
+        `${e.date}: reversed, "${c.a}" already contains its own answer "${c.key}"`);
+      if (!back.has(norm(c.a))) back.set(norm(c.a), new Set());
+      back.get(norm(c.a)).add(norm(c.key));
+    }
+    for (const [answer, terms] of back) {
+      assert.equal(terms.size, 1,
+        `${e.date}: reversed, "${answer}" would have ${terms.size} right answers`);
+    }
+  }
+});
+
+test('anything the page hides is actually hidden', () => {
+  /* The hidden attribute is the weakest display:none there is, so any rule
+   * giving an element a display of its own silently beats it -- which left
+   * the streak chip holding an empty bar on the practice round, and would
+   * have left the board and the Submit row on screen under a stack day. */
+  const html = readFileSync(resolve(root, 'matchdle/index.html'), 'utf8');
+  const css = html.slice(html.indexOf('<style'), html.indexOf('</style>'))
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+
+  /* Which classes does the page hide from script? */
+  const js = readFileSync(resolve(root, 'matchdle/matchdle.js'), 'utf8');
+  const hidden = new Set();
+  for (const [, name] of js.matchAll(/\$\('([a-z-]+)'\)\.hidden\s*=/g)) hidden.add(name);
+  for (const [, name] of js.matchAll(/^\s*([a-zA-Z]+)\.hidden\s*=/gm)) hidden.add(name);
+
+  /* ...and which of those carry a display in the stylesheet? */
+  const guarded = css.includes('[hidden]');
+  assert.ok(guarded, 'nothing guards the hidden attribute against a display rule');
+  for (const id of ['board', 'actions', 'stack']) {
+    assert.ok(html.includes(`id="${id}"`), `#${id} is gone, so this check is stale`);
+  }
+  for (const sel of ['.match-board', '.md-actions', '.md-chip']) {
+    const rule = css.match(new RegExp(`\\${sel} \\{([^}]*)\\}`));
+    if (rule && /display:/.test(rule[1])) {
+      assert.ok(css.includes(`${sel}[hidden]`),
+        `${sel} sets a display, so hiding it with the hidden attribute does nothing`);
+    }
+  }
+});
