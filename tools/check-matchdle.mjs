@@ -450,3 +450,22 @@ test('nothing about the player is sent with an analytics event', () => {
    * not identify anyone. */
   assert.ok(!/umami\s*\.\s*identify|identify\(/.test(js), 'the game identifies visitors to analytics');
 });
+
+test('the page describes both ways a day can be played', () => {
+  /* How to Play switches to the mode in front of the player, but the About
+   * section is one fixed block of copy that search engines and first-time
+   * readers see. It described the board as though it were the whole game. */
+  const html = readFileSync(resolve(root, 'matchdle/index.html'), 'utf8');
+  /* The element, not the first mention -- the CSS rule for .md-about comes
+   * earlier in the file and sliced from there this read only stylesheet. */
+  const start = html.indexOf('<section class="md-about"');
+  assert.ok(start > 0, 'the About section is gone');
+  const about = html.slice(start, html.indexOf('</section>', start));
+  assert.match(about, /stack/i, 'the About section never mentions stack days');
+  assert.match(about, /board/i, 'the About section never mentions board days');
+
+  /* And both sets of rules are in the dialog, whichever is showing. */
+  for (const id of ['help-board', 'help-stack', 'help-other']) {
+    assert.ok(html.includes(`id="${id}"`), `the help dialog has no #${id}`);
+  }
+});

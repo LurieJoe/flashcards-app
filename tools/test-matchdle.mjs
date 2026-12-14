@@ -999,3 +999,33 @@ test('opening How to Play says whether it was chosen or automatic', async () => 
     assert.equal(opened[0].data.from, 'button');
   } finally { done(); }
 });
+
+test('How to Play leads with the rules of the day being played', async () => {
+  /* The dialog opens by itself on a first visit, so on a stack day a new
+   * player was reading three numbered steps about a board they did not have. */
+  const board = await boot({ date: LIVE });
+  try {
+    assert.ok(!$(board.w, 'help-board').hidden, 'a board day hid the board rules');
+    assert.ok($(board.w, 'help-stack').hidden, 'a board day showed the stack rules');
+    assert.match($(board.w, 'help-other').textContent, /stack/i,
+      'a board day does not mention that stack days exist');
+  } finally { board.done(); }
+
+  const stack = await stackBoot();
+  try {
+    assert.ok($(stack.w, 'help-board').hidden, 'a stack day showed the board rules');
+    assert.ok(!$(stack.w, 'help-stack').hidden, 'a stack day hid the stack rules');
+    assert.match($(stack.w, 'help-stack').textContent, /no undo|counts straight away/i);
+    assert.match($(stack.w, 'help-other').textContent, /matching board/i,
+      'a stack day does not mention that board days exist');
+  } finally { stack.done(); }
+});
+
+test('the countdown still explains the ordinary game', async () => {
+  /* Before launch there is no puzzle to ask, and the board is the common case. */
+  const { w, done } = await boot({ date: '2026-12-20' });
+  try {
+    assert.ok(!$(w, 'help-board').hidden);
+    assert.ok($(w, 'help-stack').hidden);
+  } finally { done(); }
+});

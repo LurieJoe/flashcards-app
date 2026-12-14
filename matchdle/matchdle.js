@@ -203,6 +203,7 @@
     state.left = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.q })), rnd);
     state.right = shuffle(puzzle.pairs.map((p, i) => ({ i, text: p.a })), rnd);
     if (puzzle.play === 'stack') startStack(seeded('matchdle-stack:' + puzzle.date));
+    showHelpFor(puzzle.play === 'stack');
 
     // The rules live in How to Play; the card carries the deck alone.
     subtitle.textContent = puzzle.deckLabel;
@@ -572,6 +573,22 @@
    * the ? button after that. The "seen" flag is a convenience, not state we
    * depend on -- if storage is unavailable the modal simply opens every time,
    * which is the safe way to fail for an explanation. */
+  /* How to Play leads with the rules of the day in front of the player, and
+   * mentions the other kind in a line. Both sets stay in the markup so the
+   * dialog never depends on the schedule having loaded: the board is what
+   * shows on the countdown, on an error, and until a stack day says otherwise. */
+  function showHelpFor(isStack) {
+    const board = $('help-board'), stack = $('help-stack'), other = $('help-other');
+    if (!board || !stack) return;
+    board.hidden = isStack;
+    stack.hidden = !isStack;
+    if (other) {
+      other.textContent = isStack
+        ? 'Most days are a matching board instead: all ten tiles at once, link five pairs, then Submit.'
+        : 'Some days come as a stack instead: one card at a time, six answers underneath, and no Submit.';
+    }
+  }
+
   const helpModal = $('help-modal');
   if (helpModal) {
     const SEEN = 'matchdle:help-seen';
