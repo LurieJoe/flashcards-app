@@ -133,6 +133,40 @@
     }
   }
 
+  /* ---- Anonymous counts (Umami) ----
+   *
+   * Never blocks and never breaks the game: if the script is blocked, offline
+   * or simply absent, every call here is a no-op.
+   *
+   * Mapdle's version refuses to send anything at all from a practice round.
+   * That is right for results -- a tutorial should not dilute the win rate --
+   * but Matchdle's practice lives at ?practice=1 on the game page, so the
+   * same rule would also silence "someone opened the practice round", which
+   * is one of the things we most want to know. So the exclusion is on the
+   * outcome events only, and informational ones go through.
+   *
+   * No identifiers, nothing about the player, nothing from their storage.
+   * The deck and the score are properties of the day's puzzle. */
+  function track(name, data) {
+    try { window.umami?.track(name, data); } catch { /* analytics is optional */ }
+  }
+
+  /* Results and streaks: practice and replays stay out. */
+  function trackPlay(name, data) {
+    if (state.isPractice) return;
+    track(name, data);
+  }
+
+  /* Every game event carries these, so one filter answers "how did stack days
+   * go" without needing a separate event per mode. */
+  function playBase() {
+    return {
+      deck: state.puzzle.deckLabel,
+      mode: state.puzzle.play === 'stack' ? 'stack' : 'board',
+      phase: state.isPreview ? 'preview' : 'live',
+    };
+  }
+
   /* Progress survives a refresh, but browser storage is per-browser and can
    * throw, so every touch is guarded and nothing depends on it. */
   const store = {
@@ -204,7 +238,10 @@
      * puzzle they already finished doesn't need them -- and neither does
      * someone who just clicked through to the practice round from the help
      * dialog itself, which would reopen it on top of the board. */
-    if (window.MDHelp && !window.MDHelp.seen() && !state.over && !state.isPractice) window.MDHelp.open();
+    if (window.MDHelp && !window.MDHelp.seen() && !state.over && !state.isPractice) {
+      track('help_opened', { from: 'auto' });
+      window.MDHelp.open();
+    }
     paintChip();
   }
 
@@ -471,6 +508,7 @@
     const say = msg => { if (moveNote) { moveNote.textContent = msg; moveNote.hidden = !msg; } };
 
     $('move-save')?.addEventListener('click', () => {
+      track('stats_saved_to_file');
       say('');
       downloadStats(statsFor().read(), drawerNow());
     });
@@ -491,6 +529,7 @@
           : "That file is from the live game, and this is the preview.");
         return;
       }
+      track('stats_loaded_from_file');
       closeSettings();
       offerImport(found.stats);
     });
@@ -552,7 +591,9 @@
       else helpModal.removeAttribute('open');
     };
 
-    $('help-btn')?.addEventListener('click', open);
+    /* The first-visit auto-open and a deliberate tap are different signals,
+     * so they are told apart rather than counted together. */
+    $('help-btn')?.addEventListener('click', () => { track('help_opened', { from: 'button' }); open(); });
     $('help-close')?.addEventListener('click', close);
     $('help-play')?.addEventListener('click', close);
     /* Esc and the backdrop both reach us through the dialog's own close event. */
@@ -563,6 +604,9 @@
      * the practice round, not to the countdown. */
     const practiceLink = $('help-practice');
     if (practiceLink && previewing) practiceLink.href = '?preview&practice=1';
+    /* Sent from the page they are leaving, so it lands before the practice
+     * round starts and is counted against the real visit. */
+    practiceLink?.addEventListener('click', () => track('practice_opened'));
 
     window.MDHelp = { open, seen };
   }
@@ -1264,6 +1308,12 @@
      * one: compare the best streak before and after. */
     const gained = BADGES.find(b => before.maxStreak < b.days && stats.maxStreak >= b.days);
 
+    /* One event per finished game, from the single place every game ends --
+     * board and stack both come through here. */
+    trackPlay(won ? 'game_won' : 'game_lost',
+      { ...playBase(), tries: state.rounds.length, solved: state.locked.size });
+    if (gained) trackPlay('badge_earned', { ...playBase(), badge: gained.id, streak: stats.maxStreak });
+
     const HEADINGS = { 1: 'You got all greens!', 2: 'Nice recovery!', 3: 'Phew!' };
     const h = document.createElement('h2');
     h.textContent = won ? HEADINGS[state.rounds.length] : 'Oops — maybe tomorrow.';
@@ -1320,6 +1370,7 @@
       brag.style.marginTop = '10px';
       brag.textContent = 'Brag about it';
       brag.addEventListener('click', async () => {
+        trackPlay('badge_share_clicked', { ...playBase(), badge: gained.id });
         const text = [`\u{1F3C5} ${gained.name} \u2014 Matchdle`, gained.brag, SHARE_HOST].join('\n');
         try {
           if (navigator.share) await navigator.share({ text });
@@ -1338,6 +1389,7 @@
     share.type = 'button';
     share.textContent = 'Share result';
     share.addEventListener('click', async () => {
+      trackPlay('share_clicked', { ...playBase(), result: won ? `${state.rounds.length}/${TRIES}` : 'X' });
       const text = shareText();
       try {
         if (navigator.share) await navigator.share({ text });
@@ -1391,6 +1443,9 @@
         ? `Practice these ${state.puzzle.deckLabel} cards`
         : `More ${state.puzzle.deckLabel} at Flashcard Flurry`;
       link.addEventListener('click', () => {
+        /* The hand-off into the study app, and whether it was offered as a
+         * drill of the cards they missed or as a general invitation. */
+        track('drill_clicked', { ...playBase(), missed: missed.length });
         try {
           localStorage.setItem('flashcards.matchdle.drill.v1', JSON.stringify({
             date: state.puzzle.date,

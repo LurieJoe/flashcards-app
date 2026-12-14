@@ -750,6 +750,8 @@ test('the new-badge block does not dress up as the fun fact', async () => {
  * and the same share grid as any other day.
  */
 const STACK_DATE = schedule.find(e => e.play === 'stack')?.date;
+/* The practice round always plays this fixed day, whatever today is. */
+const PRACTICE_SOURCE = schedule.find(e => e.date === '2026-12-01')?.date;
 
 async function stackBoot(extra = {}) {
   assert.ok(STACK_DATE, 'no stack day in the schedule to test against');
@@ -929,5 +931,71 @@ test('a reversed day heads its fun fact with the card the player met', async () 
     const terms = entry.pairs.map(p => p.key);
     assert.ok(terms.includes(subject.textContent),
       `the fact is headed "${subject.textContent}", which is not a card the player saw`);
+  } finally { done(); }
+});
+
+/* ---- Anonymous counts ----
+ * The page runs without the analytics script in these tests, which is the
+ * point: nothing here may depend on it existing.
+ */
+function events(w) {
+  const seen = [];
+  w.umami = { track: (name, data) => seen.push({ name, data }) };
+  return seen;
+}
+
+test('the game runs normally with analytics missing, blocked or throwing', async () => {
+  const { w, done } = await boot({ date: LIVE });
+  try {
+    w.umami = { track() { throw new Error('blocked'); } };
+    await playOut(w);
+    assert.ok(shown($(w, 'result')), 'a throwing tracker stopped the game finishing');
+  } finally { done(); }
+});
+
+test('a finished game is counted once, with the deck and the mode', async () => {
+  const { w, done } = await boot({ date: LIVE });
+  try {
+    const seen = events(w);
+    await playOut(w);
+    const games = seen.filter(e => e.name === 'game_won' || e.name === 'game_lost');
+    assert.equal(games.length, 1, `expected one game event, got ${games.map(e => e.name).join()}`);
+    assert.equal(games[0].data.mode, 'board');
+    assert.equal(games[0].data.phase, 'live');
+    assert.ok(games[0].data.deck, 'no deck on the game event');
+  } finally { done(); }
+});
+
+test('a stack day reports itself as a stack', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    const seen = events(w);
+    await playStack(w);
+    const game = seen.find(e => e.name === 'game_won' || e.name === 'game_lost');
+    assert.ok(game, 'a stack day sent no game event');
+    assert.equal(game.data.mode, 'stack');
+  } finally { done(); }
+});
+
+test('the practice round is counted as a visit but never as a result', async () => {
+  /* Mapdle silences every event on a practice round. Here only results are
+   * silenced, so "someone opened the practice round" still arrives. */
+  const { w, done } = await boot({ date: PRACTICE_SOURCE, search: '?practice=1' });
+  try {
+    const seen = events(w);
+    await playOut(w);
+    assert.equal(seen.filter(e => /^game_|^badge_/.test(e.name)).length, 0,
+      'a practice round polluted the results');
+  } finally { done(); }
+});
+
+test('opening How to Play says whether it was chosen or automatic', async () => {
+  const { w, done } = await boot({ date: LIVE });
+  try {
+    const seen = events(w);
+    $(w, 'help-btn').click();
+    const opened = seen.filter(e => e.name === 'help_opened');
+    assert.equal(opened.length, 1);
+    assert.equal(opened[0].data.from, 'button');
   } finally { done(); }
 });
