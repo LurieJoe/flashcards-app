@@ -392,3 +392,61 @@ test('anything the page hides is actually hidden', () => {
     }
   }
 });
+
+test('the privacy page tells the truth about analytics', () => {
+  /* The page claimed four times over that nothing was counted, and it was
+   * right until an analytics script went on the Matchdle page. A policy that
+   * contradicts the code is worse than no policy, and the contradiction is
+   * easy to reintroduce a year from now by adding a tag or editing a
+   * sentence. So the two are checked against each other.
+   *
+   * Which pages carry the tracker is also part of the claim: the page says
+   * no other page does. */
+  const read = p => readFileSync(resolve(root, p), 'utf8');
+  const tracked = p => /cloud\.umami\.is\/script\.js/.test(read(p));
+
+  const PAGES = ['index.html', 'privacy/index.html', 'terms/index.html',
+                 'faq/index.html', 'support/index.html', 'app/index.html'];
+  for (const page of PAGES) {
+    assert.ok(!tracked(page),
+      `${page} carries the analytics script, but the privacy page says only the game does`);
+  }
+  assert.ok(tracked('matchdle/index.html'), 'the game lost its analytics script');
+
+  const privacy = read('privacy/index.html');
+  assert.match(privacy, /Umami/, 'the privacy page does not name the analytics service');
+  assert.match(privacy, /Analytics on the daily game/, 'the analytics section is gone');
+
+  /* Claims that were true before and would now be false. */
+  for (const gone of [
+    'does not add application analytics or tracking scripts',
+    'behavioral analytics',
+  ]) {
+    assert.ok(!privacy.includes(gone), `the privacy page still claims: "${gone}"`);
+  }
+  assert.ok(!read('index.html').includes('No accounts, analytics'),
+    'the home page still advertises no analytics');
+
+  /* And the support route it describes. */
+  assert.ok(!/Support and feedback links open GitHub/.test(privacy),
+    'the privacy page still sends people to GitHub for support');
+  assert.ok(read('support/index.html').includes('forms.gle'),
+    'the support page no longer uses the form the privacy page describes');
+});
+
+test('nothing about the player is sent with an analytics event', () => {
+  /* Counts are about the puzzle, never about the person. Nothing read from
+   * storage, no stats, no streak, no identifier may ride along. */
+  const js = readFileSync(resolve(root, 'matchdle/matchdle.js'), 'utf8');
+  const calls = [...js.matchAll(/track(?:Play)?\((?:'[^']*'|[^;]*?),\s*\{([^}]*)\}/g)].map(m => m[1]);
+  assert.ok(calls.length >= 5, `only found ${calls.length} event payloads; has tracking moved?`);
+  for (const payload of calls) {
+    for (const banned of ['localStorage', 'statsFor', 'maxStreak:', 'lastWonDay', 'dateKey']) {
+      assert.ok(!payload.includes(banned),
+        `an analytics event carries ${banned}: {${payload.trim()}}`);
+    }
+  }
+  /* umami.identify assigns a durable id to a visitor; the policy says we do
+   * not identify anyone. */
+  assert.ok(!/umami\s*\.\s*identify|identify\(/.test(js), 'the game identifies visitors to analytics');
+});
