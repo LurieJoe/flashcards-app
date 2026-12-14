@@ -623,6 +623,15 @@
    * is an image token with nothing to read, so the answer stands in. */
   function factSubject(pairIndex) {
     const p = state.puzzle.pairs[pairIndex];
+    /* Label the fact with the card as the player met it. On a board, and on a
+     * forward stack day, that is the question. On a reversed stack day the
+     * question was never on screen -- they saw "NM" and tapped "New Mexico" --
+     * so heading the fact with "What is the postal abbreviation for New
+     * Mexico?" asks them something they were never asked and answers it in
+     * the same breath. The term is both what they chose and what the fact is
+     * about. For flags the question is an image with nothing to read, so the
+     * answer stands in. */
+    if (stack.on && state.puzzle.reversed) return p.key;
     return FLAG_RE.test(String(p.q).trim()) ? p.a : p.q;
   }
 

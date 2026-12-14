@@ -914,3 +914,20 @@ test('the beat comes once, not before every retry', async () => {
     assert.match($(w, 'stack').textContent, /Card 1 of 5/, 'it did not deal the third pass');
   } finally { done(); }
 });
+
+test('a reversed day heads its fun fact with the card the player met', async () => {
+  /* Reversed, the question is never on screen. Heading the fact with it asks
+   * something that was never asked and answers it in the same breath. */
+  const entry = schedule.find(e => e.play === 'stack' && e.reversed);
+  assert.ok(entry, 'no reversed stack day to test against');
+  const { w, done } = await boot({ date: entry.date, search: '?preview' });
+  try {
+    w.MDStack.hurry();
+    await playStack(w);                       // lose, so the fact is about a miss
+    const subject = $(w, 'result').querySelector('.md-fact-subject');
+    assert.ok(subject, 'no fun fact on the result card');
+    const terms = entry.pairs.map(p => p.key);
+    assert.ok(terms.includes(subject.textContent),
+      `the fact is headed "${subject.textContent}", which is not a card the player saw`);
+  } finally { done(); }
+});
