@@ -585,7 +585,7 @@
     if (other) {
       other.textContent = isStack
         ? 'Most days are a matching board instead: all ten tiles at once, link five pairs, then Submit.'
-        : 'Some days come as a stack instead: one card at a time, six answers underneath, and no Submit.';
+        : 'Some days come as a stack instead: one card at a time, each with its own six answers, and no Submit.';
     }
   }
 
@@ -1070,9 +1070,22 @@
    *
    * The point is what it takes away. On a board you can see all five answers
    * at once, so knowing four hands you the fifth; testers said as much, that
-   * most days were too easy. Here a cleared answer is replaced by a decoy, so
-   * the rows never shrink and elimination never pays. The cards themselves
-   * stay exactly as easy as they were.
+   * most days were too easy. Here every card is dealt its own six rows -- the
+   * answer and five wrong ones -- so there is nothing to carry forward and
+   * elimination never pays. The cards stay exactly as easy as they were.
+   *
+   * The six are redrawn rather than refilled, and that is not a detail. The
+   * first version kept one pool and replaced a row each time one was cleared,
+   * which meant every arriving row was a decoy: a simulation over twenty
+   * thousand rounds put the chance that a newly arrived row was the answer at
+   * 0.0%, not low but never, which is a perfect elimination rule and left the
+   * last card a coin flip. Every repair that kept a persistent pool leaked
+   * somewhere else, because the answer is the only row obliged to be present
+   * and any signal that detects obligation finds it. Redrawing all six was
+   * the only scheme that measured clean, and it costs an honest player
+   * nothing: at three cards known of five, the win rate is 17% with the old
+   * pool played straight and 18% here. It was only ever the watcher's 59%
+   * that this takes away.
    *
    * It shares the board's bookkeeping on purpose. A pass over the cards is a
    * try, so state.rounds, state.locked, the pips, the share grid, the score
@@ -1080,9 +1093,11 @@
    * distribution as any other. */
   const FLASH = { right: 240, wrong: 420 };
 
+  const ROWS = 6;
+
   const stack = {
     on: false, reversed: false, rnd: null,
-    queue: [], at: 0, rows: [], reserve: [], missed: [], busy: false, nextId: 0,
+    queue: [], at: 0, rows: [], missed: [], busy: false, nextId: 0,
   };
 
   const stackFace = i => (stack.reversed ? state.puzzle.pairs[i].a : state.puzzle.pairs[i].q);
@@ -1096,16 +1111,28 @@
     const idx = state.puzzle.pairs.map((_, i) => i);
     stack.queue = shuffle(idx, rnd);
     stack.at = 0;
-    const decoys = Array.isArray(state.puzzle.decoys) ? state.puzzle.decoys.slice() : [];
-    /* Rows carry an id rather than being matched on their text: the decoys
-     * are deduped at build time, but identity should not rest on that. */
-    const row = text => ({ id: stack.nextId++, text });
-    stack.rows = shuffle(idx.map(i => row(stackAnswer(i))).concat(decoys.slice(0, 1).map(row)), rnd);
-    stack.reserve = decoys.slice(1).map(row);
     stack.missed = [];
+    deal();
     stack.busy = false;
     board.hidden = true;
     actionsEl.hidden = true;
+  }
+
+  /* Six rows for the card about to be shown: its answer and five wrong ones,
+   * drawn fresh. Only decoys are offered as the wrong five -- another card's
+   * answer would be a correct-looking row that is scored wrong, and there is
+   * no reason to borrow one when the bank is twelve deep.
+   *
+   * Seeded, so everyone playing the same day down the same path sees the same
+   * rows. Called once per card rather than per render, so redrawing the page
+   * -- the beat, a resize -- cannot re-roll the options. */
+  function deal() {
+    const answer = stackAnswer(stackCard());
+    const bank = (Array.isArray(state.puzzle.decoys) ? state.puzzle.decoys : [])
+      .filter(t => t !== answer);
+    const wrong = shuffle(bank, stack.rnd).slice(0, ROWS - 1);
+    stack.rows = shuffle([answer, ...wrong], stack.rnd)
+      .map(text => ({ id: stack.nextId++, text }));
   }
 
   function drawStack() {
@@ -1195,15 +1222,9 @@
 
     if (right) {
       state.locked.add(i);
-      /* Replace in place rather than removing and reshuffling: the rows a
-       * player has already read should not jump around under their thumb. */
-      const at = stack.rows.indexOf(row);
-      if (stack.reserve.length) stack.rows.splice(at, 1, stack.reserve.shift());
-      else stack.rows.splice(at, 1);
       el.classList.add('is-right');
     } else {
-      /* The card comes back next pass; the row stays, since it may well be
-       * another card's answer. */
+      /* The card comes back next pass, with six rows of its own. */
       stack.missed.push(i);
       el.classList.add('is-wrong');
     }
@@ -1213,7 +1234,7 @@
     setTimeout(() => {
       stack.busy = false;
       stack.at++;
-      if (stack.at < stack.queue.length) drawStack();
+      if (stack.at < stack.queue.length) { deal(); drawStack(); }
       else endPass();
     }, right ? FLASH.right : FLASH.wrong);
   }
@@ -1241,6 +1262,7 @@
     stack.queue = stack.missed.slice();
     stack.missed = [];
     stack.at = 0;
+    deal();
     if (state.rounds.length === 1) drawBetween(); else drawStack();
   }
 

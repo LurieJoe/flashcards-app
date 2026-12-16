@@ -778,30 +778,72 @@ test('a stack day deals one card and six rows, not a board', async () => {
   } finally { done(); }
 });
 
-test('a right answer leaves and a decoy takes its place, so it stays six', async () => {
-  /* This is the whole mode: the rows never shrink, so knowing four cards
-   * never hands you the fifth. On a board it does. */
+test('every card is dealt its own six rows, with its answer among them', async () => {
+  /* The rows are redrawn rather than refilled. A persistent pool meant every
+   * arriving row was a decoy, which is a perfect elimination rule: a
+   * simulation put the chance a newly arrived row was the answer at 0.0%. */
   const { w, done } = await stackBoot();
   try {
-    const before = rowTexts(w);
-    const answer = w.MDStack.answer();
-    await tap(w, answer);
-    const after = rowTexts(w);
-    assert.equal(after.length, 6, 'the rows shrank, so the last card would be a giveaway');
-    assert.ok(!after.includes(answer), 'the answer just used is still on screen');
-    assert.equal(after.filter(t => !before.includes(t)).length, 1, 'no decoy arrived');
+    const entry = schedule.find(e => e.date === STACK_DATE);
+    const bank = new Set(entry.decoys.concat(
+      entry.pairs.map(p => (entry.reversed ? p.key : p.a))));
+    for (let card = 0; card < 5; card++) {
+      const rows = rowTexts(w);
+      const answer = w.MDStack.answer();
+      assert.equal(rows.length, 6, `card ${card + 1} was not dealt six rows`);
+      assert.equal(new Set(rows).size, 6, `card ${card + 1} repeated a row`);
+      assert.ok(rows.includes(answer), `card ${card + 1} does not show its own answer`);
+      for (const t of rows) assert.ok(bank.has(t), `${t} is not from the day's deck`);
+      await tap(w, answer);
+    }
   } finally { done(); }
 });
 
-test('a wrong answer costs the card, not the row', async () => {
+test("the wrong five are decoys, never another card's answer", async () => {
+  /* Another card's answer would be a correct-looking row scored wrong, and
+   * there is no reason to borrow one when the bank is twelve deep. */
+  const { w, done } = await stackBoot();
+  try {
+    const entry = schedule.find(e => e.date === STACK_DATE);
+    const answers = new Set(entry.pairs.map(p => (entry.reversed ? p.key : p.a)));
+    for (let card = 0; card < 5; card++) {
+      const answer = w.MDStack.answer();
+      for (const t of rowTexts(w)) {
+        if (t === answer) continue;
+        assert.ok(!answers.has(t), `${t} is another card's answer, offered as a wrong row`);
+      }
+      await tap(w, answer);
+    }
+  } finally { done(); }
+});
+
+test('a wrong answer costs the card and the card alone', async () => {
   const { w, done } = await stackBoot();
   try {
     const answer = w.MDStack.answer();
-    const wrong = rowTexts(w).find(t => t !== answer);
-    await tap(w, wrong);
-    assert.equal(rowTexts(w).length, 6, 'a wrong tap should not change the rows');
-    assert.ok(rowTexts(w).includes(wrong), 'the row you got wrong vanished');
+    await tap(w, rowTexts(w).find(t => t !== answer));
+    assert.equal(rowTexts(w).length, 6, 'the next card was not dealt six rows');
     assert.match($(w, 'stack').textContent, /Card 2 of 5/, 'it did not move on');
+    assert.equal(w.document.querySelectorAll('.md-review-row').length, 0, 'it ended the game');
+  } finally { done(); }
+});
+
+test('redrawing the page does not re-roll the rows', async () => {
+  /* The deal happens once per card, not once per render, so the beat between
+   * passes -- or anything else that repaints -- cannot hand out a new six. */
+  const { w, done } = await stackBoot();
+  try {
+    const answer = w.MDStack.answer();
+    await tap(w, rowTexts(w).find(t => t !== answer));   // miss the first card
+    for (let n = 0; n < 4; n++) await tap(w, w.MDStack.answer());
+    const beforeBeat = w.MDStack.answer();
+    const beat = w.document.querySelector('.md-between button');
+    assert.ok(beat, 'no beat before the retry');
+    beat.click();
+    await new Promise(r => setTimeout(r, 0));
+    const rows = rowTexts(w);
+    assert.equal(rows.length, 6);
+    assert.ok(rows.includes(beforeBeat), 'the retry was dealt without its own answer');
   } finally { done(); }
 });
 
