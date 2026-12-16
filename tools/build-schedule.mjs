@@ -259,12 +259,16 @@ function reversible(deckId) {
   return ![...back.values()].some(set => set.size > 1);
 }
 
-const DECOYS = 6;   // five to refill the rows as they clear, one to start with
+/* Five wrong rows per card, redrawn every card. Five would be the bare
+ * minimum and would show the same five every time; twelve gives the draw
+ * something to work with across up to fifteen cards in a round. Every deck
+ * has at least twenty-two distinct answers, so this fits everywhere. */
+const DECOYS = 12;
 
 /* Asked for but not possible: say so rather than quietly serving a board. */
 function stackFor(date, deckId, cards) {
   const round = stackRound(deckId, cards);
-  if (!round) { warnings.push(`${date}: ${pool[deckId].label} could not spare ${DECOYS} decoys, so it stays a matching board`); return {}; }
+  if (!round) { warnings.push(`${date}: ${pool[deckId].label} could not spare five decoys, so it stays a matching board`); return {}; }
   return round;
 }
 
@@ -289,7 +293,9 @@ function stackRound(deckId, cards) {
     decoys.push(t);
     if (decoys.length === DECOYS) break;
   }
-  if (decoys.length < DECOYS) return null;
+  /* Short of the full bank is survivable -- the draw just repeats itself more
+   * -- but below the five a single card needs, the day cannot be played. */
+  if (decoys.length < 5) return null;
   return { play: 'stack', reversed: rev, decoys };
 }
 

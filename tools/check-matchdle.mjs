@@ -321,8 +321,12 @@ test('a stack day carries decoys that can never be right', () => {
   for (const e of days) {
     const face = p => (e.reversed ? p.a : p.q);
     const pick = p => (e.reversed ? p.key : p.a);
-    assert.ok(Array.isArray(e.decoys) && e.decoys.length === 6,
-      `${e.date}: a stack day needs six decoys, has ${e.decoys?.length}`);
+    /* Five wrong rows are dealt per card, so five is the floor; the bank is
+     * wider than that so the draw is not the same five every time. */
+    assert.ok(Array.isArray(e.decoys) && e.decoys.length >= 5,
+      `${e.date}: a stack day needs at least five decoys, has ${e.decoys?.length}`);
+    assert.ok(e.decoys.length >= 10,
+      `${e.date}: only ${e.decoys.length} decoys, so the six rows will repeat themselves`);
 
     const answers = new Set(e.pairs.map(p => norm(pick(p))));
     const faces = new Set(e.pairs.map(p => norm(face(p))));

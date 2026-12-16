@@ -1,7 +1,7 @@
 {
  "start": "2026-11-28",
  "days": 765,
- "generated": "2026-12-13",
+ "generated": "2026-12-16",
  "schedule": [
   {
    "date": "2026-11-28",
@@ -186,7 +186,13 @@
     "Brasília",
     "Pyongyang",
     "Jakarta",
-    "Paris"
+    "Paris",
+    "Riyadh",
+    "Lisbon",
+    "Amsterdam",
+    "Ottawa",
+    "Copenhagen",
+    "Tehran"
    ]
   },
   {
@@ -768,7 +774,13 @@
     "Alaska",
     "Connecticut",
     "Washington",
-    "Nebraska"
+    "Nebraska",
+    "Louisiana",
+    "Alabama",
+    "Virginia",
+    "Illinois",
+    "Oregon",
+    "Maryland"
    ]
   },
   {
@@ -866,7 +878,13 @@
     "luna",
     "felice",
     "città",
-    "sei"
+    "sei",
+    "piccolo",
+    "sole",
+    "domani",
+    "rosso",
+    "ragazza",
+    "nove"
    ]
   },
   {
@@ -1008,7 +1026,13 @@
     "cold",
     "today",
     "red",
-    "black"
+    "black",
+    "seven",
+    "day",
+    "big",
+    "tomorrow",
+    "hot",
+    "sad"
    ]
   },
   {
@@ -1194,7 +1218,13 @@
     "Malta",
     "Senegal",
     "Djibouti",
-    "Brunei"
+    "Brunei",
+    "Papua New Guinea",
+    "Russia",
+    "São Tomé and Príncipe",
+    "Guinea",
+    "South Africa",
+    "Ireland"
    ]
   },
   {
@@ -1424,7 +1454,13 @@
     "Gerald Ford (1974–1977)",
     "Franklin Pierce (1853–1857)",
     "Zachary Taylor (1849–1850)",
-    "Ronald Reagan (1981–1989)"
+    "Ronald Reagan (1981–1989)",
+    "Woodrow Wilson (1913–1921)",
+    "George H. W. Bush (1989–1993)",
+    "George W. Bush (2001–2009)",
+    "Rutherford B. Hayes (1877–1881)",
+    "Harry S. Truman (1945–1953)",
+    "Jimmy Carter (1977–1981)"
    ]
   },
   {
@@ -1566,7 +1602,13 @@
     "Neon",
     "Sulfur",
     "Nickel",
-    "Flerovium"
+    "Flerovium",
+    "Helium",
+    "Zinc",
+    "Roentgenium",
+    "Chromium",
+    "Einsteinium",
+    "Hydrogen"
    ]
   },
   {
