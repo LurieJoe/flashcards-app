@@ -6,3 +6,7 @@
 
 # Node is only here for tools/; the site itself ships no dependencies
 node_modules/
+Docs/*.docx
+Docs/*.pptx
+Docs/*.pdf
+Docs/*.xlsx
