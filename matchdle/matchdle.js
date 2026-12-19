@@ -577,9 +577,71 @@
    * mentions the other kind in a line. Both sets stay in the markup so the
    * dialog never depends on the schedule having loaded: the board is what
    * shows on the countdown, on an error, and until a stack day says otherwise. */
+  /* The Flashcard Flurry turtle, drawn here rather than kept as a file so he
+   * is there on a first visit before the worker has cached anything, and so
+   * the three faces share one body -- they differ only in an eye, a mouth and
+   * a few degrees of tilt.
+   *
+   * He turns up three times: welcoming the player in How to play, steady
+   * before the last pass of a stack round, and cheering a win. Both
+   * between-pass pages exist only because something was missed, so a mascot
+   * living only there would be the bearer of bad news and nothing else. */
+  const TURTLE_EYE = '<circle cx="120" cy="46" r="4.8" fill="#fff"/>'
+    + '<circle cx="121.2" cy="46" r="2.4" fill="#1e2a5a"/>';
+  const TURTLE = {
+    welcome: { head: -7, tilt: 0, eye: TURTLE_EYE, spark: '',
+      mouth: '<path d="M111,58 Q118,64.5 125,56.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>' },
+    steady: { head: 0, tilt: 0, eye: TURTLE_EYE, spark: '',
+      mouth: '<path d="M112,59 Q118,62.5 124,58" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>' },
+    cheer: { head: 0, tilt: -4,
+      eye: '<path d="M115,47.5 Q120,41 125,47.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>',
+      mouth: '<path d="M110,56 Q118,69 126,56 Z" fill="#fff"/>',
+      spark: '<g stroke="#f5b921" stroke-width="4" stroke-linecap="round">'
+        + '<path d="M31,33 L26,25"/><path d="M58,25 L58,16"/><path d="M85,33 L90,25"/></g>' },
+  };
+
+  /* How to play can be open over a finished result card, which would put two
+   * turtles on the page sharing one gradient id. */
+  let turtleCount = 0;
+
+  function turtleBox(mood) {
+    const m = TURTLE[mood];
+    const id = 'tt' + (++turtleCount);
+    const box = document.createElement('div');
+    box.className = 'md-turtle';
+    box.innerHTML = `<svg viewBox="0 0 140 110" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="${id}g" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#2fb98c"/><stop offset="1" stop-color="#9de2cf"/>
+        </linearGradient>
+        <clipPath id="${id}c"><path d="M16,76 A42,35 0 0 1 100,76 Z"/></clipPath>
+      </defs>
+      ${m.spark}
+      <g transform="rotate(${m.tilt} 58 76)">
+        <ellipse cx="38" cy="87" rx="13" ry="6.5" fill="#0e9c8c" transform="rotate(-8 38 87)"/>
+        <ellipse cx="22" cy="74" rx="9.5" ry="6" fill="#0e9c8c" transform="rotate(-28 22 74)"/>
+        <rect x="90" y="54" width="30" height="24" rx="12" fill="#14b8a6"/>
+        <path d="M26,56 L97,56 Q101,86 79,88 L42,88 Q21,86 26,56 Z" fill="#14b8a6"/>
+        <path d="M16,76 A42,35 0 0 1 100,76 Z" fill="url(#${id}g)"/>
+        <g clip-path="url(#${id}c)" fill="none" stroke="#cbefe3" stroke-width="3.4" stroke-linecap="round">
+          <path d="M23,67 Q58,50 93,67"/><path d="M41,45 Q36,61 33,77"/>
+          <path d="M58,40 L58,78"/><path d="M75,45 Q80,61 83,77"/>
+        </g>
+        <ellipse cx="84" cy="88" rx="13.5" ry="6.5" fill="#14b8a6" transform="rotate(8 84 88)"/>
+        <g transform="rotate(${m.head} 100 56)">
+          <ellipse cx="114" cy="52" rx="18" ry="16" fill="#14b8a6"/>
+          ${m.eye}${m.mouth}
+        </g>
+      </g>
+    </svg>`;
+    return box;
+  }
+
   function showHelpFor(isStack) {
     const board = $('help-board'), stack = $('help-stack'), other = $('help-other');
     if (!board || !stack) return;
+    const art = $('help-turtle');
+    if (art && !art.firstChild) art.appendChild(turtleBox('welcome'));
     board.hidden = isStack;
     stack.hidden = !isStack;
     if (other) {
@@ -1098,6 +1160,8 @@
   const stack = {
     on: false, reversed: false, rnd: null,
     queue: [], at: 0, rows: [], missed: [], busy: false, nextId: 0,
+    /* card index -> the rows already spent on it and found wrong */
+    tried: new Map(),
   };
 
   const stackFace = i => (stack.reversed ? state.puzzle.pairs[i].a : state.puzzle.pairs[i].q);
@@ -1112,6 +1176,7 @@
     stack.queue = shuffle(idx, rnd);
     stack.at = 0;
     stack.missed = [];
+    stack.tried = new Map();
     deal();
     stack.busy = false;
     board.hidden = true;
@@ -1127,12 +1192,20 @@
    * rows. Called once per card rather than per render, so redrawing the page
    * -- the beat, a resize -- cannot re-roll the options. */
   function deal() {
-    const answer = stackAnswer(stackCard());
+    const card = stackCard();
+    const answer = stackAnswer(card);
+    /* Rows this card has already been spent on come back deliberately, so a
+     * returning card can show what was ruled out instead of making the player
+     * remember it. The board blocks a combination already submitted for the
+     * same reason: nothing is learned by trying it twice. Marking these tells
+     * the player only what they already did, so no new information leaks --
+     * it just stops the round rewarding memory over knowledge. */
+    const tried = [...(stack.tried.get(card) || [])];
     const bank = (Array.isArray(state.puzzle.decoys) ? state.puzzle.decoys : [])
-      .filter(t => t !== answer);
-    const wrong = shuffle(bank, stack.rnd).slice(0, ROWS - 1);
-    stack.rows = shuffle([answer, ...wrong], stack.rnd)
-      .map(text => ({ id: stack.nextId++, text }));
+      .filter(t => t !== answer && !tried.includes(t));
+    const fresh = shuffle(bank, stack.rnd).slice(0, Math.max(0, ROWS - 1 - tried.length));
+    stack.rows = shuffle([answer, ...tried, ...fresh], stack.rnd)
+      .map(text => ({ id: stack.nextId++, text, tried: tried.includes(text) }));
   }
 
   function drawStack() {
@@ -1166,26 +1239,37 @@
     for (const r of stack.rows) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'md-row';
+      b.className = 'md-row' + (r.tried ? ' is-tried' : '');
       renderSide(b, r.text);
-      b.addEventListener('click', () => tapRow(r, b));
+      if (r.tried) {
+        b.disabled = true;
+        const note = document.createElement('span');
+        note.className = 'md-row-note';
+        note.textContent = 'Already tried';
+        b.appendChild(note);
+      } else {
+        b.addEventListener('click', () => tapRow(r, b));
+      }
       rows.appendChild(b);
     }
     wrap.appendChild(rows);
     drawTries();
   }
 
-  /* A beat between the first pass and the retry, so finishing the five reads
-   * as finishing something rather than the pile quietly refilling. Only after
-   * the first pass: by the third, the player knows what is happening and a
-   * second announcement is just a tap in the way.
+  /* A beat after each pass but the last, so finishing the five reads as
+   * finishing something rather than the pile quietly refilling.
+   *
+   * The two do different jobs. After the first pass the player may not know
+   * how many they missed, so the count earns its place. After the second
+   * there are fewer cards, they have just played them, and what matters is
+   * that this is the last go -- so the turtle says so instead of a number.
    *
    * It waits for a tap rather than clearing itself. A timed message is read
    * by whoever happens to be looking, which is the same way the fun fact went
    * unseen for a fortnight. */
   const COUNTS = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
 
-  function drawBetween() {
+  function drawBetween(pass) {
     const wrap = $('stack');
     wrap.hidden = false;
     wrap.replaceChildren();
@@ -1193,14 +1277,18 @@
     const box = document.createElement('div');
     box.className = 'md-between';
 
+    const last = pass >= TRIES - 1;
+
     const title = document.createElement('p');
     title.className = 'md-between-title';
-    title.textContent = "Let's go back to the ones you missed.";
+    title.textContent = last ? 'Slow and steady.' : "Let's go back to the ones you missed.";
 
     const sub = document.createElement('p');
     sub.className = 'md-between-sub';
     const n = stack.queue.length;
-    sub.textContent = `${COUNTS[n] || n} to go.`;
+    sub.textContent = last
+      ? 'One more try for the ones you missed.'
+      : `${COUNTS[n] || n} to go.`;
 
     const go = document.createElement('button');
     go.className = 'md-btn';
@@ -1208,6 +1296,7 @@
     go.textContent = 'Keep going';
     go.addEventListener('click', drawStack, { once: true });
 
+    if (last) box.appendChild(turtleBox('steady'));
     box.append(title, sub, go);
     wrap.appendChild(box);
     drawTries();
@@ -1224,8 +1313,11 @@
       state.locked.add(i);
       el.classList.add('is-right');
     } else {
-      /* The card comes back next pass, with six rows of its own. */
+      /* The card comes back next pass, with six rows of its own -- and with
+       * this one among them, marked. */
       stack.missed.push(i);
+      if (!stack.tried.has(i)) stack.tried.set(i, new Set());
+      stack.tried.get(i).add(row.text);
       el.classList.add('is-wrong');
     }
 
@@ -1263,7 +1355,7 @@
     stack.missed = [];
     stack.at = 0;
     deal();
-    if (state.rounds.length === 1) drawBetween(); else drawStack();
+    drawBetween(state.rounds.length);
   }
 
   /* The end of a stack round, as question beside answer. On a board the pairs
@@ -1356,6 +1448,8 @@
     const HEADINGS = { 1: 'You got all greens!', 2: 'Nice recovery!', 3: 'Phew!' };
     const h = document.createElement('h2');
     h.textContent = won ? HEADINGS[state.rounds.length] : 'Oops — maybe tomorrow.';
+    /* A win only. A turtle over 'Oops -- maybe tomorrow' would be gloating. */
+    if (won) resultEl.appendChild(turtleBox('cheer'));
     resultEl.appendChild(h);
 
     const sub = document.createElement('p');

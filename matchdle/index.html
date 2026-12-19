@@ -122,6 +122,10 @@
   #help-board[hidden], #help-stack[hidden] { display: none; }
 
   /* ---- Stack rounds ---- */
+  /* Sized off --fscale like the text, so he keeps his proportions when
+     someone turns the type up. */
+  .md-turtle { display: flex; justify-content: center; margin: 0 0 10px; }
+  .md-turtle svg { width: calc(78px * var(--fscale)); height: auto; }
   .md-between { padding: 26px 18px 20px; border-radius: 14px; text-align: center;
     background: color-mix(in srgb, var(--accent, #4f46e5) 14%, var(--surface));
     border: 2px solid color-mix(in srgb, var(--accent, #4f46e5) 36%, var(--surface)); }
@@ -148,6 +152,14 @@
     border-radius: 12px; padding: 13px 12px; font: inherit;
     font-size: calc(15px * var(--fscale)); font-weight: 600; text-align: center; cursor: pointer; }
   .md-row:hover, .md-row:focus-visible { border-color: var(--accent, #4f46e5); }
+  /* Spent on this card already and wrong. Dimmed and dashed rather than
+     hidden: seeing what you ruled out is the point, and it is not clickable
+     because nothing is learned by trying it twice. */
+  .md-row.is-tried { border-style: dashed; border-color: var(--surface-2);
+    background: none; color: var(--muted); cursor: default; opacity: .75; }
+  .md-row-note { display: block; margin-top: 2px;
+    font-size: calc(11px * var(--fscale)); font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
   .md-row.is-right { border-color: #4ade80;
     background: color-mix(in srgb, #22c55e 20%, var(--surface)); }
   .md-row.is-wrong { border-color: #f87171;
@@ -506,6 +518,9 @@
         <h2 id="help-title">How to play</h2>
         <button class="md-icon-btn" id="help-close" type="button" aria-label="Close">×</button>
       </div>
+
+      <!-- Filled by showHelpFor, so the turtle and the rules arrive together. -->
+      <div id="help-turtle"></div>
 
       <!-- Today's rules come first. The modal opens by itself on a first
            visit, and a new player on a stack day was reading three numbered

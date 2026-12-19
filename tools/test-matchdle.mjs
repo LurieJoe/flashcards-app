@@ -94,9 +94,10 @@ async function playStack(w, win = false) {
     if (between) { between.click(); await new Promise(r => setTimeout(r, 0)); continue; }
     const answer = w.MDStack.answer();
     if (answer === null) return;
-    const rows = [...w.document.querySelectorAll('.md-row')];
+    /* A row already tried is disabled, so clicking it would spin forever. */
+    const rows = [...w.document.querySelectorAll('.md-row:not([disabled])')];
     if (!rows.length) return;
-    const hit = rows.find(r => (r.textContent === answer) === win) || rows[0];
+    const hit = rows.find(r => (rowLabel(r) === answer) === win) || rows[0];
     hit.click();
     await new Promise(r => setTimeout(r, 0));
   }
@@ -760,10 +761,15 @@ async function stackBoot(extra = {}) {
   return { w, done };
 }
 
-const rowTexts = w => [...w.document.querySelectorAll('.md-row')].map(r => r.textContent);
+/* A row already tried carries an "Already tried" note inside the button, so
+ * read the row's own text rather than everything under it. */
+const rowLabel = r => [...r.childNodes]
+  .filter(n => !(n.classList && n.classList.contains('md-row-note')))
+  .map(n => n.textContent).join('');
+const rowTexts = w => [...w.document.querySelectorAll('.md-row')].map(rowLabel);
 
 async function tap(w, text) {
-  [...w.document.querySelectorAll('.md-row')].find(r => r.textContent === text).click();
+  [...w.document.querySelectorAll('.md-row')].find(r => rowLabel(r) === text).click();
   await new Promise(r => setTimeout(r, 0));
 }
 
@@ -938,24 +944,44 @@ test('a finished stack day comes back as its review, not as a fresh deal', async
   } finally { again.done(); }
 });
 
-test('the beat comes once, not before every retry', async () => {
-  /* After the first pass it marks finishing the five. By the third pass the
-   * player knows how this works and another panel is just a tap in the way. */
+test('a beat after each pass but the last, and the last one says so', async () => {
+  /* Two beats doing different jobs. The first counts what is left, because
+   * the player may not know. The second says this is the final go, and sends
+   * the turtle in with it -- by then the count matters less than the
+   * finality. Neither clears itself; both wait for a tap. */
   const { w, done } = await stackBoot();
   try {
     const miss = async () => {
       const right = w.MDStack.answer();
-      await tap(w, rowTexts(w).find(t => t !== right));
+      /* Skip rows already spent on this card: they are disabled now. */
+      const live = [...w.document.querySelectorAll('.md-row:not([disabled])')];
+      await tap(w, live.map(rowLabel).find(t => t !== right));
     };
+    const beat = () => {
+      const b = w.document.querySelector('.md-between');
+      return b && {
+        title: b.querySelector('.md-between-title').textContent,
+        sub: b.querySelector('.md-between-sub').textContent,
+        turtle: !!b.querySelector('.md-turtle svg'),
+      };
+    };
+
     for (let n = 0; n < 5; n++) await miss();          // pass one, all wrong
-    assert.ok(w.document.querySelector('.md-between'), 'no beat after the first pass');
+    const first = beat();
+    assert.ok(first, 'no beat after the first pass');
+    assert.match(first.sub, /to go\./, 'the first beat counts what is left');
+    assert.equal(first.turtle, false, 'the first beat is plain text');
     w.document.querySelector('.md-between button').click();
     await new Promise(r => setTimeout(r, 0));
 
     for (let n = 0; n < 5; n++) await miss();          // pass two, all wrong
-    assert.equal(w.document.querySelector('.md-between'), null,
-      'the beat came back on the second retry');
-    assert.match($(w, 'stack').textContent, /Card 1 of 5/, 'it did not deal the third pass');
+    const second = beat();
+    assert.ok(second, 'no beat before the last pass');
+    assert.match(second.title, /Slow and steady/, 'the last pass is not announced as the last');
+    assert.match(second.sub, /One more try for the ones you missed/);
+    assert.equal(second.turtle, true, 'the turtle sees the player into the last pass');
+    assert.doesNotMatch($(w, 'stack').textContent, /Card 1 of/,
+      'it dealt the last pass without waiting for a tap');
   } finally { done(); }
 });
 
@@ -1069,5 +1095,97 @@ test('the countdown still explains the ordinary game', async () => {
   try {
     assert.ok(!$(w, 'help-board').hidden);
     assert.ok($(w, 'help-stack').hidden);
+  } finally { done(); }
+});
+
+test('a row you already got wrong comes back marked, and cannot be spent again', async () => {
+  /* The board refuses a combination already submitted. The stack had no
+   * equivalent: on the next pass you could tap the same wrong row and lose
+   * the card again, which rewards memory rather than knowledge. */
+  const { w, done } = await stackBoot();
+  try {
+    const answer = w.MDStack.answer();
+    const wrong = rowTexts(w).find(t => t !== answer);
+    await tap(w, wrong);                                  // miss the first card
+    for (let n = 0; n < 4; n++) await tap(w, w.MDStack.answer());
+    w.document.querySelector('.md-between button').click();
+    await new Promise(r => setTimeout(r, 0));
+
+    const rows = [...w.document.querySelectorAll('.md-row')];
+    assert.equal(rows.length, 6, 'the retry was not dealt six rows');
+    const marked = rows.filter(r => r.classList.contains('is-tried'));
+    assert.equal(marked.length, 1, 'the row already tried is not marked');
+    assert.equal(rowLabel(marked[0]), wrong);
+    assert.ok(marked[0].disabled, 'the row already tried can be spent again');
+
+    /* And it never masks the answer. */
+    assert.ok(!marked.some(r => rowLabel(r) === w.MDStack.answer()),
+      'the answer was marked as already tried');
+  } finally { done(); }
+});
+
+test('two wrong rows on one card are both marked on the third pass', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    const seen = [];
+    for (let pass = 0; pass < 2; pass++) {
+      const answer = w.MDStack.answer();
+      const pick = rowTexts(w).find(t => t !== answer && !seen.includes(t));
+      seen.push(pick);
+      await tap(w, pick);
+      const left = w.MDStack.on() ? 4 - pass * 4 : 0;
+      for (let n = 0; n < (pass === 0 ? 4 : 0); n++) await tap(w, w.MDStack.answer());
+      const beat = w.document.querySelector('.md-between button');
+      if (beat) { beat.click(); await new Promise(r => setTimeout(r, 0)); }
+    }
+    const marked = [...w.document.querySelectorAll('.md-row.is-tried')];
+    assert.equal(marked.length, 2, `expected both wrong rows marked, got ${marked.length}`);
+    assert.equal(rowTexts(w).length, 6, 'the rows no longer add up to six');
+  } finally { done(); }
+});
+
+/* Where the turtle appears is a design decision, not decoration: welcoming
+ * in How to play, steady before the last pass, cheering a win. Nowhere else
+ * -- in particular not over a loss, which would make the game's only
+ * character someone who turns up to watch you fail. */
+
+test('the turtle cheers a win and stays out of a loss', async () => {
+  let r = await stackBoot();
+  try {
+    await playStack(r.w, true);
+    assert.ok(shown($(r.w, 'result')), 'expected to reach the result card');
+    assert.ok($(r.w, 'result').querySelector('.md-turtle svg'), 'a win should show the turtle');
+  } finally { r.done(); }
+
+  r = await stackBoot();
+  try {
+    await playStack(r.w, false);
+    assert.ok(shown($(r.w, 'result')), 'expected to reach the result card');
+    assert.equal($(r.w, 'result').querySelector('.md-turtle'), null,
+      'a loss should not -- the turtle is not there to gloat');
+  } finally { r.done(); }
+});
+
+test('How to play carries the turtle, and only one of him', async () => {
+  const { w, done } = await stackBoot();
+  try {
+    const art = $(w, 'help-turtle');
+    assert.ok(art && art.querySelector('svg'), 'the help panel should carry the welcoming turtle');
+    $(w, 'help-btn').click();
+    $(w, 'help-btn').click();
+    assert.equal(art.querySelectorAll('svg').length, 1, 'reopening help should not stack turtles');
+  } finally { done(); }
+});
+
+test('two turtles on one page do not share a gradient id', async () => {
+  /* The result card and the help panel can be on screen together, and a
+   * shared id would have the second turtle painting with the first's fill. */
+  const { w, done } = await stackBoot();
+  try {
+    await playStack(w, true);
+    $(w, 'help-btn').click();
+    const ids = [...w.document.querySelectorAll('.md-turtle linearGradient')].map(g => g.id);
+    assert.ok(ids.length >= 2, 'expected a turtle on the result card and one in help');
+    assert.equal(new Set(ids).size, ids.length, 'gradient ids must be unique per turtle');
   } finally { done(); }
 });
