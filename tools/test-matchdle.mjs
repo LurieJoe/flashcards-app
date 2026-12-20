@@ -1189,3 +1189,28 @@ test('two turtles on one page do not share a gradient id', async () => {
     assert.equal(new Set(ids).size, ids.length, 'gradient ids must be unique per turtle');
   } finally { done(); }
 });
+
+test('no deck heads its fun fact with a question', async () => {
+  /* Eight of the decks write their question side as a literal question, and
+   * the heading used to be that question verbatim: "Where were the Toltec
+   * centered?" above a fact that never says where. One day per deck, reading
+   * the heading the page actually renders rather than recomputing the rule
+   * here -- recomputing it would pass with the rule deleted. */
+  const firstDay = new Map();
+  for (const e of schedule) if (!firstDay.has(e.deckLabel)) firstDay.set(e.deckLabel, e.date);
+  assert.ok(firstDay.size >= 18, `expected every deck to come round; saw ${firstDay.size}`);
+
+  let seen = 0;
+  for (const [deck, date] of firstDay) {
+    const { w, done } = await boot({ date, search: '?preview' });
+    try {
+      await playOut(w);
+      const head = w.document.querySelector('.md-fact-subject');
+      if (!head) continue;
+      seen++;
+      assert.doesNotMatch(head.textContent, /\?\s*$/,
+        `${deck} (${date}) headed its fun fact with a question: "${head.textContent}"`);
+    } finally { done(); }
+  }
+  assert.ok(seen >= 12, `only ${seen} of ${firstDay.size} decks showed a fact to check`);
+});

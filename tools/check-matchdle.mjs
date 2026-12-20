@@ -473,3 +473,17 @@ test('the page describes both ways a day can be played', () => {
     assert.ok(html.includes(`id="${id}"`), `the help dialog has no #${id}`);
   }
 });
+
+test('every pair carries a plain subject in its key', () => {
+  /* The fun fact heading falls back to the key whenever a deck writes its
+   * question side as a literal question. A key that is itself a question, or
+   * missing, would put the game back where it started. */
+  const bad = [];
+  for (const day of sched) {
+    for (const p of day.pairs) {
+      if (typeof p.key !== 'string' || !p.key.trim()) bad.push(`${day.date} ${day.deckLabel}: empty key`);
+      else if (/\?\s*$/.test(p.key)) bad.push(`${day.date} ${day.deckLabel}: key is a question -- ${p.key}`);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} pairs cannot head a fun fact`);
+});

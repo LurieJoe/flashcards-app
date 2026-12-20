@@ -753,9 +753,18 @@
      * Mexico?" asks them something they were never asked and answers it in
      * the same breath. The term is both what they chose and what the fact is
      * about. For flags the question is an image with nothing to read, so the
-     * answer stands in. */
+     * answer stands in.
+     *
+     * Eight of the eighteen decks write their question side as a literal
+     * question -- "Where was Babylon centered?", "Capital of Germany?" --
+     * and heading a fun fact with one asks something the fact then does not
+     * answer. Those decks all carry the plain subject in the key, which is
+     * what the heading wanted all along. The other ten say more than the key
+     * does ("Italian: yellow" names the language, "yellow" does not), so
+     * they keep the question side. */
     if (stack.on && state.puzzle.reversed) return p.key;
-    return FLAG_RE.test(String(p.q).trim()) ? p.a : p.q;
+    if (FLAG_RE.test(String(p.q).trim())) return p.a;
+    return /\?\s*$/.test(String(p.q)) ? p.key : p.q;
   }
 
   function pickFact() {
