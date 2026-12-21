@@ -1,7 +1,7 @@
 {
  "start": "2026-11-28",
  "days": 765,
- "generated": "2026-12-16",
+ "generated": "2026-12-21",
  "schedule": [
   {
    "date": "2026-11-28",
@@ -1785,7 +1785,23 @@
     "Borobudur",
     "Petronas Towers"
    ],
-   "hard": "Borobudur"
+   "hard": "Borobudur",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Russia",
+    "Canada",
+    "Greece",
+    "Japan",
+    "Germany",
+    "Mexico",
+    "Egypt",
+    "Spain",
+    "United States",
+    "Brazil",
+    "Jordan",
+    "United Arab Emirates"
+   ]
   },
   {
    "date": "2027-01-05",
@@ -2005,7 +2021,23 @@
     "Missouri",
     "Michigan"
    ],
-   "hard": "Missouri"
+   "hard": "Missouri",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Wyoming",
+    "Arkansas",
+    "Mississippi",
+    "Louisiana",
+    "New York",
+    "Rhode Island",
+    "Connecticut",
+    "Washington",
+    "California",
+    "Nebraska",
+    "Vermont",
+    "Oklahoma"
+   ]
   },
   {
    "date": "2027-01-10",
@@ -2181,7 +2213,23 @@
     "Hagia Sophia",
     "Acropolis of Athens"
    ],
-   "hard": "Hagia Sophia"
+   "hard": "Hagia Sophia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Ireland",
+    "Italy",
+    "Peru",
+    "Chile",
+    "Egypt",
+    "South Africa",
+    "Brazil",
+    "United Kingdom",
+    "United Arab Emirates",
+    "New Zealand",
+    "Japan",
+    "Germany"
+   ]
   },
   {
    "date": "2027-01-14",
@@ -2357,7 +2405,23 @@
     "The Deer Hunter",
     "Chinatown"
    ],
-   "hard": "The Deer Hunter"
+   "hard": "The Deer Hunter",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Citizen Kane",
+    "There Will Be Blood",
+    "Touki Bouki",
+    "Breathless",
+    "8½",
+    "Belle de Jour",
+    "Burning",
+    "Parasite",
+    "Fargo",
+    "Stalker",
+    "Tsotsi",
+    "Spirited Away"
+   ]
   },
   {
    "date": "2027-01-18",
@@ -2577,7 +2641,23 @@
     "cold",
     "big"
    ],
-   "hard": "cold"
+   "hard": "cold",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "klein",
+    "danke",
+    "Essen",
+    "Nacht",
+    "Schule",
+    "bitte",
+    "nein",
+    "traurig",
+    "Haus",
+    "Mädchen",
+    "grün",
+    "Frau"
+   ]
   },
   {
    "date": "2027-01-23",
@@ -2797,7 +2877,23 @@
     "Canada",
     "United States"
    ],
-   "hard": "Canada"
+   "hard": "Canada",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Dublin",
+    "New Delhi",
+    "Hanoi",
+    "Islamabad",
+    "Paris",
+    "Brasília",
+    "Helsinki",
+    "Accra",
+    "Canberra",
+    "Dhaka",
+    "Rabat",
+    "Seoul"
+   ]
   },
   {
    "date": "2027-01-28",
@@ -3061,7 +3157,23 @@
     "Moche",
     "Maya civilization"
    ],
-   "hard": "Moche"
+   "hard": "Moche",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Egypt",
+    "Mali",
+    "Turkey",
+    "Cambodia",
+    "China",
+    "Greece",
+    "Indonesia",
+    "Mexico",
+    "India",
+    "Pakistan",
+    "Italy",
+    "United States"
+   ]
   },
   {
    "date": "2027-02-03",
@@ -3193,7 +3305,23 @@
     "Tin",
     "Scandium"
    ],
-   "hard": "Tin"
+   "hard": "Tin",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Hafnium",
+    "Zinc",
+    "Promethium",
+    "Sodium",
+    "Germanium",
+    "Cadmium",
+    "Mercury",
+    "Silver",
+    "Bromine",
+    "Berkelium",
+    "Indium",
+    "Lithium"
+   ]
   },
   {
    "date": "2027-02-06",
@@ -3457,7 +3585,23 @@
     "Gupta Empire",
     "Indus Valley Civilization"
    ],
-   "hard": "Gupta Empire"
+   "hard": "Gupta Empire",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Peru",
+    "Zimbabwe",
+    "Tunisia",
+    "Lebanon",
+    "Italy",
+    "Iraq",
+    "Mexico",
+    "China",
+    "Ethiopia",
+    "United States",
+    "Greece",
+    "Guatemala"
+   ]
   },
   {
    "date": "2027-02-12",
@@ -3721,7 +3865,23 @@
     "Terracotta Army",
     "Mount Fuji"
    ],
-   "hard": "Terracotta Army"
+   "hard": "Terracotta Army",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Spain",
+    "Peru",
+    "Italy",
+    "United Arab Emirates",
+    "Indonesia",
+    "Germany",
+    "Australia",
+    "France",
+    "Jordan",
+    "Ireland",
+    "Chile",
+    "South Africa"
+   ]
   },
   {
    "date": "2027-02-18",
@@ -3853,7 +4013,23 @@
     "Copper",
     "Cerium"
    ],
-   "hard": "Copper"
+   "hard": "Copper",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Zirconium",
+    "Bismuth",
+    "Bromine",
+    "Seaborgium",
+    "Lithium",
+    "Samarium",
+    "Meitnerium",
+    "Beryllium",
+    "Protactinium",
+    "Hydrogen",
+    "Curium",
+    "Thorium"
+   ]
   },
   {
    "date": "2027-02-21",
@@ -4117,7 +4293,23 @@
     "Disgrace",
     "Half of a Yellow Sun"
    ],
-   "hard": "Disgrace"
+   "hard": "Disgrace",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "King Solomon’s Mines",
+    "The Master and Margarita",
+    "Pippi Longstocking",
+    "The Name of the Rose",
+    "All Quiet on the Western Front",
+    "Brave New World",
+    "Palace Walk",
+    "Ficciones",
+    "Go Tell It on the Mountain",
+    "The Aeneid",
+    "Their Eyes Were Watching God",
+    "Beloved"
+   ]
   },
   {
    "date": "2027-02-27",
@@ -4337,7 +4529,23 @@
     "Sodium",
     "Neptunium"
    ],
-   "hard": "Sodium"
+   "hard": "Sodium",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Osmium",
+    "Fermium",
+    "Hafnium",
+    "Praseodymium",
+    "Boron",
+    "Tennessine",
+    "Actinium",
+    "Seaborgium",
+    "Cesium",
+    "Holmium",
+    "Bismuth",
+    "Barium"
+   ]
   },
   {
    "date": "2027-03-04",
@@ -4557,7 +4765,23 @@
     "Père Goriot",
     "Madame Bovary"
    ],
-   "hard": "Père Goriot"
+   "hard": "Père Goriot",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "The Count of Monte Cristo",
+    "The Tale of Genji",
+    "The Master and Margarita",
+    "Don Quixote",
+    "Journey to the West",
+    "The Grapes of Wrath",
+    "On the Road",
+    "To Kill a Mockingbird",
+    "Palace Walk",
+    "Inferno",
+    "Gulliver’s Travels",
+    "Kokoro"
+   ]
   },
   {
    "date": "2027-03-09",
@@ -4821,7 +5045,23 @@
     "Copper",
     "Chlorine"
    ],
-   "hard": "Copper"
+   "hard": "Copper",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Boron",
+    "Curium",
+    "Francium",
+    "Germanium",
+    "Cadmium",
+    "Promethium",
+    "Ytterbium",
+    "Carbon",
+    "Iron",
+    "Ruthenium",
+    "Americium",
+    "Titanium"
+   ]
   },
   {
    "date": "2027-03-15",
@@ -4953,7 +5193,23 @@
     "Idaho",
     "Indiana"
    ],
-   "hard": "Idaho"
+   "hard": "Idaho",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Florida",
+    "New Hampshire",
+    "Colorado",
+    "Nebraska",
+    "Kansas",
+    "Wisconsin",
+    "Montana",
+    "North Dakota",
+    "Maine",
+    "Oklahoma",
+    "Arkansas",
+    "Connecticut"
+   ]
   },
   {
    "date": "2027-03-18",
@@ -5129,7 +5385,23 @@
     "West Virginia",
     "North Carolina"
    ],
-   "hard": "West Virginia"
+   "hard": "West Virginia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Concord",
+    "Montpelier",
+    "Columbus",
+    "Des Moines",
+    "Dover",
+    "Indianapolis",
+    "Cheyenne",
+    "Lincoln",
+    "Little Rock",
+    "Tallahassee",
+    "Bismarck",
+    "Frankfort"
+   ]
   },
   {
    "date": "2027-03-22",
@@ -5393,7 +5665,23 @@
     "Andrew Johnson",
     "Ulysses S. Grant"
    ],
-   "hard": "Andrew Johnson"
+   "hard": "Andrew Johnson",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Calvin Coolidge (1923–1929)",
+    "Chester A. Arthur (1881–1885)",
+    "Warren G. Harding (1921–1923)",
+    "Millard Fillmore (1850–1853)",
+    "Donald Trump (2017–2021)",
+    "Joe Biden (2021–2025)",
+    "Herbert Hoover (1929–1933)",
+    "George Washington (1789–1797)",
+    "George H. W. Bush (1989–1993)",
+    "Thomas Jefferson (1801–1809)",
+    "Rutherford B. Hayes (1877–1881)",
+    "Theodore Roosevelt (1901–1909)"
+   ]
   },
   {
    "date": "2027-03-28",
@@ -5569,7 +5857,23 @@
     "The House of the Spirits",
     "One Hundred Years of Solitude"
    ],
-   "hard": "The House of the Spirits"
+   "hard": "The House of the Spirits",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Naked Lunch",
+    "Slaughterhouse-Five",
+    "The Handmaid’s Tale",
+    "The Catcher in the Rye",
+    "Dead Souls",
+    "Oliver Twist",
+    "Anna Karenina",
+    "Dream of the Red Chamber",
+    "Don Quixote",
+    "The Castle of Otranto",
+    "Peter Pan",
+    "Palace Walk"
+   ]
   },
   {
    "date": "2027-04-01",
@@ -5701,7 +6005,23 @@
     "Himeji Castle",
     "Forbidden City"
    ],
-   "hard": "Himeji Castle"
+   "hard": "Himeji Castle",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Spain",
+    "India",
+    "Egypt",
+    "Germany",
+    "United States",
+    "Peru",
+    "Mexico",
+    "Italy",
+    "Ireland",
+    "Canada",
+    "New Zealand",
+    "United Arab Emirates"
+   ]
   },
   {
    "date": "2027-04-04",
@@ -5833,7 +6153,23 @@
     "Southern Ocean",
     "Indian Ocean"
    ],
-   "hard": "Southern Ocean"
+   "hard": "Southern Ocean",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Peninsula",
+    "Arctic Ocean",
+    "Glacier",
+    "Gulf",
+    "South America",
+    "Antarctica",
+    "Cape",
+    "Canyon",
+    "Asia",
+    "Archipelago",
+    "Black Sea",
+    "Mountain"
+   ]
   },
   {
    "date": "2027-04-07",
@@ -5965,7 +6301,23 @@
     "Ethiopia",
     "Kenya"
    ],
-   "hard": "Ethiopia"
+   "hard": "Ethiopia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Kyiv",
+    "Dublin",
+    "Rabat",
+    "Accra",
+    "Tehran",
+    "Buenos Aires",
+    "Prague",
+    "Lisbon",
+    "New Delhi",
+    "Ottawa",
+    "Riyadh",
+    "Kuala Lumpur"
+   ]
   },
   {
    "date": "2027-04-10",
@@ -6229,7 +6581,23 @@
     "Tajikistan",
     "Iran"
    ],
-   "hard": "Tajikistan"
+   "hard": "Tajikistan",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "North Korea",
+    "Afghanistan",
+    "Gambia",
+    "Iraq",
+    "Burundi",
+    "Japan",
+    "Laos",
+    "Israel",
+    "Romania",
+    "Uruguay",
+    "Comoros",
+    "Haiti"
+   ]
   },
   {
    "date": "2027-04-16",
@@ -6405,7 +6773,23 @@
     "The Leopard",
     "The Bicycle Thieves"
    ],
-   "hard": "The Leopard"
+   "hard": "The Leopard",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Citizen Kane",
+    "Crouching Tiger, Hidden Dragon",
+    "Black Girl",
+    "Casablanca",
+    "The Third Man",
+    "Yi Yi",
+    "Goodfellas",
+    "A Separation",
+    "The Seventh Seal",
+    "Man with a Movie Camera",
+    "Jaws",
+    "Tokyo Story"
+   ]
   },
   {
    "date": "2027-04-20",
@@ -6581,7 +6965,23 @@
     "Brazil",
     "Argentina"
    ],
-   "hard": "Brazil"
+   "hard": "Brazil",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Paris",
+    "Nairobi",
+    "Dhaka",
+    "Bangkok",
+    "Vienna",
+    "London",
+    "Tokyo",
+    "Reykjavík",
+    "Canberra",
+    "Addis Ababa",
+    "Helsinki",
+    "Santiago"
+   ]
   },
   {
    "date": "2027-04-24",
@@ -6713,7 +7113,23 @@
     "eight",
     "two"
    ],
-   "hard": "eight"
+   "hard": "eight",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "night",
+    "one",
+    "four",
+    "school",
+    "today",
+    "hot",
+    "book",
+    "blue",
+    "five",
+    "love",
+    "tomorrow",
+    "seven"
+   ]
   },
   {
    "date": "2027-04-27",
@@ -6977,7 +7393,23 @@
     "Moche",
     "Ancestral Puebloans"
    ],
-   "hard": "Moche"
+   "hard": "Moche",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Japan",
+    "Zimbabwe",
+    "Mexico",
+    "Iraq",
+    "Ethiopia",
+    "Pakistan",
+    "India",
+    "Indonesia",
+    "Italy",
+    "Sudan",
+    "Tunisia",
+    "Guatemala"
+   ]
   },
   {
    "date": "2027-05-03",
@@ -7241,7 +7673,23 @@
     "Malaysia",
     "Vietnam"
    ],
-   "hard": "Malaysia"
+   "hard": "Malaysia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Islamabad",
+    "Vienna",
+    "Dublin",
+    "Helsinki",
+    "Accra",
+    "Bogotá",
+    "Bern",
+    "Addis Ababa",
+    "Bangkok",
+    "Pyongyang",
+    "Wellington",
+    "Athens"
+   ]
   },
   {
    "date": "2027-05-09",
@@ -7461,7 +7909,23 @@
     "Oregon",
     "Oklahoma"
    ],
-   "hard": "Oregon"
+   "hard": "Oregon",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Minnesota",
+    "New Jersey",
+    "Georgia",
+    "Alaska",
+    "Montana",
+    "Florida",
+    "Vermont",
+    "Arkansas",
+    "Louisiana",
+    "New Hampshire",
+    "West Virginia",
+    "Hawaii"
+   ]
   },
   {
    "date": "2027-05-14",
@@ -7593,7 +8057,23 @@
     "eight",
     "six"
    ],
-   "hard": "eight"
+   "hard": "eight",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "friend",
+    "four",
+    "love",
+    "nine",
+    "sun",
+    "no",
+    "red",
+    "three",
+    "moon",
+    "country",
+    "yellow",
+    "small"
+   ]
   },
   {
    "date": "2027-05-17",
@@ -7769,7 +8249,23 @@
     "Hittites",
     "Phoenicians"
    ],
-   "hard": "Hittites"
+   "hard": "Hittites",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Guatemala",
+    "Cambodia",
+    "Peru",
+    "India",
+    "Iran",
+    "United States",
+    "Mali",
+    "Indonesia",
+    "Sudan",
+    "Greece",
+    "Iraq",
+    "Japan"
+   ]
   },
   {
    "date": "2027-05-21",
@@ -8033,7 +8529,23 @@
     "green",
     "blue"
    ],
-   "hard": "green"
+   "hard": "green",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "femme",
+    "bonjour",
+    "ami",
+    "garçon",
+    "heureux",
+    "petit",
+    "triste",
+    "merci",
+    "dix",
+    "un",
+    "grand",
+    "jaune"
+   ]
   },
   {
    "date": "2027-05-27",
@@ -8165,7 +8677,23 @@
     "Cambodia",
     "Thailand"
    ],
-   "hard": "Cambodia"
+   "hard": "Cambodia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Berlin",
+    "Pretoria",
+    "Athens",
+    "Havana",
+    "Addis Ababa",
+    "Stockholm",
+    "Dhaka",
+    "Astana",
+    "Paris",
+    "Buenos Aires",
+    "Bern",
+    "Seoul"
+   ]
   },
   {
    "date": "2027-05-30",
@@ -8341,7 +8869,23 @@
     "happy",
     "love"
    ],
-   "hard": "happy"
+   "hard": "happy",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "ten",
+    "food",
+    "six",
+    "please",
+    "day",
+    "house",
+    "sun",
+    "white",
+    "red",
+    "hot",
+    "country",
+    "no"
+   ]
   },
   {
    "date": "2027-06-03",
@@ -8473,7 +9017,23 @@
     "Dream of the Red Chamber",
     "Journey to the West"
    ],
-   "hard": "Dream of the Red Chamber"
+   "hard": "Dream of the Red Chamber",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "We",
+    "Snow Country",
+    "Faust",
+    "Medea",
+    "Catch-22",
+    "The House of the Spirits",
+    "The Jungle Book",
+    "The Leopard",
+    "Naked Lunch",
+    "The Catcher in the Rye",
+    "The Aeneid",
+    "The Count of Monte Cristo"
+   ]
   },
   {
    "date": "2027-06-06",
@@ -8649,7 +9209,23 @@
     "yellow",
     "red"
    ],
-   "hard": "yellow"
+   "hard": "yellow",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "sun",
+    "black",
+    "blue",
+    "friend",
+    "food",
+    "house",
+    "happy",
+    "white",
+    "night",
+    "country",
+    "sad",
+    "small"
+   ]
   },
   {
    "date": "2027-06-10",
@@ -8781,7 +9357,23 @@
     "school",
     "city"
    ],
-   "hard": "school"
+   "hard": "school",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "mujer",
+    "agua",
+    "sí",
+    "luna",
+    "feliz",
+    "ocho",
+    "casa",
+    "amigo",
+    "frío",
+    "triste",
+    "hoy",
+    "caliente"
+   ]
   },
   {
    "date": "2027-06-13",
@@ -9001,7 +9593,23 @@
     "Black Sea",
     "Mediterranean Sea"
    ],
-   "hard": "Black Sea"
+   "hard": "Black Sea",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Isthmus",
+    "Strait",
+    "Plateau",
+    "Glacier",
+    "Africa",
+    "Dune",
+    "Basin",
+    "Bay",
+    "Fjord",
+    "Caribbean Sea",
+    "Cape",
+    "Pacific Ocean"
+   ]
   },
   {
    "date": "2027-06-18",
@@ -9133,7 +9741,23 @@
     "Dead Souls",
     "Crime and Punishment"
    ],
-   "hard": "Dead Souls"
+   "hard": "Dead Souls",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Little Women",
+    "All Quiet on the Western Front",
+    "Wuthering Heights",
+    "The Stranger",
+    "The Master and Margarita",
+    "Don Quixote",
+    "Catch-22",
+    "Hopscotch",
+    "Half of a Yellow Sun",
+    "Journey to the West",
+    "Brave New World",
+    "Pride and Prejudice"
+   ]
   },
   {
    "date": "2027-06-21",
@@ -9397,7 +10021,23 @@
     "Michigan",
     "Wisconsin"
    ],
-   "hard": "Michigan"
+   "hard": "Michigan",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Lincoln",
+    "Springfield",
+    "Concord",
+    "Providence",
+    "Baton Rouge",
+    "Charleston",
+    "Atlanta",
+    "Harrisburg",
+    "Montpelier",
+    "Helena",
+    "Montgomery",
+    "Jefferson City"
+   ]
   },
   {
    "date": "2027-06-27",
@@ -9617,7 +10257,23 @@
     "Gerald Ford",
     "Richard Nixon"
    ],
-   "hard": "Gerald Ford"
+   "hard": "Gerald Ford",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "James A. Garfield (1881)",
+    "Ulysses S. Grant (1869–1877)",
+    "Zachary Taylor (1849–1850)",
+    "Ronald Reagan (1981–1989)",
+    "Chester A. Arthur (1881–1885)",
+    "Calvin Coolidge (1923–1929)",
+    "Joe Biden (2021–2025)",
+    "Woodrow Wilson (1913–1921)",
+    "Grover Cleveland (1885–1889)",
+    "Bill Clinton (1993–2001)",
+    "Dwight D. Eisenhower (1953–1961)",
+    "Lyndon B. Johnson (1963–1969)"
+   ]
   },
   {
    "date": "2027-07-02",
@@ -9793,7 +10449,23 @@
     "Go Tell It on the Mountain",
     "Invisible Man"
    ],
-   "hard": "Go Tell It on the Mountain"
+   "hard": "Go Tell It on the Mountain",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "The Master and Margarita",
+    "Pride and Prejudice",
+    "Père Goriot",
+    "The Second Sex",
+    "1984",
+    "Les Misérables",
+    "Inferno",
+    "Swann’s Way",
+    "Fathers and Sons",
+    "Journey to the West",
+    "On the Road",
+    "Gulliver’s Travels"
+   ]
   },
   {
    "date": "2027-07-06",
@@ -10057,7 +10729,23 @@
     "Fjord",
     "Gulf"
    ],
-   "hard": "Fjord"
+   "hard": "Fjord",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Arctic Ocean",
+    "Tributary",
+    "Peninsula",
+    "Isthmus",
+    "Africa",
+    "Plain",
+    "Strait",
+    "Canyon",
+    "Southern Ocean",
+    "Mountain",
+    "Asia",
+    "Bay"
+   ]
   },
   {
    "date": "2027-07-12",
@@ -10189,7 +10877,23 @@
     "The Night of the Hunter",
     "It’s a Wonderful Life"
    ],
-   "hard": "The Night of the Hunter"
+   "hard": "The Night of the Hunter",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Aguirre, the Wrath of God",
+    "Lawrence of Arabia",
+    "Jaws",
+    "Back to the Future",
+    "The Red Shoes",
+    "Amores Perros",
+    "Do the Right Thing",
+    "Cinema Paradiso",
+    "Man with a Movie Camera",
+    "Citizen Kane",
+    "L’Avventura",
+    "Breathless"
+   ]
   },
   {
    "date": "2027-07-15",
@@ -10453,7 +11157,23 @@
     "Jōmon",
     "Khmer Empire"
    ],
-   "hard": "Jōmon"
+   "hard": "Jōmon",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Peru",
+    "Zimbabwe",
+    "Sudan",
+    "Mali",
+    "Indonesia",
+    "Greece",
+    "Mexico",
+    "United States",
+    "Pakistan",
+    "Guatemala",
+    "Ethiopia",
+    "India"
+   ]
   },
   {
    "date": "2027-07-21",
@@ -10673,7 +11393,23 @@
     "Copper",
     "Cesium"
    ],
-   "hard": "Copper"
+   "hard": "Copper",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Lutetium",
+    "Potassium",
+    "Selenium",
+    "Radon",
+    "Livermorium",
+    "Krypton",
+    "Roentgenium",
+    "Barium",
+    "Uranium",
+    "Iron",
+    "Chromium",
+    "Beryllium"
+   ]
   },
   {
    "date": "2027-07-26",
@@ -10937,7 +11673,23 @@
     "The Red Shoes",
     "The Third Man"
    ],
-   "hard": "The Red Shoes"
+   "hard": "The Red Shoes",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Trainspotting",
+    "Battleship Potemkin",
+    "The Shining",
+    "The Night of the Hunter",
+    "Psycho",
+    "The Bicycle Thieves",
+    "Chinatown",
+    "L’Avventura",
+    "The Seventh Seal",
+    "Jaws",
+    "Life Is Beautiful",
+    "Tsotsi"
+   ]
   },
   {
    "date": "2027-08-01",
@@ -11201,7 +11953,23 @@
     "girl",
     "man"
    ],
-   "hard": "girl"
+   "hard": "girl",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "seis",
+    "amarelo",
+    "livro",
+    "frio",
+    "menino",
+    "três",
+    "amor",
+    "triste",
+    "amigo",
+    "branco",
+    "lua",
+    "amanhã"
+   ]
   },
   {
    "date": "2027-08-07",
@@ -11377,7 +12145,23 @@
     "City of God",
     "Pan’s Labyrinth"
    ],
-   "hard": "City of God"
+   "hard": "City of God",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "The Cabinet of Dr. Caligari",
+    "Yi Yi",
+    "The Third Man",
+    "Psycho",
+    "Titanic",
+    "Oldboy",
+    "Pather Panchali",
+    "The Leopard",
+    "Ugetsu",
+    "Jaws",
+    "Se7en",
+    "The Battle of Algiers"
+   ]
   },
   {
    "date": "2027-08-11",
@@ -11509,7 +12293,23 @@
     "green",
     "black"
    ],
-   "hard": "green"
+   "hard": "green",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "eins",
+    "Schule",
+    "heute",
+    "Wasser",
+    "traurig",
+    "weiß",
+    "sieben",
+    "Buch",
+    "Freund",
+    "Tag",
+    "Liebe",
+    "Nacht"
+   ]
   },
   {
    "date": "2027-08-14",
@@ -11641,7 +12441,23 @@
     "Nevada",
     "Idaho"
    ],
-   "hard": "Nevada"
+   "hard": "Nevada",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Cheyenne",
+    "Columbia",
+    "Topeka",
+    "Montgomery",
+    "Little Rock",
+    "Denver",
+    "Sacramento",
+    "Baton Rouge",
+    "Jefferson City",
+    "Atlanta",
+    "Honolulu",
+    "Santa Fe"
+   ]
   },
   {
    "date": "2027-08-17",
@@ -11817,7 +12633,23 @@
     "Chichén Itzá",
     "Machu Picchu"
    ],
-   "hard": "Chichén Itzá"
+   "hard": "Chichén Itzá",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "France",
+    "China",
+    "India",
+    "Spain",
+    "Indonesia",
+    "Egypt",
+    "Turkey",
+    "Japan",
+    "New Zealand",
+    "United Arab Emirates",
+    "Chile",
+    "Germany"
+   ]
   },
   {
    "date": "2027-08-21",
@@ -12037,7 +12869,23 @@
     "Southern Ocean",
     "Arctic Ocean"
    ],
-   "hard": "Southern Ocean"
+   "hard": "Southern Ocean",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Canyon",
+    "Valley",
+    "Gulf",
+    "Archipelago",
+    "Red Sea",
+    "Glacier",
+    "Caribbean Sea",
+    "Cape",
+    "Dune",
+    "Reef",
+    "Pacific Ocean",
+    "Isthmus"
+   ]
   },
   {
    "date": "2027-08-26",
@@ -12301,7 +13149,23 @@
     "John Quincy Adams",
     "John Adams"
    ],
-   "hard": "John Quincy Adams"
+   "hard": "John Quincy Adams",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Martin Van Buren (1837–1841)",
+    "Franklin D. Roosevelt (1933–1945)",
+    "Barack Obama (2009–2017)",
+    "Theodore Roosevelt (1901–1909)",
+    "Calvin Coolidge (1923–1929)",
+    "Dwight D. Eisenhower (1953–1961)",
+    "Gerald Ford (1974–1977)",
+    "James A. Garfield (1881)",
+    "Ronald Reagan (1981–1989)",
+    "Jimmy Carter (1977–1981)",
+    "James Buchanan (1857–1861)",
+    "Lyndon B. Johnson (1963–1969)"
+   ]
   },
   {
    "date": "2027-09-01",
@@ -12433,7 +13297,23 @@
     "Benin",
     "São Tomé and Príncipe"
    ],
-   "hard": "Benin"
+   "hard": "Benin",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Pakistan",
+    "Ghana",
+    "Kyrgyzstan",
+    "Chile",
+    "Mali",
+    "Ukraine",
+    "Syria",
+    "Côte d’Ivoire",
+    "India",
+    "Burkina Faso",
+    "Dominica",
+    "Georgia"
+   ]
   },
   {
    "date": "2027-09-04",
@@ -12653,7 +13533,23 @@
     "Tributary",
     "Delta"
    ],
-   "hard": "Tributary"
+   "hard": "Tributary",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Fjord",
+    "Asia",
+    "Atlantic Ocean",
+    "North America",
+    "Plain",
+    "Estuary",
+    "Australia",
+    "Dune",
+    "Red Sea",
+    "Basin",
+    "Isthmus",
+    "Arctic Ocean"
+   ]
   },
   {
    "date": "2027-09-09",
@@ -12917,7 +13813,23 @@
     "yellow",
     "blue"
    ],
-   "hard": "yellow"
+   "hard": "yellow",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "tre",
+    "dieci",
+    "due",
+    "giorno",
+    "freddo",
+    "ragazza",
+    "rosso",
+    "arrivederci",
+    "cinque",
+    "oggi",
+    "gatto",
+    "bianco"
+   ]
   },
   {
    "date": "2027-09-15",
@@ -13137,7 +14049,23 @@
     "Isthmus",
     "Strait"
    ],
-   "hard": "Isthmus"
+   "hard": "Isthmus",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Caribbean Sea",
+    "Delta",
+    "Africa",
+    "Gulf",
+    "Pacific Ocean",
+    "Estuary",
+    "Australia",
+    "Cape",
+    "Canyon",
+    "Fjord",
+    "Peninsula",
+    "Basin"
+   ]
   },
   {
    "date": "2027-09-20",
@@ -13357,7 +14285,23 @@
     "Terracotta Army",
     "Mount Fuji"
    ],
-   "hard": "Terracotta Army"
+   "hard": "Terracotta Army",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Canada",
+    "Egypt",
+    "Cambodia",
+    "United Kingdom",
+    "Jordan",
+    "France",
+    "Mexico",
+    "Australia",
+    "Indonesia",
+    "South Africa",
+    "New Zealand",
+    "Malaysia"
+   ]
   },
   {
    "date": "2027-09-25",
@@ -13621,7 +14565,23 @@
     "Mrs Dalloway",
     "Ulysses"
    ],
-   "hard": "Mrs Dalloway"
+   "hard": "Mrs Dalloway",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Snow Country",
+    "Romeo and Juliet",
+    "Tess of the d’Urbervilles",
+    "All Quiet on the Western Front",
+    "Ficciones",
+    "Kokoro",
+    "Half of a Yellow Sun",
+    "The Tale of Genji",
+    "One Hundred Years of Solitude",
+    "Native Son",
+    "Pride and Prejudice",
+    "Nausea"
+   ]
   },
   {
    "date": "2027-10-01",
@@ -13797,7 +14757,23 @@
     "Ugetsu",
     "Rashomon"
    ],
-   "hard": "Ugetsu"
+   "hard": "Ugetsu",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Yi Yi",
+    "The Third Man",
+    "Pan’s Labyrinth",
+    "Chinatown",
+    "In the Mood for Love",
+    "The Cabinet of Dr. Caligari",
+    "The Godfather",
+    "Parasite",
+    "Stalker",
+    "The Deer Hunter",
+    "The Red Shoes",
+    "L’Avventura"
+   ]
   },
   {
    "date": "2027-10-05",
@@ -14061,7 +15037,23 @@
     "Sodium",
     "Nickel"
    ],
-   "hard": "Sodium"
+   "hard": "Sodium",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Copper",
+    "Cerium",
+    "Chromium",
+    "Tennessine",
+    "Rutherfordium",
+    "Meitnerium",
+    "Bismuth",
+    "Protactinium",
+    "Phosphorus",
+    "Iron",
+    "Indium",
+    "Einsteinium"
+   ]
   },
   {
    "date": "2027-10-11",
@@ -14281,7 +15273,23 @@
     "Cape",
     "Strait"
    ],
-   "hard": "Cape"
+   "hard": "Cape",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Fjord",
+    "Bay",
+    "Basin",
+    "Asia",
+    "Atlantic Ocean",
+    "Canyon",
+    "North America",
+    "Plain",
+    "Valley",
+    "Caribbean Sea",
+    "Dune",
+    "Red Sea"
+   ]
   },
   {
    "date": "2027-10-16",
@@ -14545,7 +15553,23 @@
     "The Cabinet of Dr. Caligari",
     "Metropolis"
    ],
-   "hard": "The Cabinet of Dr. Caligari"
+   "hard": "The Cabinet of Dr. Caligari",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Parasite",
+    "The Red Shoes",
+    "The Grand Budapest Hotel",
+    "Halloween",
+    "The Bicycle Thieves",
+    "Rome, Open City",
+    "The Battle of Algiers",
+    "Pan’s Labyrinth",
+    "Suspiria",
+    "In the Mood for Love",
+    "Fargo",
+    "Titanic"
+   ]
   },
   {
    "date": "2027-10-22",
@@ -14765,7 +15789,23 @@
     "Hittites",
     "Assyria"
    ],
-   "hard": "Hittites"
+   "hard": "Hittites",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Peru",
+    "Cambodia",
+    "United States",
+    "Iran",
+    "Japan",
+    "India",
+    "Greece",
+    "Sudan",
+    "Ethiopia",
+    "Guatemala",
+    "Pakistan",
+    "Indonesia"
+   ]
   },
   {
    "date": "2027-10-27",
@@ -15029,7 +16069,23 @@
     "sad",
     "love"
    ],
-   "hard": "sad"
+   "hard": "sad",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "dog",
+    "day",
+    "four",
+    "small",
+    "green",
+    "two",
+    "please",
+    "yellow",
+    "three",
+    "night",
+    "house",
+    "nine"
+   ]
   },
   {
    "date": "2027-11-02",
@@ -15249,7 +16305,23 @@
     "boy",
     "friend"
    ],
-   "hard": "boy"
+   "hard": "boy",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "fünf",
+    "Liebe",
+    "Essen",
+    "nein",
+    "heiß",
+    "eins",
+    "hallo",
+    "Katze",
+    "groß",
+    "bitte",
+    "vier",
+    "auf Wiedersehen"
+   ]
   },
   {
    "date": "2027-11-07",
@@ -15513,7 +16585,23 @@
     "Latvia",
     "Lebanon"
    ],
-   "hard": "Latvia"
+   "hard": "Latvia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Hungary",
+    "Chile",
+    "New Zealand",
+    "Turkmenistan",
+    "Costa Rica",
+    "Ecuador",
+    "Slovakia",
+    "Bolivia",
+    "Sweden",
+    "Nepal",
+    "Central African Republic",
+    "Greece"
+   ]
   },
   {
    "date": "2027-11-13",
@@ -15733,7 +16821,23 @@
     "Tess of the d’Urbervilles",
     "The Picture of Dorian Gray"
    ],
-   "hard": "Tess of the d’Urbervilles"
+   "hard": "Tess of the d’Urbervilles",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Palace Walk",
+    "The House of the Spirits",
+    "Mrs Dalloway",
+    "The Red and the Black",
+    "Oliver Twist",
+    "Pippi Longstocking",
+    "Native Son",
+    "The Leopard",
+    "Norwegian Wood",
+    "Romeo and Juliet",
+    "Snow Country",
+    "The Castle of Otranto"
+   ]
   },
   {
    "date": "2027-11-18",
@@ -15909,7 +17013,23 @@
     "Basin",
     "Canyon"
    ],
-   "hard": "Basin"
+   "hard": "Basin",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Peninsula",
+    "Fjord",
+    "Plateau",
+    "Antarctica",
+    "Estuary",
+    "Bay",
+    "Mediterranean Sea",
+    "Black Sea",
+    "Southern Ocean",
+    "Red Sea",
+    "Indian Ocean",
+    "Isthmus"
+   ]
   },
   {
    "date": "2027-11-22",
@@ -16085,7 +17205,23 @@
     "Rutherford B. Hayes",
     "Grover Cleveland"
    ],
-   "hard": "Rutherford B. Hayes"
+   "hard": "Rutherford B. Hayes",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Zachary Taylor (1849–1850)",
+    "Ulysses S. Grant (1869–1877)",
+    "Chester A. Arthur (1881–1885)",
+    "John F. Kennedy (1961–1963)",
+    "Martin Van Buren (1837–1841)",
+    "James K. Polk (1845–1849)",
+    "James Buchanan (1857–1861)",
+    "John Quincy Adams (1825–1829)",
+    "Theodore Roosevelt (1901–1909)",
+    "Benjamin Harrison (1889–1893)",
+    "William McKinley (1897–1901)",
+    "George Washington (1789–1797)"
+   ]
   },
   {
    "date": "2027-11-26",
@@ -16217,7 +17353,23 @@
     "Nebraska",
     "New Jersey"
    ],
-   "hard": "Nebraska"
+   "hard": "Nebraska",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "New York",
+    "Mississippi",
+    "Utah",
+    "Kansas",
+    "Oklahoma",
+    "South Carolina",
+    "North Carolina",
+    "Arizona",
+    "Louisiana",
+    "North Dakota",
+    "Virginia",
+    "Iowa"
+   ]
   },
   {
    "date": "2027-11-29",
@@ -16437,7 +17589,23 @@
     "night",
     "day"
    ],
-   "hard": "night"
+   "hard": "night",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "sol",
+    "adeus",
+    "cão",
+    "oito",
+    "lua",
+    "água",
+    "mulher",
+    "amigo",
+    "triste",
+    "casa",
+    "menina",
+    "olá"
+   ]
   },
   {
    "date": "2027-12-04",
@@ -16613,7 +17781,23 @@
     "Benjamin Harrison",
     "James A. Garfield"
    ],
-   "hard": "Benjamin Harrison"
+   "hard": "Benjamin Harrison",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Harry S. Truman (1945–1953)",
+    "Dwight D. Eisenhower (1953–1961)",
+    "William McKinley (1897–1901)",
+    "Woodrow Wilson (1913–1921)",
+    "Theodore Roosevelt (1901–1909)",
+    "Zachary Taylor (1849–1850)",
+    "Ulysses S. Grant (1869–1877)",
+    "John Quincy Adams (1825–1829)",
+    "Warren G. Harding (1921–1923)",
+    "John Adams (1797–1801)",
+    "Franklin D. Roosevelt (1933–1945)",
+    "John F. Kennedy (1961–1963)"
+   ]
   },
   {
    "date": "2027-12-08",
@@ -16745,7 +17929,23 @@
     "Vanuatu",
     "Mozambique"
    ],
-   "hard": "Vanuatu"
+   "hard": "Vanuatu",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Cameroon",
+    "Fiji",
+    "Botswana",
+    "Barbados",
+    "Bolivia",
+    "Trinidad and Tobago",
+    "Guinea",
+    "Switzerland",
+    "Libya",
+    "Syria",
+    "Togo",
+    "Luxembourg"
+   ]
   },
   {
    "date": "2027-12-11",
@@ -16965,7 +18165,23 @@
     "blue",
     "black"
    ],
-   "hard": "blue"
+   "hard": "blue",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "bitte",
+    "Katze",
+    "neun",
+    "Mädchen",
+    "traurig",
+    "Junge",
+    "groß",
+    "klein",
+    "acht",
+    "nein",
+    "Essen",
+    "ja"
+   ]
   },
   {
    "date": "2027-12-16",
@@ -17229,7 +18445,23 @@
     "Tajikistan",
     "Hungary"
    ],
-   "hard": "Tajikistan"
+   "hard": "Tajikistan",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Gambia",
+    "Slovakia",
+    "Romania",
+    "Egypt",
+    "Spain",
+    "Tuvalu",
+    "Samoa",
+    "Malawi",
+    "Burkina Faso",
+    "Kazakhstan",
+    "Peru",
+    "Chad"
+   ]
   },
   {
    "date": "2027-12-22",
@@ -17405,7 +18637,23 @@
     "Fathers and Sons",
     "Crime and Punishment"
    ],
-   "hard": "Fathers and Sons"
+   "hard": "Fathers and Sons",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "King Solomon’s Mines",
+    "Medea",
+    "The Leopard",
+    "Nausea",
+    "Fahrenheit 451",
+    "Anna Karenina",
+    "The Name of the Rose",
+    "Siddhartha",
+    "Middlemarch",
+    "The Raven",
+    "Germinal",
+    "Gitanjali"
+   ]
   },
   {
    "date": "2027-12-26",
@@ -17625,7 +18873,23 @@
     "Antimony",
     "Silicon"
    ],
-   "hard": "Antimony"
+   "hard": "Antimony",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Iodine",
+    "Scandium",
+    "Mercury",
+    "Gallium",
+    "Protactinium",
+    "Iron",
+    "Arsenic",
+    "Meitnerium",
+    "Technetium",
+    "Radium",
+    "Carbon",
+    "Sulfur"
+   ]
   },
   {
    "date": "2027-12-31",
@@ -17889,7 +19153,23 @@
     "Cambodia",
     "Vietnam"
    ],
-   "hard": "Cambodia"
+   "hard": "Cambodia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Manila",
+    "Lima",
+    "Islamabad",
+    "Kyiv",
+    "Bangkok",
+    "Budapest",
+    "Santiago",
+    "London",
+    "Rabat",
+    "Amsterdam",
+    "Lisbon",
+    "Oslo"
+   ]
   },
   {
    "date": "2028-01-06",
@@ -18153,7 +19433,23 @@
     "Archipelago",
     "Dune"
    ],
-   "hard": "Archipelago"
+   "hard": "Archipelago",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Black Sea",
+    "Mediterranean Sea",
+    "Arctic Ocean",
+    "Asia",
+    "Fjord",
+    "Indian Ocean",
+    "North America",
+    "Strait",
+    "Cape",
+    "Reef",
+    "Antarctica",
+    "Isthmus"
+   ]
   },
   {
    "date": "2028-01-12",
@@ -18285,7 +19581,23 @@
     "Benin",
     "Ghana"
    ],
-   "hard": "Benin"
+   "hard": "Benin",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Argentina",
+    "Belize",
+    "Marshall Islands",
+    "Micronesia",
+    "Maldives",
+    "Gabon",
+    "Trinidad and Tobago",
+    "Malawi",
+    "Latvia",
+    "Republic of the Congo",
+    "Sierra Leone",
+    "Estonia"
+   ]
   },
   {
    "date": "2028-01-15",
@@ -18417,7 +19729,23 @@
     "The Cherry Orchard",
     "The Master and Margarita"
    ],
-   "hard": "The Cherry Orchard"
+   "hard": "The Cherry Orchard",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "The Handmaid’s Tale",
+    "The Stranger",
+    "Moby-Dick",
+    "The Magic Mountain",
+    "The Odyssey",
+    "Pride and Prejudice",
+    "Pippi Longstocking",
+    "The God of Small Things",
+    "Half of a Yellow Sun",
+    "Heart of Darkness",
+    "Kokoro",
+    "Romeo and Juliet"
+   ]
   },
   {
    "date": "2028-01-18",
@@ -18593,7 +19921,23 @@
     "Nazca",
     "Ancestral Puebloans"
    ],
-   "hard": "Nazca"
+   "hard": "Nazca",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Iraq",
+    "Mexico",
+    "China",
+    "Zimbabwe",
+    "Turkey",
+    "Sudan",
+    "Cambodia",
+    "Mali",
+    "Tunisia",
+    "Pakistan",
+    "India",
+    "Egypt"
+   ]
   },
   {
    "date": "2028-01-22",
@@ -18857,7 +20201,23 @@
     "Fjord",
     "Gulf"
    ],
-   "hard": "Fjord"
+   "hard": "Fjord",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Black Sea",
+    "Plateau",
+    "Indian Ocean",
+    "Plain",
+    "Tributary",
+    "Dune",
+    "Archipelago",
+    "Canyon",
+    "Reef",
+    "Arctic Ocean",
+    "Isthmus",
+    "Australia"
+   ]
   },
   {
    "date": "2028-01-28",
@@ -18989,7 +20349,23 @@
     "country",
     "city"
    ],
-   "hard": "country"
+   "hard": "country",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "chien",
+    "jaune",
+    "homme",
+    "trois",
+    "grand",
+    "oui",
+    "froid",
+    "nuit",
+    "amour",
+    "bonjour",
+    "six",
+    "livre"
+   ]
   },
   {
    "date": "2028-01-31",
@@ -19121,7 +20497,23 @@
     "seven",
     "four"
    ],
-   "hard": "seven"
+   "hard": "seven",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "blue",
+    "woman",
+    "red",
+    "happy",
+    "five",
+    "small",
+    "white",
+    "yellow",
+    "thank you",
+    "six",
+    "please",
+    "hot"
+   ]
   },
   {
    "date": "2028-02-03",
@@ -19253,7 +20645,23 @@
     "happy",
     "love"
    ],
-   "hard": "happy"
+   "hard": "happy",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Schule",
+    "weiß",
+    "Land",
+    "Auto",
+    "zehn",
+    "drei",
+    "Wasser",
+    "klein",
+    "Essen",
+    "acht",
+    "heiß",
+    "Hund"
+   ]
   },
   {
    "date": "2028-02-06",
@@ -19429,7 +20837,23 @@
     "Plateau",
     "Dune"
    ],
-   "hard": "Plateau"
+   "hard": "Plateau",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Reef",
+    "Mediterranean Sea",
+    "Bay",
+    "Basin",
+    "Pacific Ocean",
+    "Fjord",
+    "Delta",
+    "Peninsula",
+    "Arctic Ocean",
+    "Asia",
+    "Red Sea",
+    "Southern Ocean"
+   ]
   },
   {
    "date": "2028-02-10",
@@ -19693,7 +21117,23 @@
     "Brunei",
     "Trinidad and Tobago"
    ],
-   "hard": "Brunei"
+   "hard": "Brunei",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Laos",
+    "Lesotho",
+    "Kazakhstan",
+    "Hungary",
+    "Armenia",
+    "Kenya",
+    "Democratic Republic of the Congo",
+    "Finland",
+    "Eswatini",
+    "Ghana",
+    "Chad",
+    "Papua New Guinea"
+   ]
   },
   {
    "date": "2028-02-16",
@@ -19825,7 +21265,23 @@
     "Jōmon",
     "Khmer Empire"
    ],
-   "hard": "Jōmon"
+   "hard": "Jōmon",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "United States",
+    "Pakistan",
+    "Iraq",
+    "India",
+    "Tunisia",
+    "Mali",
+    "Mexico",
+    "Egypt",
+    "Sudan",
+    "Guatemala",
+    "Italy",
+    "Zimbabwe"
+   ]
   },
   {
    "date": "2028-02-19",
@@ -19957,7 +21413,23 @@
     "blue",
     "red"
    ],
-   "hard": "blue"
+   "hard": "blue",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "eins",
+    "heiß",
+    "klein",
+    "Frau",
+    "auf Wiedersehen",
+    "Stadt",
+    "Freund",
+    "Schule",
+    "Mond",
+    "Haus",
+    "neun",
+    "Land"
+   ]
   },
   {
    "date": "2028-02-22",
@@ -20133,7 +21605,23 @@
     "Maine",
     "Michigan"
    ],
-   "hard": "Maine"
+   "hard": "Maine",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Hawaii",
+    "Utah",
+    "Maryland",
+    "New Hampshire",
+    "Alaska",
+    "Wisconsin",
+    "Colorado",
+    "Kentucky",
+    "West Virginia",
+    "Nebraska",
+    "Vermont",
+    "Kansas"
+   ]
   },
   {
    "date": "2028-02-26",
@@ -20353,7 +21841,23 @@
     "Burning",
     "Oldboy"
    ],
-   "hard": "Burning"
+   "hard": "Burning",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Life Is Beautiful",
+    "Nosferatu",
+    "Alien",
+    "8½",
+    "A Separation",
+    "Pulp Fiction",
+    "Halloween",
+    "Touki Bouki",
+    "Back to the Future",
+    "Aguirre, the Wrath of God",
+    "The Cabinet of Dr. Caligari",
+    "Raise the Red Lantern"
+   ]
   },
   {
    "date": "2028-03-02",
@@ -20485,7 +21989,23 @@
     "Angkor Wat",
     "Petronas Towers"
    ],
-   "hard": "Angkor Wat"
+   "hard": "Angkor Wat",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Russia",
+    "Italy",
+    "Brazil",
+    "Mexico",
+    "China",
+    "United Arab Emirates",
+    "Spain",
+    "New Zealand",
+    "Japan",
+    "Greece",
+    "Jordan",
+    "Australia"
+   ]
   },
   {
    "date": "2028-03-05",
@@ -20661,7 +22181,23 @@
     "Black Sea",
     "Mediterranean Sea"
    ],
-   "hard": "Black Sea"
+   "hard": "Black Sea",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Tributary",
+    "Caribbean Sea",
+    "Asia",
+    "Fjord",
+    "Red Sea",
+    "Canyon",
+    "Indian Ocean",
+    "South America",
+    "Valley",
+    "Delta",
+    "Strait",
+    "Atlantic Ocean"
+   ]
   },
   {
    "date": "2028-03-09",
@@ -20881,7 +22417,23 @@
     "cold",
     "big"
    ],
-   "hard": "cold"
+   "hard": "cold",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "morgen",
+    "schwarz",
+    "Buch",
+    "Nacht",
+    "heiß",
+    "bitte",
+    "klein",
+    "Wasser",
+    "Stadt",
+    "hallo",
+    "sechs",
+    "heute"
+   ]
   },
   {
    "date": "2028-03-14",
@@ -21013,7 +22565,23 @@
     "nine",
     "four"
    ],
-   "hard": "nine"
+   "hard": "nine",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "eight",
+    "six",
+    "thank you",
+    "today",
+    "hot",
+    "cold",
+    "boy",
+    "happy",
+    "no",
+    "blue",
+    "big",
+    "red"
+   ]
   },
   {
    "date": "2028-03-17",
@@ -21145,7 +22713,23 @@
     "Iowa",
     "Indiana"
    ],
-   "hard": "Iowa"
+   "hard": "Iowa",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Illinois",
+    "New Jersey",
+    "Minnesota",
+    "Washington",
+    "Montana",
+    "Florida",
+    "Idaho",
+    "Arizona",
+    "Utah",
+    "Louisiana",
+    "Michigan",
+    "Missouri"
+   ]
   },
   {
    "date": "2028-03-20",
@@ -21321,7 +22905,23 @@
     "yellow",
     "blue"
    ],
-   "hard": "yellow"
+   "hard": "yellow",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "triste",
+    "uno",
+    "due",
+    "rosso",
+    "dieci",
+    "piccolo",
+    "felice",
+    "acqua",
+    "scuola",
+    "otto",
+    "cane",
+    "tre"
+   ]
   },
   {
    "date": "2028-03-24",
@@ -21497,7 +23097,23 @@
     "Antimony",
     "Scandium"
    ],
-   "hard": "Antimony"
+   "hard": "Antimony",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Chlorine",
+    "Helium",
+    "Ytterbium",
+    "Silver",
+    "Bohrium",
+    "Rubidium",
+    "Silicon",
+    "Meitnerium",
+    "Rhodium",
+    "Neon",
+    "Lanthanum",
+    "Cerium"
+   ]
   },
   {
    "date": "2028-03-28",
@@ -21629,7 +23245,23 @@
     "The Deer Hunter",
     "Chinatown"
    ],
-   "hard": "The Deer Hunter"
+   "hard": "The Deer Hunter",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "The Bicycle Thieves",
+    "The Shining",
+    "Nosferatu",
+    "Rashomon",
+    "Black Girl",
+    "The Red Shoes",
+    "Tsotsi",
+    "Blue Velvet",
+    "Breathless",
+    "Oldboy",
+    "Goodfellas",
+    "The Rules of the Game"
+   ]
   },
   {
    "date": "2028-03-31",
@@ -21893,7 +23525,23 @@
     "Mercury",
     "Mendelevium"
    ],
-   "hard": "Mercury"
+   "hard": "Mercury",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Helium",
+    "Lawrencium",
+    "Iron",
+    "Praseodymium",
+    "Chlorine",
+    "Tellurium",
+    "Chromium",
+    "Sodium",
+    "Niobium",
+    "Neptunium",
+    "Titanium",
+    "Hydrogen"
+   ]
   },
   {
    "date": "2028-04-06",
@@ -22113,7 +23761,23 @@
     "Bhutan",
     "Namibia"
    ],
-   "hard": "Bhutan"
+   "hard": "Bhutan",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Singapore",
+    "Sudan",
+    "Egypt",
+    "Oman",
+    "Botswana",
+    "Russia",
+    "Saudi Arabia",
+    "Guinea",
+    "Uzbekistan",
+    "Dominican Republic",
+    "Dominica",
+    "Gambia"
+   ]
   },
   {
    "date": "2028-04-11",
@@ -22245,7 +23909,23 @@
     "Basin",
     "Plain"
    ],
-   "hard": "Basin"
+   "hard": "Basin",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Estuary",
+    "Plateau",
+    "Africa",
+    "Caribbean Sea",
+    "Asia",
+    "Bay",
+    "Arctic Ocean",
+    "Isthmus",
+    "Valley",
+    "Cape",
+    "Red Sea",
+    "Antarctica"
+   ]
   },
   {
    "date": "2028-04-14",
@@ -22377,7 +24057,23 @@
     "green",
     "red"
    ],
-   "hard": "green"
+   "hard": "green",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "pequeno",
+    "comida",
+    "sim",
+    "sol",
+    "branco",
+    "cidade",
+    "azul",
+    "escola",
+    "amigo",
+    "hoje",
+    "gato",
+    "menina"
+   ]
   },
   {
    "date": "2028-04-17",
@@ -22509,7 +24205,23 @@
     "seven",
     "five"
    ],
-   "hard": "seven"
+   "hard": "seven",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "two",
+    "nine",
+    "yellow",
+    "no",
+    "boy",
+    "big",
+    "happy",
+    "food",
+    "water",
+    "dog",
+    "ten",
+    "small"
+   ]
   },
   {
    "date": "2028-04-20",
@@ -22685,7 +24397,23 @@
     "blue",
     "white"
    ],
-   "hard": "blue"
+   "hard": "blue",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "bitte",
+    "rot",
+    "Schule",
+    "Land",
+    "drei",
+    "groß",
+    "sechs",
+    "traurig",
+    "Haus",
+    "zwei",
+    "schwarz",
+    "Junge"
+   ]
   },
   {
    "date": "2028-04-24",
@@ -22861,7 +24589,23 @@
     "Hittites",
     "Assyria"
    ],
-   "hard": "Hittites"
+   "hard": "Hittites",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "China",
+    "Indonesia",
+    "Iran",
+    "India",
+    "Greece",
+    "Ethiopia",
+    "Lebanon",
+    "Italy",
+    "Zimbabwe",
+    "Peru",
+    "Tunisia",
+    "Cambodia"
+   ]
   },
   {
    "date": "2028-04-28",
@@ -22993,7 +24737,23 @@
     "L’Avventura",
     "Cinema Paradiso"
    ],
-   "hard": "L’Avventura"
+   "hard": "L’Avventura",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "The Rules of the Game",
+    "Rashomon",
+    "Inception",
+    "Star Wars",
+    "Do the Right Thing",
+    "The Leopard",
+    "Citizen Kane",
+    "Trainspotting",
+    "Tokyo Story",
+    "Last Year at Marienbad",
+    "Fargo",
+    "Alien"
+   ]
   },
   {
    "date": "2028-05-01",
@@ -23169,7 +24929,23 @@
     "Snow Country",
     "Norwegian Wood"
    ],
-   "hard": "Snow Country"
+   "hard": "Snow Country",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Journey to the West",
+    "Go Tell It on the Mountain",
+    "Jane Eyre",
+    "Swann’s Way",
+    "The Hobbit",
+    "Oliver Twist",
+    "Gulliver’s Travels",
+    "The Catcher in the Rye",
+    "Medea",
+    "We",
+    "Lord of the Flies",
+    "Their Eyes Were Watching God"
+   ]
   },
   {
    "date": "2028-05-05",
@@ -23389,7 +25165,23 @@
     "girl",
     "friend"
    ],
-   "hard": "girl"
+   "hard": "girl",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Wasser",
+    "zehn",
+    "glücklich",
+    "heute",
+    "Schule",
+    "vier",
+    "morgen",
+    "Frau",
+    "rot",
+    "groß",
+    "zwei",
+    "Stadt"
+   ]
   },
   {
    "date": "2028-05-10",
@@ -23609,7 +25401,23 @@
     "Swann’s Way",
     "The Metamorphosis"
    ],
-   "hard": "Swann’s Way"
+   "hard": "Swann’s Way",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Fahrenheit 451",
+    "Peter Pan",
+    "Les Misérables",
+    "Their Eyes Were Watching God",
+    "The God of Small Things",
+    "Native Son",
+    "Beloved",
+    "The Sound and the Fury",
+    "The Leopard",
+    "Nausea",
+    "King Solomon’s Mines",
+    "Naked Lunch"
+   ]
   },
   {
    "date": "2028-05-15",
@@ -23829,7 +25637,23 @@
     "Moche",
     "Maya civilization"
    ],
-   "hard": "Moche"
+   "hard": "Moche",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Pakistan",
+    "India",
+    "China",
+    "Mexico",
+    "Turkey",
+    "Greece",
+    "United States",
+    "Lebanon",
+    "Ethiopia",
+    "Indonesia",
+    "Cambodia",
+    "Tunisia"
+   ]
   },
   {
    "date": "2028-05-20",
@@ -24049,7 +25873,23 @@
     "Antigone",
     "The Aeneid"
    ],
-   "hard": "Antigone"
+   "hard": "Antigone",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Dead Souls",
+    "Journey to the West",
+    "Little Women",
+    "The Castle of Otranto",
+    "Hopscotch",
+    "Romeo and Juliet",
+    "Native Son",
+    "The Jungle Book",
+    "Peter Pan",
+    "The Raven",
+    "Kokoro",
+    "The Grapes of Wrath"
+   ]
   },
   {
    "date": "2028-05-25",
@@ -24181,7 +26021,23 @@
     "Himeji Castle",
     "Forbidden City"
    ],
-   "hard": "Himeji Castle"
+   "hard": "Himeji Castle",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Peru",
+    "Germany",
+    "United Kingdom",
+    "India",
+    "Mexico",
+    "Spain",
+    "France",
+    "Cambodia",
+    "United Arab Emirates",
+    "Canada",
+    "Australia",
+    "Indonesia"
+   ]
   },
   {
    "date": "2028-05-28",
@@ -24357,7 +26213,23 @@
     "In the Mood for Love",
     "Crouching Tiger, Hidden Dragon"
    ],
-   "hard": "In the Mood for Love"
+   "hard": "In the Mood for Love",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Breaking the Waves",
+    "Suspiria",
+    "Jaws",
+    "Do the Right Thing",
+    "Ugetsu",
+    "Goodfellas",
+    "Belle de Jour",
+    "Aguirre, the Wrath of God",
+    "Pulp Fiction",
+    "Touki Bouki",
+    "Tokyo Story",
+    "Halloween"
+   ]
   },
   {
    "date": "2028-06-01",
@@ -24621,7 +26493,23 @@
     "Table Mountain",
     "Uluru"
    ],
-   "hard": "Table Mountain"
+   "hard": "Table Mountain",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Indonesia",
+    "Mexico",
+    "Germany",
+    "Peru",
+    "Spain",
+    "Brazil",
+    "Japan",
+    "France",
+    "India",
+    "China",
+    "Italy",
+    "New Zealand"
+   ]
   },
   {
    "date": "2028-06-07",
@@ -24885,7 +26773,23 @@
     "Michigan",
     "Wisconsin"
    ],
-   "hard": "Michigan"
+   "hard": "Michigan",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Carson City",
+    "Montpelier",
+    "Montgomery",
+    "Salem",
+    "Des Moines",
+    "Boston",
+    "Saint Paul",
+    "Juneau",
+    "Helena",
+    "Little Rock",
+    "Columbus",
+    "Jackson"
+   ]
   },
   {
    "date": "2028-06-13",
@@ -25017,7 +26921,23 @@
     "Warren G. Harding",
     "Herbert Hoover"
    ],
-   "hard": "Warren G. Harding"
+   "hard": "Warren G. Harding",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "John Quincy Adams (1825–1829)",
+    "John F. Kennedy (1961–1963)",
+    "George W. Bush (2001–2009)",
+    "Jimmy Carter (1977–1981)",
+    "William Henry Harrison (1841)",
+    "William McKinley (1897–1901)",
+    "Abraham Lincoln (1861–1865)",
+    "James A. Garfield (1881)",
+    "James Buchanan (1857–1861)",
+    "Millard Fillmore (1850–1853)",
+    "George Washington (1789–1797)",
+    "Theodore Roosevelt (1901–1909)"
+   ]
   },
   {
    "date": "2028-06-16",
@@ -25149,7 +27069,23 @@
     "Basin",
     "Canyon"
    ],
-   "hard": "Basin"
+   "hard": "Basin",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Plateau",
+    "Strait",
+    "Indian Ocean",
+    "Tributary",
+    "Mediterranean Sea",
+    "Archipelago",
+    "Caribbean Sea",
+    "Arctic Ocean",
+    "Cape",
+    "North America",
+    "Reef",
+    "Atlantic Ocean"
+   ]
   },
   {
    "date": "2028-06-19",
@@ -25325,7 +27261,23 @@
     "Ethiopia",
     "Kenya"
    ],
-   "hard": "Ethiopia"
+   "hard": "Ethiopia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Washington, D.C.",
+    "Manila",
+    "Athens",
+    "Hanoi",
+    "Buenos Aires",
+    "New Delhi",
+    "Madrid",
+    "Tehran",
+    "Reykjavík",
+    "Pyongyang",
+    "Moscow",
+    "Lima"
+   ]
   },
   {
    "date": "2028-06-23",
@@ -25589,7 +27541,23 @@
     "Latvia",
     "Austria"
    ],
-   "hard": "Latvia"
+   "hard": "Latvia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Côte d’Ivoire",
+    "Bosnia and Herzegovina",
+    "Luxembourg",
+    "Lebanon",
+    "Israel",
+    "Barbados",
+    "Lithuania",
+    "Suriname",
+    "Niger",
+    "Moldova",
+    "Slovakia",
+    "Papua New Guinea"
+   ]
   },
   {
    "date": "2028-06-29",
@@ -25853,7 +27821,23 @@
     "Mercury",
     "Meitnerium"
    ],
-   "hard": "Mercury"
+   "hard": "Mercury",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Sulfur",
+    "Holmium",
+    "Tantalum",
+    "Lead",
+    "Argon",
+    "Antimony",
+    "Nobelium",
+    "Lawrencium",
+    "Neptunium",
+    "Tungsten",
+    "Osmium",
+    "Fermium"
+   ]
   },
   {
    "date": "2028-07-05",
@@ -26073,7 +28057,23 @@
     "Eritrea",
     "Mozambique"
    ],
-   "hard": "Eritrea"
+   "hard": "Eritrea",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Costa Rica",
+    "Micronesia",
+    "Belgium",
+    "Kyrgyzstan",
+    "Nepal",
+    "Finland",
+    "Tanzania",
+    "Slovenia",
+    "Azerbaijan",
+    "Somalia",
+    "Equatorial Guinea",
+    "Jordan"
+   ]
   },
   {
    "date": "2028-07-10",
@@ -26337,7 +28337,23 @@
     "Lead",
     "Promethium"
    ],
-   "hard": "Lead"
+   "hard": "Lead",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Nitrogen",
+    "Titanium",
+    "Erbium",
+    "Sulfur",
+    "Holmium",
+    "Gold",
+    "Fluorine",
+    "Roentgenium",
+    "Iridium",
+    "Rubidium",
+    "Nickel",
+    "Niobium"
+   ]
   },
   {
    "date": "2028-07-16",
@@ -26469,7 +28485,23 @@
     "The Castle of Otranto",
     "The Picture of Dorian Gray"
    ],
-   "hard": "The Castle of Otranto"
+   "hard": "The Castle of Otranto",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Native Son",
+    "The Second Sex",
+    "Middlemarch",
+    "Robinson Crusoe",
+    "Pippi Longstocking",
+    "Inferno",
+    "Pride and Prejudice",
+    "Antigone",
+    "Swann’s Way",
+    "Crime and Punishment",
+    "The Count of Monte Cristo",
+    "The Old Man and the Sea"
+   ]
   },
   {
    "date": "2028-07-19",
@@ -26645,7 +28677,23 @@
     "Switzerland",
     "Austria"
    ],
-   "hard": "Switzerland"
+   "hard": "Switzerland",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Buenos Aires",
+    "Washington, D.C.",
+    "Astana",
+    "Baghdad",
+    "Budapest",
+    "Addis Ababa",
+    "Ottawa",
+    "Dhaka",
+    "Prague",
+    "Hanoi",
+    "Kyiv",
+    "Jakarta"
+   ]
   },
   {
    "date": "2028-07-23",
@@ -26777,7 +28825,23 @@
     "North Dakota",
     "Kansas"
    ],
-   "hard": "North Dakota"
+   "hard": "North Dakota",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Springfield",
+    "Indianapolis",
+    "Lansing",
+    "Columbus",
+    "Tallahassee",
+    "Montgomery",
+    "Denver",
+    "Austin",
+    "Nashville",
+    "Cheyenne",
+    "Boston",
+    "Atlanta"
+   ]
   },
   {
    "date": "2028-07-26",
@@ -26997,7 +29061,23 @@
     "yellow",
     "red"
    ],
-   "hard": "yellow"
+   "hard": "yellow",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "nove",
+    "frio",
+    "sete",
+    "seis",
+    "azul",
+    "sim",
+    "carro",
+    "mulher",
+    "cidade",
+    "oito",
+    "feliz",
+    "noite"
+   ]
   },
   {
    "date": "2028-07-31",
@@ -27173,7 +29253,23 @@
     "girl",
     "woman"
    ],
-   "hard": "girl"
+   "hard": "girl",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "au revoir",
+    "aujourd’hui",
+    "jaune",
+    "chaud",
+    "neuf",
+    "école",
+    "bleu",
+    "soleil",
+    "froid",
+    "homme",
+    "noir",
+    "merci"
+   ]
   },
   {
    "date": "2028-08-04",
@@ -27393,7 +29489,23 @@
     "nine",
     "five"
    ],
-   "hard": "nine"
+   "hard": "nine",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "hot",
+    "happy",
+    "big",
+    "dog",
+    "yes",
+    "yellow",
+    "water",
+    "please",
+    "food",
+    "day",
+    "seven",
+    "friend"
+   ]
   },
   {
    "date": "2028-08-09",
@@ -27657,7 +29769,23 @@
     "Andrew Johnson",
     "Ulysses S. Grant"
    ],
-   "hard": "Andrew Johnson"
+   "hard": "Andrew Johnson",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Franklin Pierce (1853–1857)",
+    "Theodore Roosevelt (1901–1909)",
+    "Thomas Jefferson (1801–1809)",
+    "James Madison (1809–1817)",
+    "Harry S. Truman (1945–1953)",
+    "John Tyler (1841–1845)",
+    "Grover Cleveland (1885–1889)",
+    "George H. W. Bush (1989–1993)",
+    "Lyndon B. Johnson (1963–1969)",
+    "John F. Kennedy (1961–1963)",
+    "Richard Nixon (1969–1974)",
+    "Ronald Reagan (1981–1989)"
+   ]
   },
   {
    "date": "2028-08-15",
@@ -27877,7 +30005,23 @@
     "school",
     "house"
    ],
-   "hard": "school"
+   "hard": "school",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "goodbye",
+    "eight",
+    "blue",
+    "green",
+    "big",
+    "please",
+    "black",
+    "five",
+    "love",
+    "sad",
+    "happy",
+    "four"
+   ]
   },
   {
    "date": "2028-08-20",
@@ -28009,7 +30153,23 @@
     "Copper",
     "Cobalt"
    ],
-   "hard": "Copper"
+   "hard": "Copper",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Zinc",
+    "Chromium",
+    "Phosphorus",
+    "Praseodymium",
+    "Thorium",
+    "Ytterbium",
+    "Tin",
+    "Dubnium",
+    "Iodine",
+    "Antimony",
+    "Cesium",
+    "Hydrogen"
+   ]
   },
   {
    "date": "2028-08-23",
@@ -28229,7 +30389,23 @@
     "Canada",
     "United States"
    ],
-   "hard": "Canada"
+   "hard": "Canada",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Lima",
+    "Dhaka",
+    "Bogotá",
+    "Canberra",
+    "Paris",
+    "Prague",
+    "Copenhagen",
+    "Dublin",
+    "Rabat",
+    "Beijing",
+    "Jakarta",
+    "Brasília"
+   ]
   },
   {
    "date": "2028-08-28",
@@ -28361,7 +30537,23 @@
     "Au Hasard Balthazar",
     "Belle de Jour"
    ],
-   "hard": "Au Hasard Balthazar"
+   "hard": "Au Hasard Balthazar",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "The 400 Blows",
+    "Lawrence of Arabia",
+    "Casablanca",
+    "Aguirre, the Wrath of God",
+    "Stalker",
+    "Rome, Open City",
+    "Burning",
+    "Do the Right Thing",
+    "Oldboy",
+    "The Night of the Hunter",
+    "Goodfellas",
+    "The Cabinet of Dr. Caligari"
+   ]
   },
   {
    "date": "2028-08-31",
@@ -28493,7 +30685,23 @@
     "Zapotec",
     "Maya civilization"
    ],
-   "hard": "Zapotec"
+   "hard": "Zapotec",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Iraq",
+    "Ethiopia",
+    "Zimbabwe",
+    "Turkey",
+    "Indonesia",
+    "Greece",
+    "Iran",
+    "Peru",
+    "Cambodia",
+    "United States",
+    "Egypt",
+    "Sudan"
+   ]
   },
   {
    "date": "2028-09-03",
@@ -28625,7 +30833,23 @@
     "Malaysia",
     "Philippines"
    ],
-   "hard": "Malaysia"
+   "hard": "Malaysia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Cairo",
+    "Berlin",
+    "Reykjavík",
+    "Dublin",
+    "Abuja",
+    "Madrid",
+    "Tehran",
+    "Stockholm",
+    "Warsaw",
+    "Astana",
+    "Moscow",
+    "Pretoria"
+   ]
   },
   {
    "date": "2028-09-06",
@@ -28801,7 +31025,23 @@
     "Potassium",
     "Protactinium"
    ],
-   "hard": "Potassium"
+   "hard": "Potassium",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Gold",
+    "Neodymium",
+    "Uranium",
+    "Lanthanum",
+    "Curium",
+    "Argon",
+    "Radon",
+    "Beryllium",
+    "Iodine",
+    "Sulfur",
+    "Neptunium",
+    "Zinc"
+   ]
   },
   {
    "date": "2028-09-10",
@@ -28977,7 +31217,23 @@
     "Arkansas",
     "Alabama"
    ],
-   "hard": "Arkansas"
+   "hard": "Arkansas",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Washington",
+    "Arizona",
+    "Oklahoma",
+    "Florida",
+    "Maine",
+    "Georgia",
+    "Wyoming",
+    "Mississippi",
+    "Ohio",
+    "Indiana",
+    "Rhode Island",
+    "Nebraska"
+   ]
   },
   {
    "date": "2028-09-14",
@@ -29109,7 +31365,23 @@
     "Plateau",
     "Dune"
    ],
-   "hard": "Plateau"
+   "hard": "Plateau",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Strait",
+    "Mountain",
+    "Black Sea",
+    "Mediterranean Sea",
+    "Indian Ocean",
+    "Basin",
+    "Asia",
+    "Gulf",
+    "Red Sea",
+    "Valley",
+    "Cape",
+    "Antarctica"
+   ]
   },
   {
    "date": "2028-09-17",
@@ -29241,7 +31513,23 @@
     "Wings of Desire",
     "Aguirre, the Wrath of God"
    ],
-   "hard": "Wings of Desire"
+   "hard": "Wings of Desire",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "City of God",
+    "It’s a Wonderful Life",
+    "Battleship Potemkin",
+    "Alien",
+    "Cinema Paradiso",
+    "Cléo from 5 to 7",
+    "Stalker",
+    "Roma",
+    "Lost in Translation",
+    "Synecdoche, New York",
+    "Chinatown",
+    "Au Hasard Balthazar"
+   ]
   },
   {
    "date": "2028-09-20",
@@ -29505,7 +31793,23 @@
     "Fjord",
     "Gulf"
    ],
-   "hard": "Fjord"
+   "hard": "Fjord",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Estuary",
+    "Caribbean Sea",
+    "Black Sea",
+    "Bay",
+    "Glacier",
+    "Peninsula",
+    "North America",
+    "Atlantic Ocean",
+    "Antarctica",
+    "Cape",
+    "Basin",
+    "Delta"
+   ]
   },
   {
    "date": "2028-09-26",
@@ -29725,7 +32029,23 @@
     "Etruscans",
     "Phoenicians"
    ],
-   "hard": "Etruscans"
+   "hard": "Etruscans",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Iran",
+    "Sudan",
+    "Peru",
+    "Indonesia",
+    "Egypt",
+    "Greece",
+    "India",
+    "Zimbabwe",
+    "United States",
+    "Ethiopia",
+    "Turkey",
+    "Pakistan"
+   ]
   },
   {
    "date": "2028-10-01",
@@ -29901,7 +32221,23 @@
     "Wyoming",
     "New Mexico"
    ],
-   "hard": "Wyoming"
+   "hard": "Wyoming",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Sacramento",
+    "Harrisburg",
+    "Trenton",
+    "Topeka",
+    "Little Rock",
+    "Olympia",
+    "Helena",
+    "Columbus",
+    "Lansing",
+    "Montgomery",
+    "Salem",
+    "Lincoln"
+   ]
   },
   {
    "date": "2028-10-05",
@@ -30121,7 +32457,23 @@
     "Millard Fillmore",
     "James Buchanan"
    ],
-   "hard": "Millard Fillmore"
+   "hard": "Millard Fillmore",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Zachary Taylor (1849–1850)",
+    "James Monroe (1817–1825)",
+    "Lyndon B. Johnson (1963–1969)",
+    "Franklin D. Roosevelt (1933–1945)",
+    "John Adams (1797–1801)",
+    "Franklin Pierce (1853–1857)",
+    "Jimmy Carter (1977–1981)",
+    "Gerald Ford (1974–1977)",
+    "Ronald Reagan (1981–1989)",
+    "Warren G. Harding (1921–1923)",
+    "Chester A. Arthur (1881–1885)",
+    "George Washington (1789–1797)"
+   ]
   },
   {
    "date": "2028-10-10",
@@ -30385,7 +32737,23 @@
     "Sodium",
     "Neptunium"
    ],
-   "hard": "Sodium"
+   "hard": "Sodium",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Flerovium",
+    "Actinium",
+    "Oganesson",
+    "Technetium",
+    "Palladium",
+    "Erbium",
+    "Gadolinium",
+    "Argon",
+    "Dubnium",
+    "Platinum",
+    "Cesium",
+    "Strontium"
+   ]
   },
   {
    "date": "2028-10-16",
@@ -30605,7 +32973,23 @@
     "Iowa",
     "Indiana"
    ],
-   "hard": "Iowa"
+   "hard": "Iowa",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Delaware",
+    "Kansas",
+    "Nevada",
+    "Arizona",
+    "Idaho",
+    "New Jersey",
+    "Alaska",
+    "Virginia",
+    "Oklahoma",
+    "Florida",
+    "California",
+    "North Carolina"
+   ]
   },
   {
    "date": "2028-10-21",
@@ -30825,7 +33209,23 @@
     "tomorrow",
     "night"
    ],
-   "hard": "tomorrow"
+   "hard": "tomorrow",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "cinq",
+    "sept",
+    "fille",
+    "s’il vous plaît",
+    "jaune",
+    "rouge",
+    "au revoir",
+    "jour",
+    "soleil",
+    "heureux",
+    "trois",
+    "aujourd’hui"
+   ]
   },
   {
    "date": "2028-10-26",
@@ -31001,7 +33401,23 @@
     "Toltec",
     "Maya civilization"
    ],
-   "hard": "Toltec"
+   "hard": "Toltec",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Iraq",
+    "Pakistan",
+    "Lebanon",
+    "Zimbabwe",
+    "Cambodia",
+    "Italy",
+    "India",
+    "Mali",
+    "Greece",
+    "Indonesia",
+    "Sudan",
+    "Tunisia"
+   ]
   },
   {
    "date": "2028-10-30",
@@ -31265,7 +33681,23 @@
     "Oregon",
     "California"
    ],
-   "hard": "Oregon"
+   "hard": "Oregon",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Baton Rouge",
+    "Saint Paul",
+    "Cheyenne",
+    "Juneau",
+    "Tallahassee",
+    "Jefferson City",
+    "Topeka",
+    "Richmond",
+    "Nashville",
+    "Madison",
+    "Concord",
+    "Frankfort"
+   ]
   },
   {
    "date": "2028-11-05",
@@ -31485,7 +33917,23 @@
     "nine",
     "four"
    ],
-   "hard": "nine"
+   "hard": "nine",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "black",
+    "food",
+    "six",
+    "no",
+    "sad",
+    "girl",
+    "love",
+    "ten",
+    "big",
+    "hot",
+    "man",
+    "moon"
+   ]
   },
   {
    "date": "2028-11-10",
@@ -31705,7 +34153,23 @@
     "Black Sea",
     "Caribbean Sea"
    ],
-   "hard": "Black Sea"
+   "hard": "Black Sea",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Gulf",
+    "Arctic Ocean",
+    "Basin",
+    "Asia",
+    "Bay",
+    "Africa",
+    "Tributary",
+    "Peninsula",
+    "Canyon",
+    "North America",
+    "Glacier",
+    "South America"
+   ]
   },
   {
    "date": "2028-11-15",
@@ -31837,7 +34301,23 @@
     "Turkmenistan",
     "Algeria"
    ],
-   "hard": "Turkmenistan"
+   "hard": "Turkmenistan",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Pakistan",
+    "Qatar",
+    "Albania",
+    "Syria",
+    "Liberia",
+    "Vatican City",
+    "Singapore",
+    "Italy",
+    "Guinea",
+    "Slovakia",
+    "Yemen",
+    "Vietnam"
+   ]
   },
   {
    "date": "2028-11-18",
@@ -32057,7 +34537,23 @@
     "Their Eyes Were Watching God",
     "Invisible Man"
    ],
-   "hard": "Their Eyes Were Watching God"
+   "hard": "Their Eyes Were Watching God",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Half of a Yellow Sun",
+    "Journey to the West",
+    "Antigone",
+    "Hunger",
+    "The Great Gatsby",
+    "The Hobbit",
+    "Frankenstein",
+    "The Aeneid",
+    "Robinson Crusoe",
+    "Wuthering Heights",
+    "Treasure Island",
+    "Don Quixote"
+   ]
   },
   {
    "date": "2028-11-23",
@@ -32189,7 +34685,23 @@
     "Chester A. Arthur",
     "Grover Cleveland"
    ],
-   "hard": "Chester A. Arthur"
+   "hard": "Chester A. Arthur",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "William Henry Harrison (1841)",
+    "Benjamin Harrison (1889–1893)",
+    "John Adams (1797–1801)",
+    "Martin Van Buren (1837–1841)",
+    "William McKinley (1897–1901)",
+    "Donald Trump (2017–2021)",
+    "James Madison (1809–1817)",
+    "James Buchanan (1857–1861)",
+    "Millard Fillmore (1850–1853)",
+    "Bill Clinton (1993–2001)",
+    "Harry S. Truman (1945–1953)",
+    "Jimmy Carter (1977–1981)"
+   ]
   },
   {
    "date": "2028-11-26",
@@ -32321,7 +34833,23 @@
     "Minnesota",
     "Michigan"
    ],
-   "hard": "Minnesota"
+   "hard": "Minnesota",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "Connecticut",
+    "Montana",
+    "Kansas",
+    "Nevada",
+    "Florida",
+    "North Dakota",
+    "Oklahoma",
+    "New Hampshire",
+    "South Carolina",
+    "West Virginia",
+    "Idaho",
+    "South Dakota"
+   ]
   },
   {
    "date": "2028-11-29",
@@ -32541,7 +35069,23 @@
     "hot",
     "small"
    ],
-   "hard": "hot"
+   "hard": "hot",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "escola",
+    "preto",
+    "gato",
+    "feliz",
+    "lua",
+    "azul",
+    "vermelho",
+    "não",
+    "frio",
+    "sim",
+    "hoje",
+    "nove"
+   ]
   },
   {
    "date": "2028-12-04",
@@ -32761,7 +35305,23 @@
     "Kokoro",
     "Norwegian Wood"
    ],
-   "hard": "Kokoro"
+   "hard": "Kokoro",
+   "play": "stack",
+   "reversed": true,
+   "decoys": [
+    "On the Road",
+    "Pride and Prejudice",
+    "Snow Country",
+    "Peter Pan",
+    "Go Tell It on the Mountain",
+    "The Old Man and the Sea",
+    "Don Quixote",
+    "We",
+    "The Aeneid",
+    "One Hundred Years of Solitude",
+    "Ulysses",
+    "To Kill a Mockingbird"
+   ]
   },
   {
    "date": "2028-12-09",
@@ -33025,7 +35585,23 @@
     "Malaysia",
     "Thailand"
    ],
-   "hard": "Malaysia"
+   "hard": "Malaysia",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "London",
+    "Bogotá",
+    "New Delhi",
+    "Rome",
+    "Budapest",
+    "Bern",
+    "Ottawa",
+    "Athens",
+    "Lisbon",
+    "Beijing",
+    "Seoul",
+    "Mexico City"
+   ]
   },
   {
    "date": "2028-12-15",
@@ -33289,7 +35865,23 @@
     "Estuary",
     "Delta"
    ],
-   "hard": "Estuary"
+   "hard": "Estuary",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Fjord",
+    "South America",
+    "Mountain",
+    "Glacier",
+    "Antarctica",
+    "Tributary",
+    "Basin",
+    "Black Sea",
+    "North America",
+    "Pacific Ocean",
+    "Cape",
+    "Reef"
+   ]
   },
   {
    "date": "2028-12-21",
@@ -33465,7 +36057,23 @@
     "Switzerland",
     "Netherlands"
    ],
-   "hard": "Switzerland"
+   "hard": "Switzerland",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "London",
+    "Havana",
+    "Manila",
+    "Copenhagen",
+    "Jakarta",
+    "Beijing",
+    "Budapest",
+    "Tehran",
+    "Dublin",
+    "Rome",
+    "Buenos Aires",
+    "Bangkok"
+   ]
   },
   {
    "date": "2028-12-25",
@@ -33597,7 +36205,23 @@
     "Guinea-Bissau",
     "Senegal"
    ],
-   "hard": "Guinea-Bissau"
+   "hard": "Guinea-Bissau",
+   "play": "stack",
+   "reversed": false,
+   "decoys": [
+    "Ukraine",
+    "Jamaica",
+    "Kyrgyzstan",
+    "Suriname",
+    "Yemen",
+    "Papua New Guinea",
+    "New Zealand",
+    "Fiji",
+    "Qatar",
+    "South Korea",
+    "Bahamas",
+    "Zimbabwe"
+   ]
   },
   {
    "date": "2028-12-28",

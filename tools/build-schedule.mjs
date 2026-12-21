@@ -55,9 +55,24 @@ const PRINT = Number(arg('print', 10));
  * before launch that means today, and after launch it means every live day. */
 const FREEZE = arg('freeze', '');
 /* Dates to play as a stack round instead of a matching board, comma
- * separated. An explicit list while the mode is being tried out; a rate and
- * a minimum gap can replace it once it has earned a place in the rotation. */
+ * separated. The preview days are named here one by one, because they were
+ * played and have to stay exactly as they were. */
 const STACK_DAYS = new Set(arg('stack', '').split(',').map(d => d.trim()).filter(Boolean));
+/* From this date on, stack days are picked by rule instead of by hand: each
+ * gap drawn from STACK_MIN..STACK_MAX inclusive.
+ *
+ * A fixed gap was the obvious thing and it is the one thing that does not
+ * work. Six and seven are coprime, so every-sixth-day walks the whole week
+ * and lands on each weekday equally -- but it is nameable: spot two stack
+ * days and you have them all, forever. A per-day coin flip with a "never
+ * twice running" guard has the opposite fault, clustering and then leaving
+ * a fortnight empty. A bounded random gap is the one shape that is neither
+ * predictable nor lumpy: at 3-6 it comes round every four and a half days,
+ * the next one is a one-in-four guess, no week in two years is empty, and
+ * only twice does a week carry three. */
+const STACK_FROM = arg('stackfrom', '');
+const STACK_MIN = Number(arg('stackmin', 3));
+const STACK_MAX = Number(arg('stackmax', 6));
 const dryRun = process.argv.includes('--dry-run');
 
 const GEN = resolve(repoRoot, 'app/generators.js');
@@ -385,6 +400,42 @@ function buildPuzzle(deckId, rnd, lastUsed, dayIndex, pairLastUsed, flavorLastUs
   return null;
 }
 
+/* Each gap is seeded on the stack day it runs from, so the run is a chain
+ * anchored to the last preview day rather than to a position in the list --
+ * rebuilding, or extending the schedule, leaves every live day where it was.
+ * The chain starts at the last hand-named stack day before STACK_FROM, so
+ * the first live one is a proper gap after the last preview one and not an
+ * accident of the calendar. */
+function cadenceStackDays() {
+  const out = new Set();
+  if (!STACK_FROM) return out;
+  if (!(Number.isInteger(STACK_MIN) && Number.isInteger(STACK_MAX) && STACK_MIN >= 1 && STACK_MAX >= STACK_MIN)) {
+    throw new Error(`--stackmin/--stackmax must be whole numbers with min <= max (got ${STACK_MIN}..${STACK_MAX})`);
+  }
+  const begin = new Date(START + 'T00:00:00Z');
+  const dates = [];
+  for (let i = 0; i < DAYS; i++) dates.push(new Date(begin.getTime() + i * 86400000).toISOString().slice(0, 10));
+
+  const fromIdx = dates.indexOf(STACK_FROM);
+  if (fromIdx < 0) throw new Error(`--stackfrom=${STACK_FROM} is outside the schedule`);
+
+  let at = fromIdx - 1;
+  for (let k = 0; k < fromIdx; k++) if (STACK_DAYS.has(dates[k])) at = k;
+  if (at < 0) at = 0;
+
+  const span = STACK_MAX - STACK_MIN + 1;
+  for (;;) {
+    const rnd = mulberry32(seedFor('matchdle-cadence:' + dates[at]));
+    at += STACK_MIN + Math.floor(rnd() * span);
+    if (at >= dates.length) break;
+    out.add(dates[at]);
+  }
+  return out;
+}
+
+/* Hand-named preview days, then everything the rule picks from STACK_FROM on. */
+const PLAY_STACK = new Set([...STACK_DAYS, ...cadenceStackDays()]);
+
 /* ---------- walk the calendar ---------- */
 
 /* Deck choice is random, not a fixed weekly rotation -- but a deck may not
@@ -430,7 +481,7 @@ for (let i = 0; i < DAYS; i++) {
      * is where this mode gets tried first. */
     const { play, reversed, decoys, ...rest } = keep;
     schedule.push({ ...rest,
-      ...(STACK_DAYS.has(date) ? stackFor(date, keep.deck, keep.pairs.map(pp => byKey[pp.key])) : {}) });
+      ...(PLAY_STACK.has(date) ? stackFor(date, keep.deck, keep.pairs.map(pp => byKey[pp.key])) : {}) });
     continue;
   }
 
@@ -468,7 +519,7 @@ for (let i = 0; i < DAYS; i++) {
     pairs: puzzle.cards.map(c => ({ key: c.key, q: c.q, a: c.a, tier: c.tier })),
     contenders: puzzle.contenders.map(c => c.key),
     hard: puzzle.contenders[0].key,
-    ...(STACK_DAYS.has(date) ? stackFor(date, puzzle.deck, puzzle.cards) : {}),
+    ...(PLAY_STACK.has(date) ? stackFor(date, puzzle.deck, puzzle.cards) : {}),
   });
 }
 

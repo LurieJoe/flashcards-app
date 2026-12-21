@@ -487,3 +487,76 @@ test('every pair carries a plain subject in its key', () => {
   }
   assert.deepEqual(bad.slice(0, 5), [], `${bad.length} pairs cannot head a fun fact`);
 });
+
+/* ---------- the build arguments ----------
+ *
+ * These are the thing that keeps getting lost, and losing one never throws.
+ * Rebuild without --start/--days and the generator quietly falls back to its
+ * defaults and writes a shorter schedule starting somewhere else. Rebuild
+ * without --stackfrom and every live day turns back into a board. Rebuild
+ * without --stack and the preview days lose the mode they were played in.
+ * Each of those is a silent, total change to what people get served, so the
+ * arguments live here as assertions rather than in someone's shell history.
+ *
+ *   node tools/build-schedule.mjs --start=2026-11-28 --days=765 \
+ *     --freeze=<the last day already played> \
+ *     --stack=2026-12-01,2026-12-14,2026-12-16,2026-12-19,2026-12-23,2026-12-28,2026-12-31 \
+ *     --stackfrom=2027-01-01 --stackmin=3 --stackmax=6
+ */
+const SPAN = { start: '2026-11-28', days: 765 };
+const PREVIEW_STACK = ['2026-12-01', '2026-12-14', '2026-12-16', '2026-12-19',
+                       '2026-12-23', '2026-12-28', '2026-12-31'];
+const STACK_MIN = 3;
+const STACK_MAX = 6;
+
+test('the schedule covers the span it was built for', () => {
+  assert.equal(data.start, SPAN.start, '--start was dropped from the rebuild');
+  assert.equal(data.days, SPAN.days, '--days was dropped from the rebuild');
+  assert.equal(sched.length, SPAN.days, 'the schedule is not as long as its own header says');
+  assert.equal(sched[0].date, SPAN.start);
+});
+
+test('the preview days are still played as stack rounds', () => {
+  /* They were played in that mode, and a frozen day does not keep it on its
+   * own -- the flag has to be asked for by name every rebuild. */
+  for (const date of PREVIEW_STACK) {
+    const day = sched.find(e => e.date === date);
+    assert.ok(day, `${date} is missing from the schedule`);
+    assert.equal(day.play, 'stack', `${date} was played as a stack round and is now a board`);
+    assert.ok(Array.isArray(day.decoys) && day.decoys.length >= 5,
+      `${date} is a stack day with too few decoys`);
+  }
+});
+
+test('live stack days come round every three to six days', () => {
+  const run = sched.filter(e => e.play === 'stack' && e.date >= PREVIEW_STACK[PREVIEW_STACK.length - 1]);
+  const live = sched.filter(e => e.date >= LAUNCH);
+  const after = run.filter(e => e.date >= LAUNCH);
+  assert.ok(after.length > 0, 'no live day is played as a stack round -- --stackfrom was dropped');
+
+  const at = Object.fromEntries(sched.map((e, i) => [e.date, i]));
+  const gaps = run.slice(1).map((e, k) => at[e.date] - at[run[k].date]);
+  const bad = run.slice(1)
+    .map((e, k) => ({ date: e.date, gap: gaps[k] }))
+    .filter(g => g.gap < STACK_MIN || g.gap > STACK_MAX);
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} stack days fall outside a ${STACK_MIN}-${STACK_MAX} day gap`);
+
+  /* A fixed gap would satisfy the range and defeat the point, so check the
+   * spread is actually being used and the rate landed where it was aimed. */
+  assert.ok(new Set(gaps).size >= 3, `gaps only ever ${[...new Set(gaps)].join(', ')} -- the draw is not random`);
+  const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+  assert.ok(mean > 4 && mean < 5, `mean gap ${mean.toFixed(2)} is outside the band 3-6 should produce`);
+
+  const share = after.length / live.length;
+  assert.ok(share > 0.18 && share < 0.27,
+    `${(share * 100).toFixed(1)}% of live days are stack rounds, which is outside the band 3-6 should produce`);
+});
+
+test('launch day is a matching board', () => {
+  /* The most-visited day of the year, and the board is the mode a new player
+   * should meet first. Nothing in the cadence enforces this -- it falls out
+   * of where the chain starts -- so it is asserted rather than assumed. */
+  const day = sched.find(e => e.date === LAUNCH);
+  assert.ok(day, 'launch day is missing from the schedule');
+  assert.notEqual(day.play, 'stack', 'launch day is a stack round');
+});
