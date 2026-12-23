@@ -715,6 +715,30 @@
     window.MDStats = { open: openStats };
   }
 
+  /* The score, for the result card and the share alike.
+   *
+   * A win is how many passes it took, which is how every daily game of this
+   * shape reads. A loss used to be a bare X, and that threw away the thing a
+   * loser most wants to know.
+   *
+   * Three weeks of preview made the case: every loss in the period finished
+   * on three or four of the five, never fewer, and all of them displayed
+   * identically. The grid carried the count on its last row and the number
+   * did not. Losses also cluster on stack days, which from January come
+   * round every four or five days instead of once a fortnight, so the bare X
+   * was about to get commoner rather than rarer.
+   *
+   * Wins are left alone. They already spread -- a mean of about one and a
+   * half passes across the same period -- and counting answers instead would
+   * collapse every one of them onto five of five. */
+  function scoreText() {
+    if (state.locked.size === 5) return `${state.rounds.length}/${TRIES}`;
+    /* Non-breaking spaces inside the count: on a phone the line is deck,
+     * day, score, and the count lands at the end, so an ordinary space left
+     * a stray "5" wrapped onto a line of its own. */
+    return `X/${TRIES} \u00b7 ${state.locked.size}\u00a0of\u00a05`;
+  }
+
   function shareGrid() {
     const pal = palette();
     return state.rounds.map(total => pal.got.repeat(total) + pal.missed.repeat(5 - total)).join('\n');
@@ -724,7 +748,7 @@
    * piece is to Matchdle what the globe is to Mapdle -- it makes a pasted
    * result recognizable before anyone reads a word of it. */
   function shareText() {
-    const score = state.locked.size === 5 ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
+    const score = scoreText();
     /* The turtle trails the line rather than leading it. Every platform
      * draws it facing left, so at the front of the line it faces away from
      * its own title; at the end it faces back into it. Mapdle leads with a
@@ -1430,7 +1454,7 @@
   }
 
   function finish(won) {
-    const score = won ? `${state.rounds.length}/${TRIES}` : `X/${TRIES}`;
+    const score = scoreText();
     resultEl.hidden = false;
     resultEl.replaceChildren();
 

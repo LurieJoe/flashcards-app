@@ -278,7 +278,8 @@ test('the shared text puts the turtle at the end of the title line', async () =>
     const lines = w.__copied[0].split('\n');
     /* title, deck, one row per try, url -- the grid grows with the tries used */
     assert.ok(lines.length >= 4, `share text has only ${lines.length} lines`);
-    assert.match(lines[0], /^Matchdle #12 {2}[0-3X]\/3 \u{1F422}$/u,
+    /* A win scores in passes; a loss adds how many were found. */
+    assert.match(lines[0], /^Matchdle #12 {2}(?:[123]\/3|X\/3 \u00b7 [0-5]\u00a0of\u00a05) \u{1F422}$/u,
       `title line is ${JSON.stringify(lines[0])}`);
     assert.ok(!lines[0].startsWith('\u{1F422}'), 'the turtle is back at the front');
     assert.ok(lines[1] && !/[\u{1F7E0}-\u{1F7EB}]/u.test(lines[1]), 'line 2 should be the deck');
@@ -1213,4 +1214,104 @@ test('no deck heads its fun fact with a question', async () => {
     } finally { done(); }
   }
   assert.ok(seen >= 12, `only ${seen} of ${firstDay.size} decks showed a fact to check`);
+});
+
+const BOARD_DAY = schedule.find(e => e.date >= '2026-12-20' && e.play !== 'stack').date;
+
+/* A loss says how close it came. A bare X read the same whether you had four
+ * of the five or none, and in three weeks of preview every loss landed on
+ * three or four -- so the one number people saw was the one that told them
+ * nothing.
+ *
+ * playOut cannot be used here: it rotates the pairing, and a rotation of
+ * zero is the correct pairing, so on some days it wins. These two lose on
+ * purpose, and at a chosen number so the count can be checked rather than
+ * just matched. */
+
+async function loseBoard(w) {
+  /* A non-zero cyclic shift of the right-hand tiles breaks the pairing the
+   * day happens to be laid out in, which is enough to lose; it is not a true
+   * derangement, so one link can still land and the count is not fixed. */
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (shown($(w, 'result'))) return;
+    const free = tiles(w).map((t, i) => ({ t, i })).filter(({ t }) => !t.classList.contains('md-locked'));
+    const lefts = free.filter(({ i }) => i % 2 === 0);
+    const rights = free.filter(({ i }) => i % 2 === 1);
+    const by = 1 + (attempt % Math.max(1, rights.length - 1));
+    const turned = rights.slice(by).concat(rights.slice(0, by));
+    lefts.forEach(({ t }, n) => { if (turned[n]) { t.click(); turned[n].t.click(); } });
+    if (!$(w, 'submit').disabled) $(w, 'submit').click();
+    await new Promise(r => setTimeout(r, 0));
+  }
+}
+
+/* Clears the first `keep` cards of the opening pass and misses the rest, then
+ * misses everything on the passes after, so the game ends on exactly `keep`. */
+async function loseStackWith(w, keep) {
+  w.MDStack.hurry();
+  let dealt = 0;
+  for (let tap = 0; tap < 40; tap++) {
+    if (shown($(w, 'result'))) return;
+    const between = w.document.querySelector('.md-between button');
+    if (between) { between.click(); await new Promise(r => setTimeout(r, 0)); continue; }
+    const answer = w.MDStack.answer();
+    if (answer === null) return;
+    const want = dealt < keep;
+    dealt++;
+    const rows = [...w.document.querySelectorAll('.md-row:not([disabled])')];
+    const hit = rows.find(r => (rowLabel(r) === answer) === want) || rows[0];
+    hit.click();
+    await new Promise(r => setTimeout(r, 0));
+  }
+}
+
+test('a loss says how many were found', async () => {
+  const { w, done } = await boot({ date: BOARD_DAY, search: '?preview' });
+  try {
+    await loseBoard(w);
+    assert.ok(shown($(w, 'result')), 'expected to reach the result card');
+    const card = $(w, 'result').textContent;
+    /* The spaces in the count are non-breaking, deliberately -- see scoreText. */
+    assert.match(card, /X\/3 · [0-3]\u00a0of\u00a05/, `a loss should say how many were found: ${card.slice(0, 140)}`);
+    const found = /X\/3 · ([0-3])\u00a0of\u00a05/.exec(card)[1];
+
+    /* And the share carries it too -- one helper feeds both, and this is what
+     * holds them together if that ever stops being true. */
+    [...w.document.querySelectorAll('button')].find(b => b.textContent === 'Share result').click();
+    await new Promise(r => setTimeout(r, 0));
+    assert.equal(w.__copied.length, 1, 'share copied nothing');
+    assert.match(w.__copied[0].split('\n')[0], new RegExp(`X/3 \u00b7 ${found}\u00a0of\u00a05`),
+      `share title is ${JSON.stringify(w.__copied[0].split('\n')[0])}`);
+    /* Four of five cannot happen on a board: match four pairs and the last
+     * two tiles are forced. Only a stack round can end there. */
+    assert.doesNotMatch(card, /X\/3 · [45]\u00a0of\u00a05/, 'a board loss cannot have found four');
+  } finally { done(); }
+});
+
+test('a win is still counted in passes, not answers', async () => {
+  /* Wins spread across one, two and three; counting answers instead would
+   * put every winner on the same number. */
+  const { w, done } = await boot({ date: BOARD_DAY, search: '?preview' });
+  try {
+    await playOut(w);
+    const card = $(w, 'result').textContent;
+    if (/Oops/.test(card)) return;          // playOut lost today; the test above covers that
+    assert.match(card, /· [123]\/3/, `a win should score in passes: ${card.slice(0, 140)}`);
+    assert.doesNotMatch(card, /\u00a0of\u00a05/, 'a win should not carry a found count');
+  } finally { done(); }
+});
+
+test('the found count agrees with the last row of the share grid', async () => {
+  /* The score counts state.locked; the grid maps state.rounds. The same
+   * number by two routes, so this fails if either drifts. */
+  const { w, done } = await stackBoot();
+  try {
+    await loseStackWith(w, 3);
+    assert.ok(shown($(w, 'result')), 'expected to reach the result card');
+    const card = $(w, 'result').textContent;
+    assert.match(card, /X\/3 · 3\u00a0of\u00a05/, `expected three of five: ${card.slice(0, 140)}`);
+    const rows = $(w, 'result').querySelector('.md-grid').textContent.trim().split('\n');
+    const greens = [...rows[rows.length - 1]].filter(c => c === '\u{1F7E9}').length;
+    assert.equal(greens, 3, 'the score and the last grid row disagree on how many were found');
+  } finally { done(); }
 });
