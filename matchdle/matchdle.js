@@ -732,11 +732,17 @@
    * half passes across the same period -- and counting answers instead would
    * collapse every one of them onto five of five. */
   function scoreText() {
-    if (state.locked.size === 5) return `${state.rounds.length}/${TRIES}`;
-    /* Non-breaking spaces inside the count: on a phone the line is deck,
-     * day, score, and the count lands at the end, so an ordinary space left
-     * a stray "5" wrapped onto a line of its own. */
-    return `X/${TRIES} \u00b7 ${state.locked.size}\u00a0of\u00a05`;
+    const tries = state.rounds.length;
+    /* Both axes, in the order a person says them: what you got, then what it
+     * cost. "X/3" was the Wordle shape but it carried only the second, and a
+     * reader had to know that 3 meant passes rather than pairs. A loss never
+     * needs an X -- it can only happen on the last pass, so "3/5 in 3 tries"
+     * says it was not finished without a symbol to decode.
+     *
+     * Non-breaking throughout: on a phone the card line is deck, day, score,
+     * and the score lands at the end, so ordinary spaces wrapped a stray
+     * word onto a line of its own. */
+    return `${state.locked.size}/5\u00a0in\u00a0${tries}\u00a0${tries === 1 ? 'try' : 'tries'}`;
   }
 
   function shareGrid() {

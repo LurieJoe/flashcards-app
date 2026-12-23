@@ -279,7 +279,7 @@ test('the shared text puts the turtle at the end of the title line', async () =>
     /* title, deck, one row per try, url -- the grid grows with the tries used */
     assert.ok(lines.length >= 4, `share text has only ${lines.length} lines`);
     /* A win scores in passes; a loss adds how many were found. */
-    assert.match(lines[0], /^Matchdle #12 {2}(?:[123]\/3|X\/3 \u00b7 [0-5]\u00a0of\u00a05) \u{1F422}$/u,
+    assert.match(lines[0], /^Matchdle #12 {2}[0-5]\/5\u00a0in\u00a0[123]\u00a0tr(?:y|ies) \u{1F422}$/u,
       `title line is ${JSON.stringify(lines[0])}`);
     assert.ok(!lines[0].startsWith('\u{1F422}'), 'the turtle is back at the front');
     assert.ok(lines[1] && !/[\u{1F7E0}-\u{1F7EB}]/u.test(lines[1]), 'line 2 should be the deck');
@@ -859,8 +859,8 @@ test('clearing all five on the first pass scores 1 of 3', async () => {
   try {
     for (let n = 0; n < 5; n++) await tap(w, w.MDStack.answer());
     assert.ok(shown($(w, 'result')));
-    assert.match($(w, 'result').textContent, /1\/3/);
-    assert.ok(!/X\/3/.test($(w, 'result').textContent));
+    assert.match($(w, 'result').textContent, /5\/5\u00a0in\u00a01\u00a0try/);
+    assert.doesNotMatch($(w, 'result').textContent, /[0-4]\/5/, 'that was a win');
   } finally { done(); }
 });
 
@@ -880,7 +880,7 @@ test('the ones you got wrong come back, and finishing them scores 2 of 3', async
     assert.match($(w, 'stack').textContent, /Card 1 of 1/);
     await tap(w, w.MDStack.answer());
     assert.ok(shown($(w, 'result')));
-    assert.match($(w, 'result').textContent, /2\/3/);
+    assert.match($(w, 'result').textContent, /5\/5\u00a0in\u00a02\u00a0tries/);
   } finally { done(); }
 });
 
@@ -889,7 +889,7 @@ test('three passes of misses ends it, and the review shows them red', async () =
   try {
     await playStack(w);
     assert.ok(shown($(w, 'result')));
-    assert.match($(w, 'result').textContent, /X\/3/);
+    assert.match($(w, 'result').textContent, /[0-4]\/5\u00a0in\u00a03\u00a0tries/);
     const rows = [...w.document.querySelectorAll('.md-review-row')];
     assert.equal(rows.length, 5, 'the review should list every pair');
     assert.ok(rows.some(r => r.classList.contains('is-wrong')), 'nothing was marked wrong');
@@ -922,7 +922,7 @@ test('a stack day shares exactly like a board day', async () => {
     $(w, 'result').querySelector('button').click();
     await new Promise(r => setTimeout(r, 0));
     const text = w.__copied.join('\n');
-    assert.match(text, /Matchdle preview {2}1\/3 \u{1F422}/u);
+    assert.match(text, /Matchdle preview {2}5\/5\u00a0in\u00a01\u00a0try \u{1F422}/u);
     assert.match(text, /flashcardflurry\.com\/matchdle/);
     assert.equal(text.split('\n').filter(l => /[\u{1F7E9}\u{1F7E7}\u{1F7E6}]/u.test(l)).length, 1,
       'one pass should be one grid row');
@@ -941,7 +941,7 @@ test('a finished stack day comes back as its review, not as a fresh deal', async
   try {
     assert.equal(again.w.document.querySelectorAll('.md-review-row').length, 5);
     assert.equal(again.w.document.querySelectorAll('.md-row').length, 0, 'it dealt the cards again');
-    assert.match($(again.w, 'result').textContent, /1\/3/);
+    assert.match($(again.w, 'result').textContent, /5\/5\u00a0in\u00a01\u00a0try/);
   } finally { again.done(); }
 });
 
@@ -1271,20 +1271,20 @@ test('a loss says how many were found', async () => {
     await loseBoard(w);
     assert.ok(shown($(w, 'result')), 'expected to reach the result card');
     const card = $(w, 'result').textContent;
-    /* The spaces in the count are non-breaking, deliberately -- see scoreText. */
-    assert.match(card, /X\/3 · [0-3]\u00a0of\u00a05/, `a loss should say how many were found: ${card.slice(0, 140)}`);
-    const found = /X\/3 · ([0-3])\u00a0of\u00a05/.exec(card)[1];
+    /* The spaces in the score are non-breaking, deliberately -- see scoreText. */
+    assert.match(card, /[0-3]\/5\u00a0in\u00a03\u00a0tries/, `a loss should say how many were found: ${card.slice(0, 140)}`);
+    const found = /([0-3])\/5\u00a0in\u00a03\u00a0tries/.exec(card)[1];
 
     /* And the share carries it too -- one helper feeds both, and this is what
      * holds them together if that ever stops being true. */
     [...w.document.querySelectorAll('button')].find(b => b.textContent === 'Share result').click();
     await new Promise(r => setTimeout(r, 0));
     assert.equal(w.__copied.length, 1, 'share copied nothing');
-    assert.match(w.__copied[0].split('\n')[0], new RegExp(`X/3 \u00b7 ${found}\u00a0of\u00a05`),
+    assert.match(w.__copied[0].split('\n')[0], new RegExp(`${found}/5\u00a0in\u00a03\u00a0tries`),
       `share title is ${JSON.stringify(w.__copied[0].split('\n')[0])}`);
     /* Four of five cannot happen on a board: match four pairs and the last
      * two tiles are forced. Only a stack round can end there. */
-    assert.doesNotMatch(card, /X\/3 · [45]\u00a0of\u00a05/, 'a board loss cannot have found four');
+    assert.doesNotMatch(card, /[45]\/5\u00a0in\u00a03\u00a0tries/, 'a board loss cannot have found four');
   } finally { done(); }
 });
 
@@ -1296,8 +1296,8 @@ test('a win is still counted in passes, not answers', async () => {
     await playOut(w);
     const card = $(w, 'result').textContent;
     if (/Oops/.test(card)) return;          // playOut lost today; the test above covers that
-    assert.match(card, /· [123]\/3/, `a win should score in passes: ${card.slice(0, 140)}`);
-    assert.doesNotMatch(card, /\u00a0of\u00a05/, 'a win should not carry a found count');
+    assert.match(card, /5\/5\u00a0in\u00a0[123]\u00a0tr(?:y|ies)/, `a win should read five of five: ${card.slice(0, 140)}`);
+    assert.doesNotMatch(card, /[0-4]\/5/, 'a win should not show a partial count');
   } finally { done(); }
 });
 
@@ -1309,7 +1309,7 @@ test('the found count agrees with the last row of the share grid', async () => {
     await loseStackWith(w, 3);
     assert.ok(shown($(w, 'result')), 'expected to reach the result card');
     const card = $(w, 'result').textContent;
-    assert.match(card, /X\/3 · 3\u00a0of\u00a05/, `expected three of five: ${card.slice(0, 140)}`);
+    assert.match(card, /3\/5\u00a0in\u00a03\u00a0tries/, `expected three of five: ${card.slice(0, 140)}`);
     const rows = $(w, 'result').querySelector('.md-grid').textContent.trim().split('\n');
     const greens = [...rows[rows.length - 1]].filter(c => c === '\u{1F7E9}').length;
     assert.equal(greens, 3, 'the score and the last grid row disagree on how many were found');
